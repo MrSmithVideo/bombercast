@@ -87,21 +87,29 @@
             100% { opacity: 1; transform: scale(1) skewX(-6deg); }
         }
 
+        @keyframes impactFadeOut {
+            0% { opacity: 1; transform: scale(1) skewX(-6deg); }
+            100% { opacity: 0; transform: scale(0.92) skewX(-6deg); }
+        }
+
         @keyframes sheenSweep {
             0% { transform: translateX(-140%) skewX(-24deg); }
             100% { transform: translateX(260%) skewX(-24deg); }
         }
 
         .anim-pop {
-            animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .anim-slide-up {
-            animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* Enters smoothly, holds, and auto-fades out at the end of the 6-second run */
         .anim-impact {
-            animation: impactBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation:
+                impactBurst 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                impactFadeOut 0.55s ease-in 5.45s forwards;
         }
 
         .sheen-overlay::after {
@@ -215,417 +223,420 @@
     </section>
 
     <!-- ==================== VIEW 3: PHONE CONTROLLER ==================== -->
-    <section id="view-controller" class="hidden min-h-screen pb-14 bg-slate-950 max-w-2xl mx-auto">
-        <!-- Sticky Top Bar -->
-        <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="font-broadcast text-2xl font-extrabold tracking-tight leading-none">
+    <section id="view-controller" class="hidden min-h-screen pb-8 bg-slate-950 max-w-xl mx-auto">
+        <!-- Compact Sticky Top Bar -->
+        <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-broadcast text-xl font-extrabold tracking-tight leading-none">
                     <span class="text-white">BOMBER</span><span class="text-red-500">CAST</span>
                 </span>
-                <span id="ctrl-room-badge" class="px-2 py-0.5 rounded-lg bg-[#0038A8]/30 border border-blue-500/40 text-blue-200 font-broadcast text-sm font-bold tracking-wider">
+                <span id="ctrl-room-badge" class="px-1.5 py-0.5 rounded-md bg-[#0038A8]/30 border border-blue-500/40 text-blue-200 font-broadcast text-xs font-bold tracking-wider">
                     BOMBERS
                 </span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1">
                 <button type="button" onclick="toggleMiniPreview()" id="btn-toggle-preview"
-                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-300 hover:text-white">
-                    Hide Preview
+                    class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300 hover:text-white">
+                    Hide View
                 </button>
                 <button type="button" onclick="openModal('modal-ipad-info')"
-                    class="px-2.5 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 text-[11px] font-bold text-white">
-                    iPad Info
+                    class="px-2 py-1 rounded-lg bg-[#0038A8] hover:bg-blue-700 text-[10px] font-bold text-white">
+                    iPad URL
                 </button>
                 <button type="button" onclick="returnToLanding()"
-                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400 hover:text-white">
+                    class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-400 hover:text-white">
                     Exit
                 </button>
             </div>
         </header>
 
-        <!-- Live 16:9 Mini Preview -->
-        <div id="mini-preview-container" class="px-3 pt-3">
-            <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-800 shadow-xl preview-backdrop">
-                <div class="absolute top-1.5 left-2 z-40 px-1.5 py-0.5 rounded bg-red-600/90 text-[9px] font-extrabold uppercase tracking-widest text-white flex items-center gap-1 pointer-events-none">
+        <!-- Compact 16:9 Mini Preview -->
+        <div id="mini-preview-container" class="px-2.5 pt-2">
+            <div class="relative w-full max-w-[360px] mx-auto aspect-video rounded-xl overflow-hidden border border-slate-800 shadow-lg preview-backdrop">
+                <div class="absolute top-1 left-1.5 z-40 px-1.5 py-0.5 rounded bg-red-600/90 text-[8px] font-extrabold uppercase tracking-widest text-white flex items-center gap-1 pointer-events-none">
                     <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                    LIVE PREVIEW
+                    LIVE
                 </div>
                 <div id="mini-preview-stage" class="relative w-full h-full overflow-hidden"></div>
             </div>
         </div>
 
-        <!-- Controller Navigation Tabs -->
-        <nav class="px-3 pt-3">
-            <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
-                <button type="button" data-tab="game" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold bg-[#0038A8] text-white transition">
+        <!-- Compact Navigation Tabs -->
+        <nav class="px-2.5 pt-2">
+            <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <button type="button" data-tab="game" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">
                     Score
                 </button>
-                <button type="button" data-tab="graphics" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                <button type="button" data-tab="graphics" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
                     Graphics
                 </button>
-                <button type="button" data-tab="roster" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                <button type="button" data-tab="roster" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
                     Roster
                 </button>
-                <button type="button" data-tab="field" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                <button type="button" data-tab="field" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
                     Field
                 </button>
-                <button type="button" data-tab="setup" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                <button type="button" data-tab="setup" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
                     Setup
                 </button>
             </div>
         </nav>
 
-        <!-- ==================== TAB 1: SCORE & OUTS ==================== -->
-        <main id="tab-game" class="p-3 space-y-3">
+        <!-- ==================== TAB 1: SCORE & OUTS (ONE-SCREEN PHONE LAYOUT) ==================== -->
+        <main id="tab-game" class="p-2.5 space-y-2">
             <!-- Scoreboard Controls -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 gap-2">
                 <!-- Away Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
-                    <div class="flex items-center gap-2">
-                        <span id="ctrl-away-swatch" class="w-3 h-3 rounded-full shrink-0 border border-white/40 bg-red-600"></span>
-                        <span id="ctrl-away-name" class="font-broadcast text-lg font-extrabold uppercase truncate text-white">VISITORS</span>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                        <span id="ctrl-away-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-red-600"></span>
+                        <span id="ctrl-away-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">VISITORS</span>
                     </div>
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-1.5">
                         <button type="button" onclick="adjustScore('away', -1)"
-                            class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-2xl font-bold border border-slate-700">−</button>
-                        <span id="ctrl-away-score" class="font-broadcast text-5xl font-extrabold tabular-nums text-white">0</span>
+                            class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                        <span id="ctrl-away-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('away', 1)"
-                            class="w-12 h-12 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-2xl font-bold shadow-lg shadow-red-900/40">+</button>
+                            class="w-11 h-11 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xl font-bold shadow-md shadow-red-900/40">+</button>
                     </div>
                 </div>
 
                 <!-- Home Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
-                    <div class="flex items-center gap-2">
-                        <span id="ctrl-home-swatch" class="w-3 h-3 rounded-full shrink-0 border border-white/40 bg-[#0038A8]"></span>
-                        <span id="ctrl-home-name" class="font-broadcast text-lg font-extrabold uppercase truncate text-white">LADY BOMBERS</span>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                        <span id="ctrl-home-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-[#0038A8]"></span>
+                        <span id="ctrl-home-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">LADY BOMBERS</span>
                     </div>
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-1.5">
                         <button type="button" onclick="adjustScore('home', -1)"
-                            class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-2xl font-bold border border-slate-700">−</button>
-                        <span id="ctrl-home-score" class="font-broadcast text-5xl font-extrabold tabular-nums text-white">0</span>
+                            class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                        <span id="ctrl-home-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('home', 1)"
-                            class="w-12 h-12 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-2xl font-bold shadow-lg shadow-blue-900/40">+</button>
+                            class="w-11 h-11 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-xl font-bold shadow-md shadow-blue-900/40">+</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Inning & Base Runners Row -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Compact Side-by-Side Inning/Outs + Base Runners -->
+            <div class="grid grid-cols-2 gap-2">
                 <!-- Inning & Outs -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Inning</span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="prevHalfInning()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold border border-slate-700">◀ Prev</button>
-                            <span id="ctrl-inning-display" class="font-broadcast text-2xl font-extrabold text-white min-w-[74px] text-center">▲ TOP 1</span>
-                            <button type="button" onclick="nextHalfInning()" class="px-3 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">Next ▶</button>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between gap-2">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Inning</span>
+                        <div class="flex items-center justify-between gap-1">
+                            <button type="button" onclick="prevHalfInning()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold border border-slate-700">◀</button>
+                            <span id="ctrl-inning-display" class="font-broadcast text-xl font-extrabold text-white text-center leading-none">▲ TOP 1</span>
+                            <button type="button" onclick="nextHalfInning()" class="w-8 h-8 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">▶</button>
                         </div>
                     </div>
 
-                    <!-- Streamlined One-Tap Outs (No Ball/Strike Count) -->
-                    <div class="space-y-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Outs</span>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">0 Outs</button>
-                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">1 Out</button>
-                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">2 Outs</button>
+                    <!-- One-Tap Outs -->
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Outs</span>
+                        <div class="grid grid-cols-3 gap-1">
+                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">0</button>
+                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">1</button>
+                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">2</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Interactive Base Runners -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Base Runners</span>
-                        <button type="button" onclick="clearBases()" class="text-[11px] font-bold text-red-400 hover:text-red-300 px-2 py-0.5 rounded-lg bg-red-950/40 border border-red-900/50">
-                            Clear Bases
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bases</span>
+                        <button type="button" onclick="clearBases()" class="text-[10px] font-bold text-red-400 hover:text-red-300 px-1.5 py-0.5 rounded bg-red-950/40 border border-red-900/50">
+                            Clear
                         </button>
                     </div>
-                    <div class="relative h-28 flex items-center justify-center">
+                    <div class="relative h-24 flex items-center justify-center">
                         <!-- 2nd Base -->
                         <button type="button" id="btn-base-second" onclick="toggleBase('second')"
-                            class="absolute top-1 left-1/2 -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-xs font-extrabold">2B</span>
+                            class="absolute top-1 left-1/2 -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[11px] font-extrabold">2B</span>
                         </button>
                         <!-- 3rd Base -->
                         <button type="button" id="btn-base-third" onclick="toggleBase('third')"
-                            class="absolute bottom-2 left-[24%] -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-xs font-extrabold">3B</span>
+                            class="absolute bottom-1 left-[22%] -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[11px] font-extrabold">3B</span>
                         </button>
                         <!-- 1st Base -->
                         <button type="button" id="btn-base-first" onclick="toggleBase('first')"
-                            class="absolute bottom-2 left-[76%] -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-xs font-extrabold">1B</span>
+                            class="absolute bottom-1 left-[78%] -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[11px] font-extrabold">1B</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Game Stopwatch Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Game Stopwatch</span>
-                        <span id="ctrl-clock-display" class="font-broadcast text-3xl font-extrabold tabular-nums text-white tracking-wider">00:00</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" id="btn-clock-start" onclick="toggleClockRunning()"
-                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition">
-                            ▶ Start
-                        </button>
-                        <button type="button" onclick="resetClock()"
-                            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-xs font-bold border border-slate-700 transition">
-                            Reset
-                        </button>
-                    </div>
+            <!-- Compact Single-Row Game Stopwatch -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Clock</span>
+                    <span id="ctrl-clock-display" class="font-broadcast text-2xl font-extrabold tabular-nums text-white leading-none">00:00</span>
                 </div>
-                <div class="flex items-center justify-between pt-1 border-t border-slate-800">
-                    <span class="text-[11px] text-slate-400">Display game timer inside live scorebug</span>
+                <div class="flex items-center gap-1">
+                    <button type="button" id="btn-clock-start" onclick="toggleClockRunning()"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition">
+                        ▶ Start
+                    </button>
+                    <button type="button" onclick="resetClock()" title="Reset Clock"
+                        class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[11px] font-bold border border-slate-700 transition">
+                        ↺
+                    </button>
                     <button type="button" id="btn-clock-visible" onclick="toggleClockVisible()"
-                        class="px-3 py-1 rounded-lg text-[11px] font-bold border transition">
-                        On Scorebug: ON
+                        class="px-2 py-1.5 rounded-lg text-[10px] font-bold border transition">
+                        Show: ON
                     </button>
                 </div>
             </div>
 
             <!-- Quick Scorebug Visibility & Reset -->
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="btn-toggle-scorebug" onclick="toggleScorebug()"
-                    class="py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border transition active:scale-95">
+                    class="py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border transition active:scale-95">
                     Scorebug: ON
                 </button>
                 <button type="button" onclick="openModal('modal-reset-confirm')"
-                    class="py-3 rounded-2xl bg-slate-900 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-xs uppercase tracking-wider transition active:scale-95">
+                    class="py-2.5 rounded-xl bg-slate-900 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-xs uppercase tracking-wider transition active:scale-95">
                     Reset Game
                 </button>
             </div>
         </main>
 
         <!-- ==================== TAB 2: BROADCAST GRAPHICS ==================== -->
-        <main id="tab-graphics" class="hidden p-3 space-y-3.5">
-            <!-- Instant Impact Graphics -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Instant Impact Graphics</span>
+        <main id="tab-graphics" class="hidden p-2.5 space-y-2.5">
+            <!-- Instant Impact Graphics (6s Auto-Run & Fade Out) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-[10px] font-bold uppercase text-slate-400">Impact Logo:</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-white">Impact Graphics</span>
+                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">6s Auto</span>
+                    </div>
+                    <div class="flex items-center gap-1">
                         <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-                            <button type="button" id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-2 py-1 rounded text-[10px] font-bold transition">Home</button>
-                            <button type="button" id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-2 py-1 rounded text-[10px] font-bold transition">Away</button>
-                            <button type="button" id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-2 py-1 rounded text-[10px] font-bold transition">None</button>
+                            <button type="button" id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">Home</button>
+                            <button type="button" id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">Away</button>
+                            <button type="button" id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">None</button>
                         </div>
+                        <button type="button" onclick="hideActiveGraphic()"
+                            class="px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">
+                            Hide
+                        </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-1.5">
                     <button type="button" onclick="triggerGraphic('homerun', 'HOME RUN!', 'OUT OF THE PARK')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
                         💣 HOME RUN!
                     </button>
                     <button type="button" onclick="triggerGraphic('strikeout', 'STRIKEOUT!', 'SIT HER DOWN')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
                         🔥 STRIKEOUT!
                     </button>
                     <button type="button" onclick="triggerGraphic('grandslam', 'GRAND SLAM!', 'BASES CLEARED')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
                         💥 GRAND SLAM!
                     </button>
                     <button type="button" onclick="triggerGraphic('doubleplay', 'DOUBLE PLAY!', 'TWO FOR ONE')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
                         ⚡ DOUBLE PLAY!
                     </button>
                     <button type="button" onclick="triggerGraphic('rbi', 'RBI HIT!', 'RUN SCORES')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
                         🥎 RBI HIT!
                     </button>
                     <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
-                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white border border-slate-600 shadow">
-                        🔄 PITCHING CHANGE
+                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white border border-slate-600 shadow">
+                        🔄 PITCHING CHG
                     </button>
                 </div>
 
-                <!-- Full-Width Bombers Win! Victory Banner -->
-                <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY', 8000)"
-                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-2xl font-extrabold tracking-wider text-white border-2 border-white/40 shadow-lg shadow-blue-950/60">
+                <!-- Full-Width Bombers Win! Victory Banner (6s Auto-Run & Fade Out) -->
+                <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY')"
+                    class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-xl font-extrabold tracking-wider text-white border border-white/40 shadow-md">
                     🏆 BOMBERS WIN!
-                </button>
-
-                <button type="button" onclick="hideActiveGraphic()"
-                    class="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
-                    Hide Active Banner Now
-                </button>
-            </div>
-
-            <!-- Now Batting Lower-Third Quick Control -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Now Batting Lower-Third</span>
-                    <button type="button" id="btn-toggle-batter" onclick="toggleBatterCard()"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
-                        OFF AIR
-                    </button>
-                </div>
-                <div class="grid grid-cols-4 gap-2">
-                    <input id="input-batter-num" type="text" maxlength="3" placeholder="#"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
-                    <input id="input-batter-name" type="text" maxlength="28" placeholder="Player Name"
-                        class="col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
-                    <input id="input-batter-pos" type="text" maxlength="6" placeholder="Pos"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
-                </div>
-                <button type="button" onclick="pushManualBatter()"
-                    class="w-full py-2 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">
-                    Show Custom Batter
                 </button>
             </div>
 
             <!-- Full-Screen Break / Final Score Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Break / Final Score Card</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-white">Break / Final Score Card</span>
                     <button type="button" id="btn-toggle-bigboard" onclick="toggleBigScoreboard()"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">
                         OFF AIR
                     </button>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">End of Inning</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-xs font-bold text-red-200">Final Score</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Pre-Game</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Weather Delay</button>
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Inning</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-1.5 px-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-[10px] font-bold text-red-200">Final</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Pre-Game</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Delay</button>
+                </div>
+            </div>
+
+            <!-- Now Batting Lower-Third Quick Control -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-white">Now Batting Lower-Third</span>
+                    <button type="button" id="btn-toggle-batter" onclick="toggleBatterCard()"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">
+                        OFF AIR
+                    </button>
+                </div>
+                <div class="flex gap-1.5">
+                    <input id="input-batter-num" type="text" maxlength="3" placeholder="#"
+                        class="w-11 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1.5 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-batter-name" type="text" maxlength="28" placeholder="Custom Name"
+                        class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-batter-pos" type="text" maxlength="6" placeholder="Pos"
+                        class="w-12 bg-slate-950 border border-slate-700 rounded-lg px-1.5 py-1.5 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                    <button type="button" onclick="pushManualBatter()"
+                        class="px-2.5 py-1.5 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-[11px] font-bold text-white shrink-0">
+                        Show
+                    </button>
                 </div>
             </div>
 
             <!-- Top Tournament / Sponsor Pill -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Top Info / Tournament Pill</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-white">Top Info / Tournament Pill</span>
                     <button type="button" id="btn-toggle-ticker" onclick="toggleTicker()"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">
                         OFF AIR
                     </button>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                     <input id="input-ticker-text" type="text" maxlength="60" placeholder="14U FALL CLASSIC • FIELD 3"
-                        class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                        class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
                     <button type="button" onclick="updateTickerText()"
-                        class="px-3.5 py-2 rounded-xl bg-[#0038A8] hover:bg-blue-700 text-xs font-bold text-white">
-                        Update
+                        class="px-3 py-1.5 rounded-lg bg-[#0038A8] hover:bg-blue-700 text-xs font-bold text-white">
+                        Set
                     </button>
                 </div>
             </div>
         </main>
 
         <!-- ==================== TAB 3: TEAM ROSTER MANAGER ==================== -->
-        <main id="tab-roster" class="hidden p-3 space-y-3">
+        <main id="tab-roster" class="hidden p-2.5 space-y-2.5">
             <!-- Roster Team Switcher & Next Batter -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
-                        <button type="button" id="btn-roster-home" onclick="setRosterTabTeam('home')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Home</button>
-                        <button type="button" id="btn-roster-away" onclick="setRosterTabTeam('away')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Away</button>
+                    <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                        <button type="button" id="btn-roster-home" onclick="setRosterTabTeam('home')" class="px-3 py-1 rounded-md text-xs font-bold transition">Home</button>
+                        <button type="button" id="btn-roster-away" onclick="setRosterTabTeam('away')" class="px-3 py-1 rounded-md text-xs font-bold transition">Away</button>
                     </div>
                     <button type="button" id="btn-roster-edit-mode" onclick="toggleRosterEditMode()"
-                        class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
-                        ✏️ Edit Lineup
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition">
+                        ✏️ Edit
                     </button>
                 </div>
 
-                <div class="flex gap-2">
+                <div class="flex gap-1.5">
                     <button type="button" onclick="advanceNextBatter()"
-                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm shadow">
+                        class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider shadow">
                         ▶ Next Batter On Air
                     </button>
                     <button type="button" onclick="hideBatterCard()"
-                        class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300">
+                        class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300">
                         Hide
                     </button>
                 </div>
             </div>
 
             <!-- Interactive Lineup List -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
-                <div class="flex items-center justify-between px-1">
-                    <span id="roster-list-title" class="text-xs font-bold uppercase tracking-wider text-slate-400">Home Lineup</span>
-                    <span class="text-[11px] text-slate-500">Tap player to send Now Batting</span>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between px-0.5">
+                    <span id="roster-list-title" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Home Lineup</span>
+                    <span class="text-[10px] text-slate-500">Tap player to show</span>
                 </div>
-                <div id="roster-list-container" class="space-y-1.5"></div>
+                <div id="roster-list-container" class="space-y-1"></div>
             </div>
 
-            <!-- Add Single Player (with Photo) -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-white block">Add Player to Lineup</span>
-                <div class="grid grid-cols-5 gap-2">
-                    <input id="input-new-num" type="text" maxlength="3" placeholder="#"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
-                    <input id="input-new-name" type="text" maxlength="28" placeholder="Player Name"
-                        class="col-span-3 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
-                    <input id="input-new-pos" type="text" maxlength="6" placeholder="Pos"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
-                </div>
-                <div class="flex items-center gap-2">
-                    <label class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-dashed border-slate-600 text-xs font-bold text-slate-300 cursor-pointer">
-                        <span id="new-player-photo-label">📷 Choose Photo (Optional)</span>
-                        <input id="input-new-photo" type="file" accept="image/*" class="hidden" onchange="handleNewPlayerPhotoSelect(event)" />
-                    </label>
-                    <button type="button" onclick="addRosterPlayer()"
-                        class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs font-extrabold">
-                        + Add
-                    </button>
-                </div>
-            </div>
+            <!-- Collapsible Add & Bulk Import (Keeps Game-Day View Clean) -->
+            <details class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 group">
+                <summary class="text-xs font-bold uppercase tracking-wider text-white cursor-pointer list-none flex items-center justify-between">
+                    <span>➕ Add Player / Bulk Paste Lineup</span>
+                    <span class="text-slate-400 text-[10px] group-open:rotate-180 transition">▼</span>
+                </summary>
+                <div class="pt-2.5 space-y-3">
+                    <!-- Add Single Player -->
+                    <div class="space-y-2">
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <input id="input-new-num" type="text" maxlength="3" placeholder="#"
+                                class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                            <input id="input-new-name" type="text" maxlength="28" placeholder="Player Name"
+                                class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                            <input id="input-new-pos" type="text" maxlength="6" placeholder="Pos"
+                                class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <label class="flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-dashed border-slate-600 text-[11px] font-bold text-slate-300 cursor-pointer">
+                                <span id="new-player-photo-label">📷 Choose Photo</span>
+                                <input id="input-new-photo" type="file" accept="image/*" class="hidden" onchange="handleNewPlayerPhotoSelect(event)" />
+                            </label>
+                            <button type="button" onclick="addRosterPlayer()"
+                                class="px-4 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs font-extrabold">
+                                + Add
+                            </button>
+                        </div>
+                    </div>
 
-            <!-- Bulk Paste Roster -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-white block">Bulk Paste Lineup</span>
-                <p class="text-[11px] text-slate-400">One player per line: <code class="text-slate-300">Number, Name, Pos</code></p>
-                <textarea id="input-bulk-roster" rows="4" placeholder="7, Chloe Davis, CF&#10;14, Maya Smith, SS&#10;22, Ava Johnson, P"
-                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
-                <div class="flex gap-2">
-                    <button type="button" onclick="importBulkRoster(false)" class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl border border-slate-700">Append to List</button>
-                    <button type="button" onclick="importBulkRoster(true)" class="flex-1 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl">Replace Lineup</button>
+                    <!-- Bulk Paste Roster -->
+                    <div class="pt-2.5 border-t border-slate-800 space-y-1.5">
+                        <p class="text-[10px] text-slate-400">Bulk Paste (one per line: <code class="text-slate-300">Number, Name, Pos</code>)</p>
+                        <textarea id="input-bulk-roster" rows="3" placeholder="7, Chloe Davis, CF&#10;14, Maya Smith, SS&#10;22, Ava Johnson, P"
+                            class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="importBulkRoster(false)" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-lg border border-slate-700">Append</button>
+                            <button type="button" onclick="importBulkRoster(true)" class="flex-1 py-1.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-lg">Replace All</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </details>
 
             <!-- Hidden File Input for Updating Existing Player Photo -->
             <input id="input-existing-player-photo" type="file" accept="image/*" class="hidden" onchange="handleExistingPlayerPhotoSelect(event)" />
         </main>
 
         <!-- ==================== TAB 4: STARTING FIELD LINEUP (DRAGGABLE) ==================== -->
-        <main id="tab-field" class="hidden p-3 space-y-3">
+        <main id="tab-field" class="hidden p-2.5 space-y-2.5">
             <!-- Top On-Air Toggle & Theme Bar -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Starting Field Lineup</h2>
-                        <p class="text-[11px] text-slate-400">Drag player cards onto positions, then toggle ON AIR</p>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-white">Starting Field Lineup</h2>
+                        <p class="text-[10px] text-slate-400">Drag players onto positions, then tap ON AIR</p>
                     </div>
-                    <button id="btn-toggle-defense" type="button" onclick="toggleDefenseVisible()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95 shrink-0">
+                    <button id="btn-toggle-defense" type="button" onclick="toggleDefenseVisible()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95 shrink-0">
                         OFF AIR
                     </button>
                 </div>
 
                 <!-- Header Text Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-1.5">
                     <input id="input-defense-title" type="text" maxlength="42" placeholder="Clearwater Lady Bombers 14u"
                         oninput="updateDefenseHeader()"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                        class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
                     <input id="input-defense-subtitle" type="text" maxlength="32" placeholder="STARTING LINEUP"
                         oninput="updateDefenseHeader()"
-                        class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold uppercase text-red-400 focus:border-blue-500 focus:outline-none" />
+                        class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase text-red-400 focus:border-blue-500 focus:outline-none" />
                 </div>
 
                 <!-- Field Style & Quick Actions -->
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                        <button id="btn-field-theme-red" type="button" onclick="setDefenseTheme('red')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 text-white transition">Bombers Red</button>
-                        <button id="btn-field-theme-green" type="button" onclick="setDefenseTheme('green')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Classic Green</button>
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                        <button id="btn-field-theme-red" type="button" onclick="setDefenseTheme('red')" class="px-2 py-1 rounded text-[10px] font-bold bg-red-600 text-white transition">Bombers Red</button>
+                        <button id="btn-field-theme-green" type="button" onclick="setDefenseTheme('green')" class="px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition">Green</button>
                     </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="autoFillDefenseFromRoster()" class="px-3 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-white text-[11px] font-bold transition">
-                            Auto-Fill Roster
+                    <div class="flex items-center gap-1">
+                        <button type="button" onclick="autoFillDefenseFromRoster()" class="px-2.5 py-1 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-white text-[10px] font-bold transition">
+                            Auto-Fill
                         </button>
-                        <button type="button" onclick="clearDefenseField()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[11px] font-bold border border-slate-700 transition">
+                        <button type="button" onclick="clearDefenseField()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[10px] font-bold border border-slate-700 transition">
                             Clear
                         </button>
                     </div>
@@ -633,76 +644,71 @@
             </div>
 
             <!-- Interactive Draggable Cartoon Softball Field -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2.5 space-y-2">
-                <div class="flex items-center justify-between px-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Drag Players to Position</span>
-                    <span class="text-[11px] text-slate-500">Tap ✕ on card to remove</span>
-                </div>
-                <div id="defense-editor-wrapper" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-slate-700 shadow-2xl select-none"></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1.5">
+                <div id="defense-editor-wrapper" class="relative w-full aspect-[4/3] rounded-lg overflow-hidden border border-slate-700 shadow-xl select-none"></div>
             </div>
 
             <!-- Roster Bench Tray (Tap to Add to Field) -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Tap Roster Player to Place</span>
-                    <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                        <button id="btn-defense-team-home" type="button" onclick="setDefenseTeam('home')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">Home</button>
-                        <button id="btn-defense-team-away" type="button" onclick="setDefenseTeam('away')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Away</button>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-white">Tap Roster Player to Place</span>
+                    <div class="flex items-center gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                        <button id="btn-defense-team-home" type="button" onclick="setDefenseTeam('home')" class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0038A8] text-white transition">Home</button>
+                        <button id="btn-defense-team-away" type="button" onclick="setDefenseTeam('away')" class="px-2 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition">Away</button>
                     </div>
                 </div>
-                <div id="defense-bench-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+                <div id="defense-bench-list" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
             </div>
         </main>
 
         <!-- ==================== TAB 5: TEAMS, LOGOS & PINPOINT LAYOUT ==================== -->
-        <main id="tab-setup" class="hidden p-3 space-y-4">
+        <main id="tab-setup" class="hidden p-2.5 space-y-2.5">
             <!-- Team Names & Solid Selectable Team Colors -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-white block">Teams &amp; Solid Scoreboard Colors</span>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-white block">Teams &amp; Solid Scoreboard Colors</span>
 
                 <!-- Away Team Setup -->
-                <div class="space-y-2">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Away Team (Opponent)</label>
-                    <div class="flex gap-2">
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Away Team (Opponent)</label>
+                    <div class="flex gap-1.5">
                         <input id="input-away-name" type="text" maxlength="20" placeholder="VISITORS"
-                            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
+                            class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
                         <input id="input-away-color" type="color" value="#dc2626" onchange="setTeamColor('away', this.value)"
-                            class="w-11 h-10 rounded-xl bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                            class="w-9 h-8 rounded-lg bg-slate-950 border border-slate-700 p-0.5 cursor-pointer" />
                     </div>
                     <div id="swatches-away" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
                 <!-- Home Team Setup -->
-                <div class="space-y-2 pt-2 border-t border-slate-800">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Home Team</label>
-                    <div class="flex gap-2">
+                <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Home Team</label>
+                    <div class="flex gap-1.5">
                         <input id="input-home-name" type="text" maxlength="20" placeholder="LADY BOMBERS"
-                            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
+                            class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
                         <input id="input-home-color" type="color" value="#0038A8" onchange="setTeamColor('home', this.value)"
-                            class="w-11 h-10 rounded-xl bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                            class="w-9 h-8 rounded-lg bg-slate-950 border border-slate-700 p-0.5 cursor-pointer" />
                     </div>
                     <div id="swatches-home" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
                 <button type="button" onclick="saveTeamNames()"
-                    class="w-full py-2.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-extrabold uppercase tracking-wider text-white">
+                    class="w-full py-2 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-extrabold uppercase tracking-wider text-white">
                     Save Team Names
                 </button>
             </div>
 
-            <!-- Team & Upper-Corner Logo Uploads -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-white block">Team &amp; Corner Logos (PNG Transparent)</span>
-                    <p class="text-[11px] text-slate-400">Appears on the Scorebug, Break Card, Impact Banners &amp; Upper Corner</p>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2">
+            <!-- Collapsible Team & Upper-Corner Logo Uploads -->
+            <details class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 group">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-white cursor-pointer list-none flex items-center justify-between">
+                    <span>🖼️ Team &amp; Corner Logos (PNG)</span>
+                    <span class="text-slate-400 text-[10px] group-open:rotate-180 transition">▼</span>
+                </summary>
+                <div class="pt-2.5 grid grid-cols-3 gap-2">
                     <!-- Away Logo -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
-                        <span class="text-[10px] font-bold uppercase text-slate-400">Away Logo</span>
-                        <div id="preview-away-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-slate-500">None</div>
-                        <label class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 flex flex-col items-center gap-1 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Away</span>
+                        <div id="preview-away-logo" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[9px] text-slate-500">None</div>
+                        <label class="w-full py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
                             Upload
                             <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'away')" />
                         </label>
@@ -710,10 +716,10 @@
                     </div>
 
                     <!-- Home Logo -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
-                        <span class="text-[10px] font-bold uppercase text-slate-400">Home Logo</span>
-                        <div id="preview-home-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-slate-500">None</div>
-                        <label class="w-full py-1.5 rounded-lg bg-[#0038A8] hover:bg-blue-700 text-[10px] font-bold text-white cursor-pointer">
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 flex flex-col items-center gap-1 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Home</span>
+                        <div id="preview-home-logo" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[9px] text-slate-500">None</div>
+                        <label class="w-full py-1 rounded bg-[#0038A8] hover:bg-blue-700 text-[10px] font-bold text-white cursor-pointer">
                             Upload
                             <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'home')" />
                         </label>
@@ -721,96 +727,98 @@
                     </div>
 
                     <!-- Corner Bug Logo -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
-                        <span class="text-[10px] font-bold uppercase text-slate-400">Corner Bug</span>
-                        <div id="preview-corner-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-blue-300">Default</div>
-                        <label class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
+                    <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 flex flex-col items-center gap-1 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Corner</span>
+                        <div id="preview-corner-logo" class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[9px] text-blue-300">Default</div>
+                        <label class="w-full py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
                             Upload
                             <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'corner')" />
                         </label>
                         <button type="button" onclick="clearLogo('corner')" class="text-[10px] text-slate-400 hover:text-white font-semibold">Default</button>
                     </div>
                 </div>
-            </div>
+            </details>
 
-            <!-- Pinpoint Graphic Size & Position Controls -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-white">Pinpoint Size &amp; Position</span>
-                    <button type="button" onclick="previewSelectedGraphic()"
-                        class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-[11px] font-bold text-red-200">
-                        Show on Screen
+            <!-- Collapsible Pinpoint Graphic Size & Position Controls -->
+            <details class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 group">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-white cursor-pointer list-none flex items-center justify-between">
+                    <span>🎯 Pinpoint Size &amp; Position</span>
+                    <span class="text-slate-400 text-[10px] group-open:rotate-180 transition">▼</span>
+                </summary>
+                <div class="pt-2.5 space-y-2.5">
+                    <div class="flex justify-end">
+                        <button type="button" onclick="previewSelectedGraphic()"
+                            class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-[10px] font-bold text-red-200">
+                            Toggle Selected On Screen
+                        </button>
+                    </div>
+
+                    <!-- Graphic Selector Pills -->
+                    <div class="grid grid-cols-3 gap-1">
+                        <button type="button" onclick="selectLayoutGraphic('scorebug')" data-layout-key="scorebug" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Scorebug</button>
+                        <button type="button" onclick="selectLayoutGraphic('logo')" data-layout-key="logo" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Bombers Logo</button>
+                        <button type="button" onclick="selectLayoutGraphic('batter')" data-layout-key="batter" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Now Batting</button>
+                        <button type="button" onclick="selectLayoutGraphic('ticker')" data-layout-key="ticker" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Top Pill</button>
+                        <button type="button" onclick="selectLayoutGraphic('impact')" data-layout-key="impact" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Impact Banner</button>
+                        <button type="button" onclick="selectLayoutGraphic('bigScoreboard')" data-layout-key="bigScoreboard" class="layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Break Card</button>
+                        <button type="button" onclick="selectLayoutGraphic('defense')" data-layout-key="defense" class="layout-key-btn col-span-3 py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition">Starting Field Lineup</button>
+                    </div>
+
+                    <!-- Sliders & Pinpoint Nudge Controls -->
+                    <div class="space-y-2">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="font-bold text-slate-300">Horizontal</span>
+                                <span id="layout-val-x" class="font-mono text-blue-300 font-bold">3%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="nudgeLayout('x', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">◀</button>
+                                <input id="slider-layout-x" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('x', this.value)" class="flex-1" />
+                                <button type="button" onclick="nudgeLayout('x', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">▶</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-0.5">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="font-bold text-slate-300">Vertical</span>
+                                <span id="layout-val-y" class="font-mono text-blue-300 font-bold">95%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="nudgeLayout('y', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">▲</button>
+                                <input id="slider-layout-y" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('y', this.value)" class="flex-1" />
+                                <button type="button" onclick="nudgeLayout('y', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">▼</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-0.5">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="font-bold text-slate-300">Size</span>
+                                <span id="layout-val-scale" class="font-mono text-blue-300 font-bold">100%</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="nudgeLayout('scale', -0.05)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">−</button>
+                                <input id="slider-layout-scale" type="range" min="25" max="180" step="5" oninput="updateLayoutSlider('scale', this.value / 100)" class="flex-1" />
+                                <button type="button" onclick="nudgeLayout('scale', 0.05)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Snap Corners -->
+                    <div class="grid grid-cols-3 gap-1">
+                        <button type="button" onclick="snapLayout(3, 4)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Left</button>
+                        <button type="button" onclick="snapLayout(50, 4)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Center</button>
+                        <button type="button" onclick="snapLayout(97, 4)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Right</button>
+                        <button type="button" onclick="snapLayout(3, 95)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Left</button>
+                        <button type="button" onclick="snapLayout(50, 50)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Center</button>
+                        <button type="button" onclick="snapLayout(97, 95)" class="py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Right</button>
+                    </div>
+
+                    <button type="button" onclick="resetSelectedLayout()"
+                        class="w-full py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300">
+                        Reset Selected Position &amp; Size
                     </button>
                 </div>
-
-                <!-- Graphic Selector Pills -->
-                <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" onclick="selectLayoutGraphic('scorebug')" data-layout-key="scorebug" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Scorebug</button>
-                    <button type="button" onclick="selectLayoutGraphic('logo')" data-layout-key="logo" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Bombers Logo</button>
-                    <button type="button" onclick="selectLayoutGraphic('batter')" data-layout-key="batter" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Now Batting</button>
-                    <button type="button" onclick="selectLayoutGraphic('ticker')" data-layout-key="ticker" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Top Pill</button>
-                    <button type="button" onclick="selectLayoutGraphic('impact')" data-layout-key="impact" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Impact Banner</button>
-                    <button type="button" onclick="selectLayoutGraphic('bigScoreboard')" data-layout-key="bigScoreboard" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Break Card</button>
-                    <button type="button" onclick="selectLayoutGraphic('defense')" data-layout-key="defense" class="layout-key-btn col-span-3 py-2 px-2 rounded-xl text-xs font-bold border transition">Starting Field Lineup</button>
-                </div>
-
-                <!-- Sliders & Pinpoint Nudge Controls -->
-                <div class="space-y-3 pt-1">
-                    <!-- Horizontal X -->
-                    <div class="space-y-1">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">Horizontal (Left ↔ Right)</span>
-                            <span id="layout-val-x" class="font-mono text-blue-300 font-bold">3%</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="nudgeLayout('x', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">◀</button>
-                            <input id="slider-layout-x" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('x', this.value)" class="flex-1" />
-                            <button type="button" onclick="nudgeLayout('x', 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▶</button>
-                        </div>
-                    </div>
-
-                    <!-- Vertical Y -->
-                    <div class="space-y-1">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">Vertical (Top ↕ Bottom)</span>
-                            <span id="layout-val-y" class="font-mono text-blue-300 font-bold">95%</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="nudgeLayout('y', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▲</button>
-                            <input id="slider-layout-y" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('y', this.value)" class="flex-1" />
-                            <button type="button" onclick="nudgeLayout('y', 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▼</button>
-                        </div>
-                    </div>
-
-                    <!-- Scale (25% - 180%) -->
-                    <div class="space-y-1">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">Graphic Size</span>
-                            <span id="layout-val-scale" class="font-mono text-blue-300 font-bold">100%</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="nudgeLayout('scale', -0.05)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">−</button>
-                            <input id="slider-layout-scale" type="range" min="25" max="180" step="5" oninput="updateLayoutSlider('scale', this.value / 100)" class="flex-1" />
-                            <button type="button" onclick="nudgeLayout('scale', 0.05)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Snap Corners -->
-                <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <button type="button" onclick="snapLayout(3, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Left</button>
-                    <button type="button" onclick="snapLayout(50, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Center</button>
-                    <button type="button" onclick="snapLayout(97, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Right</button>
-                    <button type="button" onclick="snapLayout(3, 95)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Left</button>
-                    <button type="button" onclick="snapLayout(50, 50)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Center</button>
-                    <button type="button" onclick="snapLayout(97, 95)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Right</button>
-                </div>
-
-                <button type="button" onclick="resetSelectedLayout()"
-                    class="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
-                    Reset Selected Graphic Position &amp; Size
-                </button>
-            </div>
+            </details>
         </main>
     </section>
 
@@ -1435,213 +1443,323 @@
             `;
         }
 
-        function renderStageHTML(state, isMini) {
-            let html = "";
+        // ==================== FLICKER-FREE PER-SLOT STAGE UPDATER ====================
+        // Keeps each graphic in its own persistent DOM slot so changing score, outs,
+        // or triggering another graphic NEVER re-animates or flashes the scoreboard.
+        const stageSlotCache = {};
+
+        function updateStageNoFlicker(stageEl, state, isMini) {
+            if (!stageEl) return;
+            const stageId = stageEl.id || (isMini ? "mini" : "overlay");
+            if (!stageSlotCache[stageId]) stageSlotCache[stageId] = {};
+            const cache = stageSlotCache[stageId];
+
+            const slotOrder = ["logo", "ticker", "scorebug", "batter", "bigScoreboard", "defense", "impact"];
+
+            // Helper to update a single slot only when its content or layout actually changes
+            function setSlot(key, isVisible, renderKey, buildInnerFn, zClass, enterAnimClass) {
+                let slot = stageEl.querySelector(`[data-stage-slot="${key}"]`);
+                if (!slot) {
+                    slot = document.createElement("div");
+                    slot.setAttribute("data-stage-slot", key);
+                    slot.className = "pointer-events-none";
+                    stageEl.appendChild(slot);
+                }
+
+                const prev = cache[key] || { visible: false, key: "" };
+
+                if (!isVisible) {
+                    if (prev.visible) {
+                        slot.innerHTML = "";
+                        cache[key] = { visible: false, key: "" };
+                    }
+                    return;
+                }
+
+                const cfg = (state.layout && state.layout[key]) || defaultLayout()[key] || { x: 50, y: 50, scale: 1 };
+                const layoutSig = `${cfg.x}|${cfg.y}|${cfg.scale}`;
+                const fullKey = `${layoutSig}||${renderKey}`;
+
+                if (prev.visible && prev.key === fullKey) {
+                    // Nothing changed in this slot — leave DOM untouched (zero flicker!)
+                    return;
+                }
+
+                // Only play entrance animation when transitioning from hidden -> visible,
+                // or when an impact graphic ID / batter identity changes
+                const shouldAnimate = !prev.visible || (key === "impact" && prev.impactId !== state.activeGraphic?.id);
+                const animClass = shouldAnimate ? enterAnimClass : "";
+
+                slot.innerHTML = wrapPositionedGraphic(key, state, zClass, buildInnerFn(animClass));
+                cache[key] = {
+                    visible: true,
+                    key: fullKey,
+                    impactId: key === "impact" ? state.activeGraphic?.id : undefined
+                };
+            }
 
             // 1. PERMANENT UPPER-RIGHT LADY BOMBERS LOGO BUG
-            html += wrapPositionedGraphic("logo", state, "z-20", buildCornerLogoHTML(state, isMini));
+            setSlot(
+                "logo",
+                true,
+                `${state.cornerLogo || "default"}`,
+                () => buildCornerLogoHTML(state, isMini),
+                "z-20",
+                ""
+            );
 
             // 2. TOP INFO / TOURNAMENT PILL
-            if (state.tickerVisible && state.tickerText) {
-                const pillSize = isMini
-                    ? "px-2.5 py-0.5 text-[9px] border"
-                    : "px-4 py-1 text-sm border-2";
-                html += wrapPositionedGraphic("ticker", state, "z-20", `
-                    <div class="anim-pop rounded-full bg-gradient-to-r from-[#0038A8] via-slate-900 to-red-600 border-white/40 shadow-lg font-broadcast font-extrabold uppercase tracking-widest text-white whitespace-nowrap ${pillSize}">
-                        ${escapeHTML(state.tickerText)}
-                    </div>
-                `);
-            }
+            const showTicker = !!(state.tickerVisible && state.tickerText);
+            setSlot(
+                "ticker",
+                showTicker,
+                `${state.tickerText || ""}`,
+                (anim) => {
+                    const pillSize = isMini ? "px-2.5 py-0.5 text-[9px] border" : "px-4 py-1 text-sm border-2";
+                    return `
+                        <div class="${anim} rounded-full bg-gradient-to-r from-[#0038A8] via-slate-900 to-red-600 border-white/40 shadow-lg font-broadcast font-extrabold uppercase tracking-widest text-white whitespace-nowrap ${pillSize}">
+                            ${escapeHTML(state.tickerText)}
+                        </div>
+                    `;
+                },
+                "z-20",
+                "anim-pop"
+            );
 
-            // 3. LIVE SCOREBUG (Compact Broadcast Design, Solid Team Colors, No Pitch Count)
-            if (state.scorebugVisible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible)) {
-                const awayText = getContrastTextColor(state.away.color);
-                const homeText = getContrastTextColor(state.home.color);
-                const clockStr = formatElapsedMs(getCurrentClockMs(state.clock));
-                const showClock = state.clock && state.clock.visible;
+            // 3. LIVE SCOREBUG (Zero-Flash In-Place Updates)
+            const showScorebug = !!(state.scorebugVisible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible));
+            const scorebugKey = [
+                state.away.name, state.away.color, state.away.score, state.away.logo,
+                state.home.name, state.home.color, state.home.score, state.home.logo,
+                state.half, state.inning, state.outs,
+                state.bases.first, state.bases.second, state.bases.third,
+                state.clock?.visible, state.clock?.running, state.clock?.elapsedMs, state.clock?.startedAt
+            ].join("|");
 
-                const outsDots = [0, 1].map(i => {
-                    const active = state.outs > i;
-                    const dotClass = isMini ? "w-1.5 h-1.5" : "w-2.5 h-2.5";
-                    return `<span class="${dotClass} rounded-full border ${active ? "bg-red-500 border-red-300 shadow-[0_0_6px_#ef4444]" : "bg-slate-800 border-slate-600"}"></span>`;
-                }).join("");
+            setSlot(
+                "scorebug",
+                showScorebug,
+                scorebugKey,
+                (anim) => {
+                    const awayText = getContrastTextColor(state.away.color);
+                    const homeText = getContrastTextColor(state.home.color);
+                    const clockStr = formatElapsedMs(getCurrentClockMs(state.clock));
+                    const showClock = state.clock && state.clock.visible;
 
-                const baseBox = isMini ? "w-2 h-2" : "w-3.5 h-3.5";
-                const basesHTML = `
-                    <div class="relative ${isMini ? "w-7 h-5" : "w-12 h-8"} flex items-center justify-center">
-                        <span class="absolute top-0 left-1/2 -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.second ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
-                        <span class="absolute bottom-0 left-[22%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.third ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
-                        <span class="absolute bottom-0 left-[78%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.first ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
-                    </div>
-                `;
+                    const outsDots = [0, 1].map(i => {
+                        const active = state.outs > i;
+                        const dotClass = isMini ? "w-1.5 h-1.5" : "w-2.5 h-2.5";
+                        return `<span class="${dotClass} rounded-full border ${active ? "bg-red-500 border-red-300 shadow-[0_0_6px_#ef4444]" : "bg-slate-800 border-slate-600"}"></span>`;
+                    }).join("");
 
-                const awayLogo = state.away.logo
-                    ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
-                    : "";
-                const homeLogo = state.home.logo
-                    ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
-                    : "";
+                    const baseBox = isMini ? "w-2 h-2" : "w-3.5 h-3.5";
+                    const basesHTML = `
+                        <div class="relative ${isMini ? "w-7 h-5" : "w-12 h-8"} flex items-center justify-center">
+                            <span class="absolute top-0 left-1/2 -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.second ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                            <span class="absolute bottom-0 left-[22%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.third ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                            <span class="absolute bottom-0 left-[78%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.first ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                        </div>
+                    `;
 
-                html += wrapPositionedGraphic("scorebug", state, "z-20", `
-                    <div class="anim-slide-up flex items-stretch rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.85)] border ${isMini ? "border-blue-400/60" : "border-2 border-blue-400/70"} bg-slate-950/95">
-                        <!-- Teams & Scores -->
-                        <div class="flex flex-col divide-y divide-black/30">
-                            <!-- Away Row (Solid Team Color) -->
-                            <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
-                                style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
-                                <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
-                                    ${awayLogo}
-                                    <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.away.name)}</span>
+                    const awayLogo = state.away.logo
+                        ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
+                        : "";
+                    const homeLogo = state.home.logo
+                        ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
+                        : "";
+
+                    return `
+                        <div class="${anim} flex items-stretch rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.85)] border ${isMini ? "border-blue-400/60" : "border-2 border-blue-400/70"} bg-slate-950/95">
+                            <div class="flex flex-col divide-y divide-black/30">
+                                <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
+                                    style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
+                                    <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
+                                        ${awayLogo}
+                                        <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.away.name)}</span>
+                                    </div>
+                                    <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.away.score}</span>
                                 </div>
-                                <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.away.score}</span>
-                            </div>
-                            <!-- Home Row (Solid Team Color) -->
-                            <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
-                                style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
-                                <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
-                                    ${homeLogo}
-                                    <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.home.name)}</span>
+                                <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
+                                    style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
+                                    <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
+                                        ${homeLogo}
+                                        <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.home.name)}</span>
+                                    </div>
+                                    <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.home.score}</span>
                                 </div>
-                                <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.home.score}</span>
                             </div>
-                        </div>
-
-                        <!-- Inning & Outs -->
-                        <div class="flex flex-col items-center justify-center bg-[#071a42] border-l border-white/15 ${isMini ? "px-1.5 py-0.5" : "px-3 py-1"}">
-                            <div class="flex items-center gap-0.5 font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold text-white leading-none">
-                                <span class="text-red-400 ${isMini ? "text-[8px]" : "text-xs"}">${state.half === "TOP" ? "▲" : "▼"}</span>
-                                <span>${state.inning}</span>
+                            <div class="flex flex-col items-center justify-center bg-[#071a42] border-l border-white/15 ${isMini ? "px-1.5 py-0.5" : "px-3 py-1"}">
+                                <div class="flex items-center gap-0.5 font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold text-white leading-none">
+                                    <span class="text-red-400 ${isMini ? "text-[8px]" : "text-xs"}">${state.half === "TOP" ? "▲" : "▼"}</span>
+                                    <span>${state.inning}</span>
+                                </div>
+                                <div class="flex items-center gap-1 ${isMini ? "mt-0.5" : "mt-1.5"}">
+                                    ${outsDots}
+                                </div>
                             </div>
-                            <div class="flex items-center gap-1 ${isMini ? "mt-0.5" : "mt-1.5"}">
-                                ${outsDots}
+                            <div class="flex items-center justify-center bg-slate-950 border-l border-white/15 ${isMini ? "px-1" : "px-2"}">
+                                ${basesHTML}
                             </div>
-                        </div>
-
-                        <!-- Bases Diamond -->
-                        <div class="flex items-center justify-center bg-slate-950 border-l border-white/15 ${isMini ? "px-1" : "px-2"}">
-                            ${basesHTML}
-                        </div>
-
-                        ${showClock ? `
-                        <!-- Live Game Stopwatch -->
-                        <div class="flex flex-col items-center justify-center bg-slate-900 border-l border-white/15 ${isMini ? "px-1.5" : "px-2.5"}">
-                            <span class="font-bold uppercase tracking-wider text-slate-400 ${isMini ? "text-[6px]" : "text-[9px]"} leading-none">TIME</span>
-                            <span data-live-clock="true" class="font-broadcast ${isMini ? "text-[10px]" : "text-base"} font-extrabold tabular-nums text-white leading-tight">${clockStr}</span>
-                        </div>
-                        ` : ""}
-                    </div>
-                `);
-            }
-
-            // 4. NOW BATTING LOWER-THIRD (RED / WHITE / BLUE WITH PLAYER PHOTO)
-            if (state.batter && state.batter.visible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible)) {
-                const teamName = state.batter.team === "away" ? state.away.name : state.home.name;
-                const hasPhoto = !!(state.batter.photo && state.batter.photo.trim() !== "");
-                html += wrapPositionedGraphic("batter", state, "z-20", `
-                    <div class="anim-slide-up flex items-stretch rounded-xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.85)] border-2 border-white/80 bg-[#0038A8]">
-                        ${hasPhoto ? `
-                        <div class="${isMini ? "w-10 h-10" : "w-16 h-16"} shrink-0 bg-slate-900 border-r-2 border-white overflow-hidden">
-                            <img src="${escapeHTML(state.batter.photo)}" alt="" class="w-full h-full object-cover object-top" />
-                        </div>
-                        ` : ""}
-                        <div class="flex flex-col justify-between min-w-0">
-                            <div class="bg-red-600 text-white font-broadcast font-extrabold uppercase tracking-widest flex items-center justify-between gap-2 ${isMini ? "px-2 py-0.5 text-[7px]" : "px-3 py-0.5 text-xs"}">
-                                <span>NOW BATTING</span>
-                                <span class="text-white/85 truncate">${escapeHTML(teamName)}</span>
-                            </div>
-                            <div class="flex items-center gap-2 ${isMini ? "px-2 py-1" : "px-3 py-1.5"} bg-gradient-to-r from-[#0038A8] to-blue-800">
-                                <span class="bg-white text-[#0038A8] font-broadcast font-extrabold rounded ${isMini ? "px-1 text-[10px]" : "px-2 py-0.5 text-lg"} leading-none">
-                                    #${escapeHTML(state.batter.number || "0")}
-                                </span>
-                                <span class="font-broadcast font-extrabold uppercase tracking-wide text-white whitespace-nowrap ${isMini ? "text-xs" : "text-2xl"} leading-none">
-                                    ${escapeHTML(state.batter.name || "BATTER")}
-                                </span>
-                                ${state.batter.pos ? `
-                                <span class="font-broadcast font-bold uppercase text-blue-200 ${isMini ? "text-[9px]" : "text-sm"} leading-none">
-                                    ${escapeHTML(state.batter.pos)}
-                                </span>
-                                ` : ""}
-                            </div>
-                        </div>
-                    </div>
-                `);
-            }
-
-            // 5. FULL-SCREEN BREAK / FINAL SCORE CARD
-            if (state.bigScoreboardVisible) {
-                const awayText = getContrastTextColor(state.away.color);
-                const homeText = getContrastTextColor(state.home.color);
-                html += wrapPositionedGraphic("bigScoreboard", state, "z-30", `
-                    <div class="anim-pop ${isMini ? "w-[230px]" : "w-[500px] max-w-[90vw]"} rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-2 border-white/70 bg-slate-950/95">
-                        <div class="bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 text-center ${isMini ? "py-1 px-2" : "py-2 px-4"}">
-                            <div class="font-broadcast font-extrabold uppercase tracking-widest text-white ${isMini ? "text-xs" : "text-2xl"}">
-                                ${escapeHTML(state.bigScoreboardTitle || "END OF INNING")}
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 divide-x divide-white/20">
-                            <!-- Away Column -->
-                            <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
-                                style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
-                                ${state.away.logo ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
-                                <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.away.name)}</div>
-                                <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.away.score}</div>
-                            </div>
-                            <!-- Home Column -->
-                            <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
-                                style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
-                                ${state.home.logo ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
-                                <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.home.name)}</div>
-                                <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.home.score}</div>
-                            </div>
-                        </div>
-                        <div class="bg-slate-950 text-center font-broadcast font-bold uppercase tracking-widest text-slate-300 ${isMini ? "py-0.5 text-[9px]" : "py-1.5 text-sm"}">
-                            ${state.half} ${state.inning} • ${state.outs} ${state.outs === 1 ? "OUT" : "OUTS"}
-                        </div>
-                    </div>
-                `);
-            }
-
-            // 5.5. PRE-GAME STARTING FIELD LINEUP / DEFENSE GRAPHIC
-            if (state.defense && state.defense.visible && !state.bigScoreboardVisible) {
-                html += wrapPositionedGraphic("defense", state, "z-30", buildDefenseCardHTML(state, isMini ? "mini" : "overlay"));
-            }
-
-            // 6. INSTANT IMPACT GRAPHIC BANNER
-            if (state.activeGraphic) {
-                const g = state.activeGraphic;
-                const styles = {
-                    homerun: "from-red-600 via-orange-500 to-amber-500 border-amber-200",
-                    strikeout: "from-[#0038A8] via-blue-700 to-indigo-800 border-blue-200",
-                    grandslam: "from-amber-500 via-red-600 to-red-800 border-yellow-200",
-                    doubleplay: "from-emerald-600 via-teal-600 to-emerald-800 border-emerald-200",
-                    rbi: "from-blue-600 via-cyan-600 to-[#0038A8] border-cyan-200",
-                    pitching: "from-slate-800 via-slate-700 to-slate-900 border-slate-300",
-                    bomberswin: "from-[#0038A8] via-blue-700 to-red-600 border-white"
-                };
-                const bgClass = styles[g.type] || styles.homerun;
-
-                let impactLogoSrc = "";
-                if (state.impactLogoTeam === "home") impactLogoSrc = state.home.logo || state.cornerLogo || "";
-                else if (state.impactLogoTeam === "away") impactLogoSrc = state.away.logo || "";
-
-                html += wrapPositionedGraphic("impact", state, "z-40", `
-                    <div class="anim-impact sheen-overlay relative overflow-hidden rounded-2xl bg-gradient-to-r ${bgClass} border-2 shadow-[0_18px_50px_rgba(0,0,0,0.85)] flex items-center ${isMini ? "gap-2 px-4 py-2" : "gap-4 px-8 py-4"}">
-                        ${impactLogoSrc ? `<img src="${escapeHTML(impactLogoSrc)}" alt="" class="${isMini ? "w-8 h-8" : "w-16 h-16"} object-contain drop-shadow-lg shrink-0" />` : ""}
-                        <div class="text-center">
-                            <div class="font-broadcast font-extrabold italic uppercase tracking-wider text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)] leading-none ${isMini ? "text-xl" : "text-5xl"}">
-                                ${escapeHTML(g.title)}
-                            </div>
-                            ${g.subtitle ? `
-                            <div class="font-broadcast font-bold uppercase tracking-widest text-white/90 ${isMini ? "text-[8px] mt-0.5" : "text-lg mt-1"}">
-                                ${escapeHTML(g.subtitle)}
+                            ${showClock ? `
+                            <div class="flex flex-col items-center justify-center bg-slate-900 border-l border-white/15 ${isMini ? "px-1.5" : "px-2.5"}">
+                                <span class="font-bold uppercase tracking-wider text-slate-400 ${isMini ? "text-[6px]" : "text-[9px]"} leading-none">TIME</span>
+                                <span data-live-clock="true" class="font-broadcast ${isMini ? "text-[10px]" : "text-base"} font-extrabold tabular-nums text-white leading-tight">${clockStr}</span>
                             </div>
                             ` : ""}
                         </div>
-                    </div>
-                `);
-            }
+                    `;
+                },
+                "z-20",
+                "anim-slide-up"
+            );
 
-            return html;
+            // 4. NOW BATTING LOWER-THIRD (RED / WHITE / BLUE WITH PLAYER PHOTO)
+            const showBatter = !!(state.batter && state.batter.visible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible));
+            const batterTeamName = state.batter?.team === "away" ? state.away.name : state.home.name;
+            const batterKey = `${state.batter?.number}|${state.batter?.name}|${state.batter?.pos}|${state.batter?.team}|${batterTeamName}|${state.batter?.photo || ""}`;
+
+            setSlot(
+                "batter",
+                showBatter,
+                batterKey,
+                (anim) => {
+                    const hasPhoto = !!(state.batter.photo && state.batter.photo.trim() !== "");
+                    return `
+                        <div class="${anim} flex items-stretch rounded-xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.85)] border-2 border-white/80 bg-[#0038A8]">
+                            ${hasPhoto ? `
+                            <div class="${isMini ? "w-10 h-10" : "w-16 h-16"} shrink-0 bg-slate-900 border-r-2 border-white overflow-hidden">
+                                <img src="${escapeHTML(state.batter.photo)}" alt="" class="w-full h-full object-cover object-top" />
+                            </div>
+                            ` : ""}
+                            <div class="flex flex-col justify-between min-w-0">
+                                <div class="bg-red-600 text-white font-broadcast font-extrabold uppercase tracking-widest flex items-center justify-between gap-2 ${isMini ? "px-2 py-0.5 text-[7px]" : "px-3 py-0.5 text-xs"}">
+                                    <span>NOW BATTING</span>
+                                    <span class="text-white/85 truncate">${escapeHTML(batterTeamName)}</span>
+                                </div>
+                                <div class="flex items-center gap-2 ${isMini ? "px-2 py-1" : "px-3 py-1.5"} bg-gradient-to-r from-[#0038A8] to-blue-800">
+                                    <span class="bg-white text-[#0038A8] font-broadcast font-extrabold rounded ${isMini ? "px-1 text-[10px]" : "px-2 py-0.5 text-lg"} leading-none">
+                                        #${escapeHTML(state.batter.number || "0")}
+                                    </span>
+                                    <span class="font-broadcast font-extrabold uppercase tracking-wide text-white whitespace-nowrap ${isMini ? "text-xs" : "text-2xl"} leading-none">
+                                        ${escapeHTML(state.batter.name || "BATTER")}
+                                    </span>
+                                    ${state.batter.pos ? `
+                                    <span class="font-broadcast font-bold uppercase text-blue-200 ${isMini ? "text-[9px]" : "text-sm"} leading-none">
+                                        ${escapeHTML(state.batter.pos)}
+                                    </span>
+                                    ` : ""}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                },
+                "z-20",
+                "anim-slide-up"
+            );
+
+            // 5. FULL-SCREEN BREAK / FINAL SCORE CARD
+            const bigBoardKey = [
+                state.bigScoreboardTitle,
+                state.away.name, state.away.color, state.away.score, state.away.logo,
+                state.home.name, state.home.color, state.home.score, state.home.logo,
+                state.half, state.inning, state.outs
+            ].join("|");
+
+            setSlot(
+                "bigScoreboard",
+                !!state.bigScoreboardVisible,
+                bigBoardKey,
+                (anim) => {
+                    const awayText = getContrastTextColor(state.away.color);
+                    const homeText = getContrastTextColor(state.home.color);
+                    return `
+                        <div class="${anim} ${isMini ? "w-[230px]" : "w-[500px] max-w-[90vw]"} rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-2 border-white/70 bg-slate-950/95">
+                            <div class="bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 text-center ${isMini ? "py-1 px-2" : "py-2 px-4"}">
+                                <div class="font-broadcast font-extrabold uppercase tracking-widest text-white ${isMini ? "text-xs" : "text-2xl"}">
+                                    ${escapeHTML(state.bigScoreboardTitle || "END OF INNING")}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 divide-x divide-white/20">
+                                <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
+                                    style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
+                                    ${state.away.logo ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
+                                    <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.away.name)}</div>
+                                    <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.away.score}</div>
+                                </div>
+                                <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
+                                    style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
+                                    ${state.home.logo ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
+                                    <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.home.name)}</div>
+                                    <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.home.score}</div>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 text-center font-broadcast font-bold uppercase tracking-widest text-slate-300 ${isMini ? "py-0.5 text-[9px]" : "py-1.5 text-sm"}">
+                                ${state.half} ${state.inning} • ${state.outs} ${state.outs === 1 ? "OUT" : "OUTS"}
+                            </div>
+                        </div>
+                    `;
+                },
+                "z-30",
+                "anim-pop"
+            );
+
+            // 5.5. PRE-GAME STARTING FIELD LINEUP / DEFENSE GRAPHIC
+            const showDefense = !!(state.defense && state.defense.visible && !state.bigScoreboardVisible);
+            const defenseKey = showDefense ? JSON.stringify(state.defense) + "|" + (state.home.logo || "") + "|" + (state.away.logo || "") : "";
+            setSlot(
+                "defense",
+                showDefense,
+                defenseKey,
+                () => buildDefenseCardHTML(state, isMini ? "mini" : "overlay"),
+                "z-30",
+                ""
+            );
+
+            // 6. INSTANT IMPACT GRAPHIC BANNER (6-Second Auto-Run + Auto-Fade Out)
+            const g = state.activeGraphic;
+            const impactExpired = g && g.expiresAt && Date.now() > g.expiresAt;
+            const showImpact = !!(g && !impactExpired);
+            const impactKey = showImpact ? `${g.id}|${g.type}|${g.title}|${g.subtitle}|${state.impactLogoTeam}` : "";
+
+            setSlot(
+                "impact",
+                showImpact,
+                impactKey,
+                (anim) => {
+                    const styles = {
+                        homerun: "from-red-600 via-orange-500 to-amber-500 border-amber-200",
+                        strikeout: "from-[#0038A8] via-blue-700 to-indigo-800 border-blue-200",
+                        grandslam: "from-amber-500 via-red-600 to-red-800 border-yellow-200",
+                        doubleplay: "from-emerald-600 via-teal-600 to-emerald-800 border-emerald-200",
+                        rbi: "from-blue-600 via-cyan-600 to-[#0038A8] border-cyan-200",
+                        pitching: "from-slate-800 via-slate-700 to-slate-900 border-slate-300",
+                        bomberswin: "from-[#0038A8] via-blue-700 to-red-600 border-white"
+                    };
+                    const bgClass = styles[g.type] || styles.homerun;
+
+                    let impactLogoSrc = "";
+                    if (state.impactLogoTeam === "home") impactLogoSrc = state.home.logo || state.cornerLogo || "";
+                    else if (state.impactLogoTeam === "away") impactLogoSrc = state.away.logo || "";
+
+                    return `
+                        <div class="${anim} sheen-overlay relative overflow-hidden rounded-2xl bg-gradient-to-r ${bgClass} border-2 shadow-[0_18px_50px_rgba(0,0,0,0.85)] flex items-center ${isMini ? "gap-2 px-4 py-2" : "gap-4 px-8 py-4"}">
+                            ${impactLogoSrc ? `<img src="${escapeHTML(impactLogoSrc)}" alt="" class="${isMini ? "w-8 h-8" : "w-16 h-16"} object-contain drop-shadow-lg shrink-0" />` : ""}
+                            <div class="text-center">
+                                <div class="font-broadcast font-extrabold italic uppercase tracking-wider text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)] leading-none ${isMini ? "text-xl" : "text-5xl"}">
+                                    ${escapeHTML(g.title)}
+                                </div>
+                                ${g.subtitle ? `
+                                <div class="font-broadcast font-bold uppercase tracking-widest text-white/90 ${isMini ? "text-[8px] mt-0.5" : "text-lg mt-1"}">
+                                    ${escapeHTML(g.subtitle)}
+                                </div>
+                                ` : ""}
+                            </div>
+                        </div>
+                    `;
+                },
+                "z-40",
+                "anim-impact"
+            );
         }
 
         // ==================== RENDER ALL VIEWS ====================
@@ -1650,16 +1768,16 @@
             if (!btn) return;
             btn.textContent = isOn ? onText : offText;
             btn.className = isOn
-                ? "px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 border border-emerald-300 transition active:scale-95"
-                : "px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95";
+                ? "px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 border border-emerald-300 transition active:scale-95"
+                : "px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95";
         }
 
         function renderAll() {
-            // Render Overlay Stage if in overlay mode
+            // Render Overlay Stage if in overlay mode (zero-flicker slot updater)
             if (currentMode === "overlay") {
                 try {
                     const stage = document.getElementById("overlay-stage");
-                    if (stage) stage.innerHTML = renderStageHTML(gameState, false);
+                    if (stage) updateStageNoFlicker(stage, gameState, false);
                 } catch (err) {
                     console.error("Overlay render error:", err);
                 }
@@ -1670,7 +1788,7 @@
             if (currentMode === "controller") {
                 try {
                     const miniStage = document.getElementById("mini-preview-stage");
-                    if (miniStage) miniStage.innerHTML = renderStageHTML(gameState, true);
+                    if (miniStage) updateStageNoFlicker(miniStage, gameState, true);
                 } catch (err) {
                     console.error("Preview render error:", err);
                 }
@@ -1691,22 +1809,22 @@
                         if (!b) return;
                         const active = gameState.outs === n;
                         b.className = active
-                            ? "py-3 rounded-xl font-extrabold text-sm border bg-red-600 border-red-400 text-white shadow-lg shadow-red-900/40 transition active:scale-95"
-                            : "py-3 rounded-xl font-bold text-sm border bg-slate-950 border-slate-800 text-slate-400 hover:text-white transition active:scale-95";
+                            ? "py-2 rounded-lg font-extrabold text-xs border bg-red-600 border-red-400 text-white shadow shadow-red-900/40 transition active:scale-95"
+                            : "py-2 rounded-lg font-bold text-xs border bg-slate-950 border-slate-800 text-slate-400 hover:text-white transition active:scale-95";
                     });
 
-                    // Bases Buttons (clean positioning preserved)
+                    // Bases Buttons (compact phone diamond)
                     const basePosMap = {
                         second: "top-1 left-1/2",
-                        third: "bottom-2 left-[24%]",
-                        first: "bottom-2 left-[76%]"
+                        third: "bottom-1 left-[22%]",
+                        first: "bottom-1 left-[78%]"
                     };
                     ["first", "second", "third"].forEach(baseKey => {
                         const b = document.getElementById(`btn-base-${baseKey}`);
                         if (!b) return;
                         const active = !!gameState.bases[baseKey];
-                        b.className = `absolute ${basePosMap[baseKey]} -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (active
-                            ? "bg-amber-400 border-amber-200 text-slate-950 shadow-lg shadow-amber-500/30"
+                        b.className = `absolute ${basePosMap[baseKey]} -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (active
+                            ? "bg-amber-400 border-amber-200 text-slate-950 shadow shadow-amber-500/30"
                             : "bg-slate-950 border-slate-700 text-slate-400");
                     });
 
@@ -1715,19 +1833,19 @@
                     const clkBtn = document.getElementById("btn-clock-start");
                     if (gameState.clock.running) {
                         clkBtn.textContent = "⏸ Pause";
-                        clkBtn.className = "px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition";
+                        clkBtn.className = "px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-extrabold uppercase transition";
                     } else {
                         clkBtn.textContent = gameState.clock.elapsedMs > 0 ? "▶ Resume" : "▶ Start";
-                        clkBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition";
+                        clkBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition";
                     }
-                    setToggleBtnStyle("btn-clock-visible", gameState.clock.visible, "On Scorebug: ON", "On Scorebug: OFF");
+                    setToggleBtnStyle("btn-clock-visible", gameState.clock.visible, "Show: ON", "Show: OFF");
 
                     const sbBtn = document.getElementById("btn-toggle-scorebug");
                     if (sbBtn) {
                         sbBtn.textContent = gameState.scorebugVisible ? "Scorebug: ON" : "Scorebug: OFF";
                         sbBtn.className = gameState.scorebugVisible
-                            ? "py-3 rounded-2xl font-extrabold text-xs uppercase tracking-wider border bg-emerald-500/20 border-emerald-500/60 text-emerald-300 transition active:scale-95"
-                            : "py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border bg-slate-900 border-slate-800 text-slate-400 transition active:scale-95";
+                            ? "py-2.5 rounded-xl font-extrabold text-xs uppercase tracking-wider border bg-emerald-500/20 border-emerald-500/60 text-emerald-300 transition active:scale-95"
+                            : "py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border bg-slate-900 border-slate-800 text-slate-400 transition active:scale-95";
                     }
                 } catch (err) {
                     console.error("Score tab render error:", err);
@@ -1740,8 +1858,8 @@
                         if (!b) return;
                         const active = (gameState.impactLogoTeam || "home") === k;
                         b.className = active
-                            ? "px-2 py-1 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
-                            : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+                            ? "px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
+                            : "px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
                     });
                     setToggleBtnStyle("btn-toggle-batter", gameState.batter.visible, "● ON AIR", "OFF AIR");
                     setToggleBtnStyle("btn-toggle-bigboard", gameState.bigScoreboardVisible, "● ON AIR", "OFF AIR");
@@ -1769,20 +1887,20 @@
                 }
 
                 // Roster & Starting Field Lineup UIs
-                try { renderRosterUI(); } catch (err) { console.error("Roster render error:", err); }
-                try { renderDefenseControllerUI(); } catch (err) { console.error("Defense render error:", err); }
-            }
-        }
-
-        // Live 1-Second Ticker for Stopwatch
+        // Live Ticker for Stopwatch & Impact Graphic Auto-Expiry Cleanup
         setInterval(() => {
-            if (!gameState.clock || !gameState.clock.running) return;
-            const formatted = formatElapsedMs(getCurrentClockMs(gameState.clock));
-            const ctrlDisp = document.getElementById("ctrl-clock-display");
-            if (ctrlDisp) ctrlDisp.textContent = formatted;
-            document.querySelectorAll('[data-live-clock="true"]').forEach(el => {
-                el.textContent = formatted;
-            });
+            if (gameState.clock && gameState.clock.running) {
+                const formatted = formatElapsedMs(getCurrentClockMs(gameState.clock));
+                const ctrlDisp = document.getElementById("ctrl-clock-display");
+                if (ctrlDisp) ctrlDisp.textContent = formatted;
+                document.querySelectorAll('[data-live-clock="true"]').forEach(el => {
+                    el.textContent = formatted;
+                });
+            }
+            if (gameState.activeGraphic && gameState.activeGraphic.expiresAt && Date.now() > gameState.activeGraphic.expiresAt + 150) {
+                gameState.activeGraphic = null;
+                renderAll();
+            }
         }, 500);
 
         // ==================== SCORE, INNING, BASES & CLOCK ACTIONS ====================
@@ -1855,23 +1973,23 @@
 
         window.toggleScorebug = () => {
             gameState.scorebugVisible = !gameState.scorebugVisible;
-            pushStateToCloud();
-        };
-
-        // ==================== GRAPHICS ACTIONS ====================
-        window.setImpactLogoTeam = (choice) => {
-            gameState.impactLogoTeam = choice;
-            pushStateToCloud();
-        };
-
-        window.triggerGraphic = (type, title, subtitle, durationMs = 5000) => {
-            gameState.activeGraphic = { type, title, subtitle, id: Date.now() };
+        window.triggerGraphic = (type, title, subtitle, durationMs = 6000) => {
+            const now = Date.now();
+            gameState.activeGraphic = {
+                type,
+                title,
+                subtitle,
+                id: now,
+                expiresAt: now + durationMs
+            };
             pushStateToCloud();
             clearTimeout(activeGraphicTimer);
             activeGraphicTimer = setTimeout(() => {
-                gameState.activeGraphic = null;
-                pushStateToCloud();
-            }, durationMs);
+                if (gameState.activeGraphic && gameState.activeGraphic.id === now) {
+                    gameState.activeGraphic = null;
+                    pushStateToCloud();
+                }
+            }, durationMs + 100);
         };
 
         window.hideActiveGraphic = () => {
@@ -2045,7 +2163,7 @@
                 const key = btn.dataset.layoutKey;
                 const active = key === selectedLayoutKey;
                 const spanClass = key === "defense" ? "col-span-3 " : "";
-                btn.className = `layout-key-btn ${spanClass}py-2 px-2 rounded-xl text-xs font-bold border transition ` + (active
+                btn.className = `layout-key-btn ${spanClass}py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition ` + (active
                     ? "bg-[#0038A8] border-blue-400 text-white"
                     : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
             });
@@ -2129,17 +2247,17 @@
         function renderRosterUI() {
             const isHome = rosterTabTeam === "home";
             document.getElementById("btn-roster-home").className = isHome
-                ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0038A8] text-white transition"
-                : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+                ? "px-3 py-1 rounded-md text-xs font-bold bg-[#0038A8] text-white transition"
+                : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
             document.getElementById("btn-roster-away").className = !isHome
-                ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white transition"
-                : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+                ? "px-3 py-1 rounded-md text-xs font-bold bg-red-600 text-white transition"
+                : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
 
             const editBtn = document.getElementById("btn-roster-edit-mode");
-            editBtn.textContent = rosterEditMode ? "✓ Done Editing" : "✏️ Edit Lineup";
+            editBtn.textContent = rosterEditMode ? "✓ Done" : "✏️ Edit";
             editBtn.className = rosterEditMode
-                ? "px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold transition"
-                : "px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition";
+                ? "px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-extrabold transition"
+                : "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition";
 
             document.getElementById("roster-list-title").textContent = `${isHome ? gameState.home.name : gameState.away.name} Lineup`;
 
@@ -2148,7 +2266,7 @@
             const container = document.getElementById("roster-list-container");
 
             if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">No players yet. Add players below or bulk paste your lineup.</div>`;
+                container.innerHTML = `<div class="text-center py-4 text-xs text-slate-500">No players yet. Open "Add Player / Bulk Paste" below.</div>`;
                 return;
             }
 
@@ -2158,20 +2276,20 @@
 
                 if (rosterEditMode) {
                     return `
-                        <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800">
-                            <span class="text-[11px] font-bold text-slate-500 w-5 text-center">${idx + 1}.</span>
+                        <div class="flex items-center gap-2 p-1.5 rounded-lg bg-slate-950 border border-slate-800">
+                            <span class="text-[10px] font-bold text-slate-500 w-4 text-center">${idx + 1}.</span>
                             <button type="button" onclick="triggerExistingPhotoUpload(${idx})" title="Upload Photo"
-                                class="w-9 h-9 rounded-full overflow-hidden border border-slate-600 bg-slate-900 flex items-center justify-center shrink-0">
-                                ${hasPhoto ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-full h-full object-cover object-top" />` : `<span class="text-sm">📷</span>`}
+                                class="w-8 h-8 rounded-full overflow-hidden border border-slate-600 bg-slate-900 flex items-center justify-center shrink-0">
+                                ${hasPhoto ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-full h-full object-cover object-top" />` : `<span class="text-xs">📷</span>`}
                             </button>
                             <div class="flex-1 min-w-0">
-                                <div class="font-broadcast text-base font-bold uppercase text-white truncate">#${escapeHTML(p.number)} ${escapeHTML(p.name)}</div>
-                                <div class="text-[10px] text-slate-400 uppercase">${escapeHTML(p.pos || "Player")}</div>
+                                <div class="font-broadcast text-sm font-bold uppercase text-white truncate leading-tight">#${escapeHTML(p.number)} ${escapeHTML(p.name)}</div>
+                                <div class="text-[9px] text-slate-400 uppercase">${escapeHTML(p.pos || "Player")}</div>
                             </div>
                             <div class="flex items-center gap-1">
-                                <button type="button" onclick="moveRosterPlayer(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">▲</button>
-                                <button type="button" onclick="moveRosterPlayer(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">▼</button>
-                                <button type="button" onclick="deleteRosterPlayer(${idx})" class="w-7 h-7 rounded-lg bg-red-900/60 text-red-300 text-xs font-bold">✕</button>
+                                <button type="button" onclick="moveRosterPlayer(${idx}, -1)" class="w-7 h-7 rounded bg-slate-800 text-[11px] font-bold">▲</button>
+                                <button type="button" onclick="moveRosterPlayer(${idx}, 1)" class="w-7 h-7 rounded bg-slate-800 text-[11px] font-bold">▼</button>
+                                <button type="button" onclick="deleteRosterPlayer(${idx})" class="w-7 h-7 rounded bg-red-900/60 text-red-300 text-[11px] font-bold">✕</button>
                             </div>
                         </div>
                     `;
@@ -2179,16 +2297,16 @@
 
                 return `
                     <button type="button" onclick="tapRosterPlayer(${idx})"
-                        class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition active:scale-[0.98] ${isUp ? "bg-[#0038A8]/35 border-blue-400 shadow" : "bg-slate-950 hover:bg-slate-900 border-slate-800"}">
-                        <span class="text-xs font-bold text-slate-500 w-4 text-center">${idx + 1}</span>
+                        class="w-full flex items-center gap-2 p-1.5 rounded-lg border text-left transition active:scale-[0.98] ${isUp ? "bg-[#0038A8]/35 border-blue-400 shadow" : "bg-slate-950 hover:bg-slate-900 border-slate-800"}">
+                        <span class="text-[11px] font-bold text-slate-500 w-4 text-center">${idx + 1}</span>
                         ${hasPhoto
-                            ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-9 h-9 rounded-full object-cover object-top border border-white/60 shrink-0" />`
-                            : `<span class="w-9 h-9 rounded-full bg-[#0038A8] text-white font-broadcast text-base font-extrabold flex items-center justify-center shrink-0">#${escapeHTML(p.number)}</span>`}
+                            ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-8 h-8 rounded-full object-cover object-top border border-white/60 shrink-0" />`
+                            : `<span class="w-8 h-8 rounded-full bg-[#0038A8] text-white font-broadcast text-sm font-extrabold flex items-center justify-center shrink-0">#${escapeHTML(p.number)}</span>`}
                         <div class="flex-1 min-w-0">
-                            <div class="font-broadcast text-lg font-extrabold uppercase text-white leading-tight truncate">${escapeHTML(p.name)}</div>
-                            <div class="text-[10px] font-bold uppercase text-slate-400">#${escapeHTML(p.number)} ${p.pos ? "• " + escapeHTML(p.pos) : ""}</div>
+                            <div class="font-broadcast text-base font-extrabold uppercase text-white leading-tight truncate">${escapeHTML(p.name)}</div>
+                            <div class="text-[9px] font-bold uppercase text-slate-400">#${escapeHTML(p.number)} ${p.pos ? "• " + escapeHTML(p.pos) : ""}</div>
                         </div>
-                        <span class="text-[10px] font-extrabold uppercase px-2 py-1 rounded-lg ${isUp ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300"}">
+                        <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-md ${isUp ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300"}">
                             ${isUp ? "ON AIR" : "BAT"}
                         </span>
                     </button>
@@ -2640,7 +2758,7 @@
             const box = document.getElementById("mini-preview-container");
             const btn = document.getElementById("btn-toggle-preview");
             const isHidden = box.classList.toggle("hidden");
-            btn.textContent = isHidden ? "Show Preview" : "Hide Preview";
+            btn.textContent = isHidden ? "Show View" : "Hide View";
         };
 
         // Landing Buttons
@@ -2661,8 +2779,8 @@
                 document.querySelectorAll(".ctrl-tab").forEach(b => {
                     const active = b.dataset.tab === target;
                     b.className = active
-                        ? "ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold bg-[#0038A8] text-white transition"
-                        : "ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition";
+                        ? "ctrl-tab py-2 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                        : "ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
                 });
                 ["game", "graphics", "roster", "field", "setup"].forEach(t => {
                     document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
