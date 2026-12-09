@@ -1043,6 +1043,41 @@
             return total;
         }
 
+        // Compresses uploaded player headshots (cropped square JPEG) or logos (PNG with transparency)
+        function compressImageFile(file, maxSize, preserveAlpha) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("File read failed"));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Invalid image"));
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const ctx = canvas.getContext("2d");
+                        if (preserveAlpha) {
+                            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                            canvas.width = Math.max(1, Math.round(img.width * scale));
+                            canvas.height = Math.max(1, Math.round(img.height * scale));
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL("image/png"));
+                        } else {
+                            // Square face-biased crop for player headshots
+                            canvas.width = maxSize;
+                            canvas.height = maxSize;
+                            const side = Math.min(img.width, img.height);
+                            const sx = Math.floor((img.width - side) / 2);
+                            const sy = Math.floor((img.height - side) * 0.2);
+                            ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+                            resolve(canvas.toDataURL("image/jpeg", 0.78));
+                        }
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         let toastTimer = null;
         function showToast(msg) {
             const el = document.getElementById("toast-box");
@@ -1454,9 +1489,6 @@
             if (!stageSlotCache[stageId]) stageSlotCache[stageId] = {};
             const cache = stageSlotCache[stageId];
 
-            const slotOrder = ["logo", "ticker", "scorebug", "batter", "bigScoreboard", "defense", "impact"];
-
-            // Helper to update a single slot only when its content or layout actually changes
             function setSlot(key, isVisible, renderKey, buildInnerFn, zClass, enterAnimClass) {
                 let slot = stageEl.querySelector(`[data-stage-slot="${key}"]`);
                 if (!slot) {
@@ -1481,12 +1513,9 @@
                 const fullKey = `${layoutSig}||${renderKey}`;
 
                 if (prev.visible && prev.key === fullKey) {
-                    // Nothing changed in this slot — leave DOM untouched (zero flicker!)
                     return;
                 }
 
-                // Only play entrance animation when transitioning from hidden -> visible,
-                // or when an impact graphic ID / batter identity changes
                 const shouldAnimate = !prev.visible || (key === "impact" && prev.impactId !== state.activeGraphic?.id);
                 const animClass = shouldAnimate ? enterAnimClass : "";
 
@@ -1773,7 +1802,6 @@
         }
 
         function renderAll() {
-            // Render Overlay Stage if in overlay mode (zero-flicker slot updater)
             if (currentMode === "overlay") {
                 try {
                     const stage = document.getElementById("overlay-stage");
@@ -1784,7 +1812,6 @@
                 return;
             }
 
-            // Render Mini Preview & Controller UI if in controller mode
             if (currentMode === "controller") {
                 try {
                     const miniStage = document.getElementById("mini-preview-stage");
@@ -1803,7 +1830,6 @@
                     document.getElementById("ctrl-home-swatch").style.backgroundColor = gameState.home.color;
                     document.getElementById("ctrl-inning-display").textContent = `${gameState.half === "TOP" ? "▲" : "▼"} ${gameState.half} ${gameState.inning}`;
 
-                    // Outs Buttons
                     [0, 1, 2].forEach(n => {
                         const b = document.getElementById(`btn-outs-${n}`);
                         if (!b) return;
@@ -1813,7 +1839,6 @@
                             : "py-2 rounded-lg font-bold text-xs border bg-slate-950 border-slate-800 text-slate-400 hover:text-white transition active:scale-95";
                     });
 
-                    // Bases Buttons (compact phone diamond)
                     const basePosMap = {
                         second: "top-1 left-1/2",
                         third: "bottom-1 left-[22%]",
@@ -1828,7 +1853,6 @@
                             : "bg-slate-950 border-slate-700 text-slate-400");
                     });
 
-                    // Stopwatch UI
                     document.getElementById("ctrl-clock-display").textContent = formatElapsedMs(getCurrentClockMs(gameState.clock));
                     const clkBtn = document.getElementById("btn-clock-start");
                     if (gameState.clock.running) {
@@ -1900,21 +1924,873 @@
             }
         }
 
-        // Live Ticker for Stopwatch & Impact Graphic Auto-Expiry Cleanup
+        // ==================== LIVE STOPWATCH & IMPACT AUTO-CLEANUP ====================
         setInterval(() => {
-// ... existing code ... -->
+            if (currentMode === "landing") return;
+
+            if (gameState.clock && gameState.clock.running) {
+                const formatted = formatElapsedMs(getCurrentClockMs(gameState.clock));
+                const ctrlClock = document.getElementById("ctrl-clock-display");
+                if (ctrlClock) ctrlClock.textContent = formatted;
+                document.querySelectorAll('[data-live-clock="true"]').forEach(el => {
+                    el.textContent = formatted;
+                });
+            }
+
+            if (gameState.activeGraphic && gameState.activeGraphic.expiresAt && Date.now() > gameState.activeGraphic.expiresAt) {
+                gameState.activeGraphic = null;
+                if (currentMode === "overlay") {
+                    const stage = document.getElementById("overlay-stage");
+                    if (stage) updateStageNoFlicker(stage, gameState, false);
+                } else if (currentMode === "controller") {
+                    const mini = document.getElementById("mini-preview-stage");
+                    if (mini) updateStageNoFlicker(mini, gameState, true);
+                }
+            }
+        }, 250);
+
+        // ==================== SCORE, INNING, BASES & CLOCK ACTIONS ====================
+        window.adjustScore = (team, delta) => {
+            gameState[team].score = Math.max(0, (gameState[team].score || 0) + delta);
+            pushStateToCloud();
+        };
+
+        window.nextHalfInning = () => {
+            if (gameState.half === "TOP") {
+                gameState.half = "BOT";
+            } else {
+                gameState.half = "TOP";
+                gameState.inning = (gameState.inning || 1) + 1;
+            }
+            gameState.outs = 0;
+            gameState.bases = { first: false, second: false, third: false };
+            pushStateToCloud();
+        };
+
+        window.prevHalfInning = () => {
+            if (gameState.half === "BOT") {
+                gameState.half = "TOP";
+            } else if ((gameState.inning || 1) > 1) {
+                gameState.half = "BOT";
+                gameState.inning -= 1;
+            }
+            pushStateToCloud();
+        };
+
+        window.setOuts = (n) => {
+            gameState.outs = n;
+            pushStateToCloud();
+        };
+
+        window.toggleBase = (baseKey) => {
+            gameState.bases[baseKey] = !gameState.bases[baseKey];
+            pushStateToCloud();
+        };
+
+        window.clearBases = () => {
+            gameState.bases = { first: false, second: false, third: false };
+            pushStateToCloud();
+        };
+
+        window.toggleClockRunning = () => {
+            const c = gameState.clock;
+            if (c.running) {
+                c.elapsedMs = getCurrentClockMs(c);
+                c.running = false;
+                c.startedAt = null;
+            } else {
+                c.running = true;
+                c.startedAt = Date.now();
+            }
+            pushStateToCloud();
+        };
+
+        window.resetClock = () => {
+            gameState.clock.running = false;
+            gameState.clock.startedAt = null;
+            gameState.clock.elapsedMs = 0;
+            pushStateToCloud();
+        };
+
+        window.toggleClockVisible = () => {
+            gameState.clock.visible = !gameState.clock.visible;
+            pushStateToCloud();
+        };
+
         window.toggleScorebug = () => {
             gameState.scorebugVisible = !gameState.scorebugVisible;
             pushStateToCloud();
         };
 
+        window.confirmGameReset = () => {
+            gameState.away.score = 0;
+            gameState.home.score = 0;
+            gameState.inning = 1;
+            gameState.half = "TOP";
+            gameState.outs = 0;
+            gameState.bases = { first: false, second: false, third: false };
+            gameState.clock.running = false;
+            gameState.clock.startedAt = null;
+            gameState.clock.elapsedMs = 0;
+            gameState.bigScoreboardVisible = false;
+            gameState.activeGraphic = null;
+            gameState.batter.visible = false;
+            gameState.activeBatterIndex = { away: -1, home: -1 };
+            closeModal("modal-reset-confirm");
+            pushStateToCloud();
+            showToast("Game reset to 0–0 Top 1st");
+        };
+
+        // ==================== BROADCAST GRAPHICS ACTIONS ====================
         window.setImpactLogoTeam = (team) => {
             gameState.impactLogoTeam = team;
             pushStateToCloud();
         };
 
         window.triggerGraphic = (type, title, subtitle, durationMs = 6000) => {
-// ... existing code ... -->
+            clearTimeout(activeGraphicTimer);
+            const id = `${type}_${Date.now()}`;
+            gameState.activeGraphic = {
+                id,
+                type,
+                title,
+                subtitle,
+                expiresAt: Date.now() + durationMs
+            };
+            pushStateToCloud();
+
+            activeGraphicTimer = setTimeout(() => {
+                if (gameState.activeGraphic && gameState.activeGraphic.id === id) {
+                    gameState.activeGraphic = null;
+                    pushStateToCloud();
+                }
+            }, durationMs + 150);
+        };
+
+        window.hideActiveGraphic = () => {
+            clearTimeout(activeGraphicTimer);
+            gameState.activeGraphic = null;
+            pushStateToCloud();
+        };
+
+        window.toggleBigScoreboard = () => {
+            gameState.bigScoreboardVisible = !gameState.bigScoreboardVisible;
+            if (gameState.bigScoreboardVisible && gameState.defense) {
+                gameState.defense.visible = false;
+            }
+            pushStateToCloud();
+        };
+
+        window.showBigScoreboardWithTitle = (title) => {
+            gameState.bigScoreboardTitle = title;
+            gameState.bigScoreboardVisible = true;
+            if (gameState.defense) gameState.defense.visible = false;
+            pushStateToCloud();
+        };
+
+        window.toggleBatterCard = () => {
+            gameState.batter.visible = !gameState.batter.visible;
+            pushStateToCloud();
+        };
+
+        window.hideBatterCard = () => {
+            gameState.batter.visible = false;
+            pushStateToCloud();
+        };
+
+        window.pushManualBatter = () => {
+            const num = document.getElementById("input-batter-num").value.trim();
+            const name = document.getElementById("input-batter-name").value.trim();
+            const pos = document.getElementById("input-batter-pos").value.trim();
+            if (!name) {
+                showToast("Enter a batter name first");
+                return;
+            }
+            gameState.batter = {
+                visible: true,
+                number: num || "0",
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
+                team: rosterTabTeam,
+                photo: ""
+            };
+            pushStateToCloud();
+        };
+
+        window.toggleTicker = () => {
+            gameState.tickerVisible = !gameState.tickerVisible;
+            pushStateToCloud();
+        };
+
+        window.updateTickerText = () => {
+            const val = document.getElementById("input-ticker-text").value.trim();
+            gameState.tickerText = val || "14U SOFTBALL • LIVE";
+            gameState.tickerVisible = true;
+            pushStateToCloud();
+        };
+
+        // ==================== ROSTER MANAGER ACTIONS ====================
+        function renderRosterUI() {
+            const list = (gameState.rosters && gameState.rosters[rosterTabTeam]) || [];
+            const activeIdx = (gameState.activeBatterIndex && gameState.activeBatterIndex[rosterTabTeam]) ?? -1;
+
+            ["home", "away"].forEach(t => {
+                const btn = document.getElementById(`btn-roster-${t}`);
+                if (!btn) return;
+                const active = rosterTabTeam === t;
+                btn.className = active
+                    ? "px-3 py-1 rounded-md text-xs font-bold bg-[#0038A8] text-white transition"
+                    : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
+            });
+
+            const editBtn = document.getElementById("btn-roster-edit-mode");
+            if (editBtn) {
+                editBtn.textContent = rosterEditMode ? "✓ Done" : "✏️ Edit";
+                editBtn.className = rosterEditMode
+                    ? "px-2.5 py-1 rounded-lg bg-emerald-600 text-white border border-emerald-400 text-[11px] font-bold transition"
+                    : "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition";
+            }
+
+            const titleEl = document.getElementById("roster-list-title");
+            if (titleEl) {
+                titleEl.textContent = `${rosterTabTeam === "home" ? gameState.home.name : gameState.away.name} Lineup (${list.length})`;
+            }
+
+            const container = document.getElementById("roster-list-container");
+            if (!container) return;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-4 text-xs text-slate-500">No players yet. Open "Add Player / Bulk Paste" below.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((p, idx) => {
+                const isUp = gameState.batter.visible && gameState.batter.team === rosterTabTeam && activeIdx === idx;
+                const photoThumb = p.photo
+                    ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-8 h-8 rounded-full object-cover object-top border border-white/60 shrink-0" />`
+                    : `<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-xs font-extrabold text-blue-300 shrink-0">#${escapeHTML(p.number || "0")}</div>`;
+
+                if (rosterEditMode) {
+                    return `
+                        <div class="flex items-center justify-between gap-1.5 p-1.5 rounded-xl bg-slate-950 border border-slate-800">
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${photoThumb}
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-white truncate">#${escapeHTML(p.number)} ${escapeHTML(p.name)}</div>
+                                    <div class="text-[10px] text-slate-400">${escapeHTML(p.pos || "Player")}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="triggerExistingPlayerPhoto(${idx})" title="Upload Photo"
+                                    class="px-2 py-1 rounded-lg bg-blue-900/50 hover:bg-blue-800 border border-blue-500/40 text-[10px] font-bold text-blue-200">
+                                    📷
+                                </button>
+                                <button type="button" onclick="moveRosterPlayer(${idx}, -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">▲</button>
+                                <button type="button" onclick="moveRosterPlayer(${idx}, 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">▼</button>
+                                <button type="button" onclick="removeRosterPlayer(${idx})" class="w-6 h-6 rounded bg-red-950/70 hover:bg-red-700 text-red-300 text-[10px] font-bold">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <button type="button" onclick="tapRosterPlayer(${idx})"
+                        class="w-full flex items-center justify-between gap-2 p-2 rounded-xl border text-left transition active:scale-[0.99] ${isUp
+                            ? "bg-[#0038A8]/35 border-blue-400 text-white"
+                            : "bg-slate-950 hover:bg-slate-800/80 border-slate-800 text-slate-200"}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-[10px] font-mono text-slate-500 w-3.5 text-right">${idx + 1}.</span>
+                            ${photoThumb}
+                            <div class="min-w-0">
+                                <div class="font-broadcast text-base font-extrabold uppercase tracking-wide truncate leading-tight">
+                                    <span class="text-blue-300">#${escapeHTML(p.number)}</span> ${escapeHTML(p.name)}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${p.pos ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">${escapeHTML(p.pos)}</span>` : ""}
+                            ${isUp ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-[9px] font-extrabold uppercase text-white">UP</span>` : ""}
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        window.setRosterTabTeam = (team) => {
+            rosterTabTeam = team;
+            renderRosterUI();
+        };
+
+        window.toggleRosterEditMode = () => {
+            rosterEditMode = !rosterEditMode;
+            renderRosterUI();
+        };
+
+        window.tapRosterPlayer = (idx) => {
+            const list = gameState.rosters[rosterTabTeam] || [];
+            const p = list[idx];
+            if (!p) return;
+            gameState.activeBatterIndex[rosterTabTeam] = idx;
+            gameState.batter = {
+                visible: true,
+                number: p.number || "0",
+                name: p.name || "BATTER",
+                pos: p.pos || "",
+                team: rosterTabTeam,
+                photo: p.photo || ""
+            };
+            pushStateToCloud();
+        };
+
+        window.advanceNextBatter = () => {
+            const list = gameState.rosters[rosterTabTeam] || [];
+            if (list.length === 0) {
+                showToast("Add players to the lineup first");
+                return;
+            }
+            const curr = gameState.activeBatterIndex[rosterTabTeam] ?? -1;
+            const nextIdx = (curr + 1) % list.length;
+            window.tapRosterPlayer(nextIdx);
+        };
+
+        window.handleNewPlayerPhotoSelect = async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                pendingNewPlayerPhoto = await compressImageFile(file, 160, false);
+                const lbl = document.getElementById("new-player-photo-label");
+                if (lbl) lbl.textContent = "✓ Photo Ready";
+            } catch (e) {
+                showToast("Could not load photo");
+            }
+        };
+
+        window.triggerExistingPlayerPhoto = (idx) => {
+            photoEditTargetIndex = idx;
+            const inp = document.getElementById("input-existing-player-photo");
+            if (inp) {
+                inp.value = "";
+                inp.click();
+            }
+        };
+
+        window.handleExistingPlayerPhotoSelect = async (event) => {
+            const file = event.target.files?.[0];
+            if (!file || photoEditTargetIndex < 0) return;
+            try {
+                const compressed = await compressImageFile(file, 160, false);
+                const list = gameState.rosters[rosterTabTeam] || [];
+                if (list[photoEditTargetIndex]) {
+                    list[photoEditTargetIndex].photo = compressed;
+                    // Also update if player is already on the starting field lineup
+                    if (gameState.defense?.players) {
+                        gameState.defense.players.forEach(dp => {
+                            if (dp.name === list[photoEditTargetIndex].name && dp.number === list[photoEditTargetIndex].number) {
+                                dp.photo = compressed;
+                            }
+                        });
+                    }
+                    pushStateToCloud();
+                    showToast("Player photo saved!");
+                }
+            } catch (e) {
+                showToast("Could not load photo");
+            }
+            photoEditTargetIndex = -1;
+        };
+
+        window.addRosterPlayer = () => {
+            const num = document.getElementById("input-new-num").value.trim();
+            const name = document.getElementById("input-new-name").value.trim();
+            const pos = document.getElementById("input-new-pos").value.trim();
+            if (!name) {
+                showToast("Enter a player name");
+                return;
+            }
+            if (!gameState.rosters[rosterTabTeam]) gameState.rosters[rosterTabTeam] = [];
+            gameState.rosters[rosterTabTeam].push({
+                number: num || "0",
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
+                photo: pendingNewPlayerPhoto || ""
+            });
+            document.getElementById("input-new-num").value = "";
+            document.getElementById("input-new-name").value = "";
+            document.getElementById("input-new-pos").value = "";
+            document.getElementById("input-new-photo").value = "";
+            pendingNewPlayerPhoto = "";
+            const lbl = document.getElementById("new-player-photo-label");
+            if (lbl) lbl.textContent = "📷 Choose Photo";
+            pushStateToCloud();
+            showToast("Player added!");
+        };
+
+        window.removeRosterPlayer = (idx) => {
+            const list = gameState.rosters[rosterTabTeam];
+            if (!list) return;
+            list.splice(idx, 1);
+            pushStateToCloud();
+        };
+
+        window.moveRosterPlayer = (idx, dir) => {
+            const list = gameState.rosters[rosterTabTeam];
+            if (!list) return;
+            const target = idx + dir;
+            if (target < 0 || target >= list.length) return;
+            const [item] = list.splice(idx, 1);
+            list.splice(target, 0, item);
+            pushStateToCloud();
+        };
+
+        window.importBulkRoster = (replaceAll) => {
+            const raw = document.getElementById("input-bulk-roster").value.trim();
+            if (!raw) {
+                showToast("Paste player lines first");
+                return;
+            }
+            const parsed = raw.split(/\r?\n/).map(line => {
+                const parts = line.split(",").map(s => s.trim());
+                if (parts.length >= 2) {
+                    return {
+                        number: parts[0].replace(/^#/, "") || "0",
+                        name: parts[1].toUpperCase(),
+                        pos: (parts[2] || "").toUpperCase(),
+                        photo: ""
+                    };
+                }
+                return { number: "0", name: parts[0].toUpperCase(), pos: "", photo: "" };
+            }).filter(p => p.name);
+
+            if (parsed.length === 0) return;
+            if (replaceAll) {
+                gameState.rosters[rosterTabTeam] = parsed;
+            } else {
+                gameState.rosters[rosterTabTeam] = [...(gameState.rosters[rosterTabTeam] || []), ...parsed];
+            }
+            document.getElementById("input-bulk-roster").value = "";
+            pushStateToCloud();
+            showToast(`Imported ${parsed.length} players!`);
+        };
+
+        // ==================== STARTING FIELD LINEUP (DRAGGABLE) ====================
+        let activeDragInfo = null;
+
+        function renderDefenseControllerUI() {
+            const def = gameState.defense || defaultState().defense;
+            setToggleBtnStyle("btn-toggle-defense", !!def.visible, "● ON AIR", "OFF AIR");
+
+            const titleInput = document.getElementById("input-defense-title");
+            const subInput = document.getElementById("input-defense-subtitle");
+            if (titleInput && document.activeElement !== titleInput) titleInput.value = def.title || "";
+            if (subInput && document.activeElement !== subInput) subInput.value = def.subtitle || "";
+
+            const redBtn = document.getElementById("btn-field-theme-red");
+            const grnBtn = document.getElementById("btn-field-theme-green");
+            if (redBtn && grnBtn) {
+                const isGreen = def.theme === "green";
+                redBtn.className = !isGreen
+                    ? "px-2 py-1 rounded text-[10px] font-bold bg-red-600 text-white transition"
+                    : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+                grnBtn.className = isGreen
+                    ? "px-2 py-1 rounded text-[10px] font-bold bg-emerald-600 text-white transition"
+                    : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+            }
+
+            ["home", "away"].forEach(t => {
+                const b = document.getElementById(`btn-defense-team-${t}`);
+                if (!b) return;
+                const active = (def.team || "home") === t;
+                b.className = active
+                    ? "px-2 py-0.5 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
+                    : "px-2 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+            });
+
+            // Don't rebuild editor DOM while user is actively dragging a player card
+            if (!activeDragInfo) {
+                const editorWrap = document.getElementById("defense-editor-wrapper");
+                if (editorWrap) {
+                    editorWrap.innerHTML = buildDefenseCardHTML(gameState, "editor");
+                    attachDefenseDragListeners();
+                }
+            }
+
+            const benchEl = document.getElementById("defense-bench-list");
+            if (benchEl) {
+                const rosterList = gameState.rosters[def.team || "home"] || [];
+                if (rosterList.length === 0) {
+                    benchEl.innerHTML = `<div class="col-span-full text-center py-3 text-xs text-slate-500">Add players in the Roster tab first.</div>`;
+                } else {
+                    benchEl.innerHTML = rosterList.map((p, idx) => `
+                        <button type="button" onclick="addRosterPlayerToDefenseField(${idx})"
+                            class="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-left transition active:scale-95">
+                            ${p.photo
+                                ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-6 h-6 rounded-full object-cover object-top border border-white/50 shrink-0" />`
+                                : `<span class="w-6 h-6 rounded-full bg-[#0038A8] text-white font-broadcast text-[10px] font-extrabold flex items-center justify-center shrink-0">#${escapeHTML(p.number)}</span>`}
+                            <span class="text-[11px] font-bold text-white truncate">${escapeHTML(p.name)}</span>
+                        </button>
+                    `).join("");
+                }
+            }
+        }
+
+        function attachDefenseDragListeners() {
+            const stage = document.getElementById("defense-drag-stage");
+            if (!stage) return;
+
+            stage.querySelectorAll(".draggable-field-player").forEach(cardEl => {
+                cardEl.addEventListener("pointerdown", (e) => {
+                    if (e.target.closest(".btn-remove-field-player")) return;
+                    e.preventDefault();
+                    const id = cardEl.getAttribute("data-def-id");
+                    const rect = stage.getBoundingClientRect();
+                    activeDragInfo = { id, cardEl, rect };
+                    cardEl.setPointerCapture(e.pointerId);
+                });
+
+                cardEl.addEventListener("pointermove", (e) => {
+                    if (!activeDragInfo || activeDragInfo.cardEl !== cardEl) return;
+                    e.preventDefault();
+                    const { rect, id } = activeDragInfo;
+                    const x = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+                    const y = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+                    cardEl.style.left = `${x.toFixed(1)}%`;
+                    cardEl.style.top = `${y.toFixed(1)}%`;
+                    const player = (gameState.defense.players || []).find(p => p.id === id);
+                    if (player) {
+                        player.x = Number(x.toFixed(1));
+                        player.y = Number(y.toFixed(1));
+                    }
+                });
+
+                const finishDrag = () => {
+                    if (!activeDragInfo || activeDragInfo.cardEl !== cardEl) return;
+                    activeDragInfo = null;
+                    pushStateToCloud();
+                };
+
+                cardEl.addEventListener("pointerup", finishDrag);
+                cardEl.addEventListener("pointercancel", finishDrag);
+            });
+        }
+
+        window.toggleDefenseVisible = () => {
+            gameState.defense.visible = !gameState.defense.visible;
+            if (gameState.defense.visible) {
+                gameState.bigScoreboardVisible = false;
+            }
+            pushStateToCloud();
+        };
+
+        window.updateDefenseHeader = () => {
+            gameState.defense.title = document.getElementById("input-defense-title").value;
+            gameState.defense.subtitle = document.getElementById("input-defense-subtitle").value;
+            pushStateToCloud();
+        };
+
+        window.setDefenseTheme = (theme) => {
+            gameState.defense.theme = theme;
+            pushStateToCloud();
+        };
+
+        window.setDefenseTeam = (team) => {
+            gameState.defense.team = team;
+            pushStateToCloud();
+        };
+
+        window.autoFillDefenseFromRoster = () => {
+            const team = gameState.defense.team || "home";
+            const roster = gameState.rosters[team] || [];
+            if (roster.length === 0) {
+                showToast("No players in roster to auto-fill");
+                return;
+            }
+            const defaultOrder = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
+            const usedPos = new Set();
+            const placed = [];
+
+            roster.slice(0, 9).forEach((p, idx) => {
+                let posKey = (p.pos || "").toUpperCase().trim();
+                if (!DEFENSE_POS_COORDS[posKey] || usedPos.has(posKey)) {
+                    posKey = defaultOrder.find(k => !usedPos.has(k)) || "P";
+                }
+                usedPos.add(posKey);
+                const coords = DEFENSE_POS_COORDS[posKey];
+                placed.push({
+                    id: `def_${Date.now()}_${idx}`,
+                    number: p.number || "0",
+                    name: p.name || "PLAYER",
+                    pos: posKey,
+                    photo: p.photo || "",
+                    x: coords.x,
+                    y: coords.y
+                });
+            });
+
+            gameState.defense.players = placed;
+            pushStateToCloud();
+            showToast(`Placed ${placed.length} starters on field`);
+        };
+
+        window.clearDefenseField = () => {
+            gameState.defense.players = [];
+            pushStateToCloud();
+        };
+
+        window.addRosterPlayerToDefenseField = (idx) => {
+            const team = gameState.defense.team || "home";
+            const p = (gameState.rosters[team] || [])[idx];
+            if (!p) return;
+            const posKey = (p.pos || "").toUpperCase().trim();
+            const coords = DEFENSE_POS_COORDS[posKey] || { x: 50, y: 50 };
+            if (!gameState.defense.players) gameState.defense.players = [];
+            gameState.defense.players.push({
+                id: `def_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                number: p.number || "0",
+                name: p.name || "PLAYER",
+                pos: posKey,
+                photo: p.photo || "",
+                x: coords.x,
+                y: coords.y
+            });
+            pushStateToCloud();
+        };
+
+        window.removePlayerFromDefenseField = (id) => {
+            gameState.defense.players = (gameState.defense.players || []).filter(p => p.id !== id);
+            pushStateToCloud();
+        };
+
+        // ==================== SETUP TAB: TEAMS, COLORS, LOGOS & LAYOUT ====================
+        function renderTeamColorSwatches() {
+            ["away", "home"].forEach(team => {
+                const container = document.getElementById(`swatches-${team}`);
+                if (!container) return;
+                const currentHex = (gameState[team].color || "").toLowerCase();
+                container.innerHTML = TEAM_COLOR_SWATCHES.map(sw => {
+                    const selected = sw.hex.toLowerCase() === currentHex;
+                    return `
+                        <button type="button" onclick="setTeamColor('${team}', '${sw.hex}')" title="${sw.name}"
+                            class="w-6 h-6 rounded-full border-2 transition active:scale-90 ${selected ? "border-white scale-110 ring-2 ring-blue-400" : "border-slate-700"}"
+                            style="background-color: ${sw.hex};"></button>
+                    `;
+                }).join("");
+            });
+        }
+
+        window.setTeamColor = (team, hex) => {
+            gameState[team].color = hex;
+            pushStateToCloud();
+        };
+
+        window.saveTeamNames = () => {
+            const awayName = document.getElementById("input-away-name").value.trim();
+            const homeName = document.getElementById("input-home-name").value.trim();
+            if (awayName) gameState.away.name = awayName.toUpperCase();
+            if (homeName) gameState.home.name = homeName.toUpperCase();
+            pushStateToCloud();
+            showToast("Team names updated!");
+        };
+
+        function renderLogoPreviews() {
+            const setPrev = (id, src, fallbackText) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (src) {
+                    el.innerHTML = `<img src="${escapeHTML(src)}" alt="" class="w-full h-full object-contain p-0.5" />`;
+                } else {
+                    el.innerHTML = `<span class="text-[9px] text-slate-500">${fallbackText}</span>`;
+                }
+            };
+            setPrev("preview-away-logo", gameState.away.logo, "None");
+            setPrev("preview-home-logo", gameState.home.logo, "None");
+            setPrev("preview-corner-logo", gameState.cornerLogo, "Default");
+        }
+
+        window.handleLogoUpload = async (event, target) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 220, true);
+                if (target === "away") gameState.away.logo = dataUrl;
+                else if (target === "home") gameState.home.logo = dataUrl;
+                else if (target === "corner") gameState.cornerLogo = dataUrl;
+                pushStateToCloud();
+                showToast("Logo uploaded!");
+            } catch (e) {
+                showToast("Could not upload logo");
+            }
+            event.target.value = "";
+        };
+
+        window.clearLogo = (target) => {
+            if (target === "away") gameState.away.logo = "";
+            else if (target === "home") gameState.home.logo = "";
+            else if (target === "corner") gameState.cornerLogo = "";
+            pushStateToCloud();
+            showToast("Logo cleared");
+        };
+
+        function renderLayoutControlsUI() {
+            document.querySelectorAll(".layout-key-btn").forEach(btn => {
+                const key = btn.getAttribute("data-layout-key");
+                const active = key === selectedLayoutKey;
+                btn.className = (key === "defense" ? "col-span-3 " : "") + "layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition " + (active
+                    ? "bg-[#0038A8] border-blue-400 text-white"
+                    : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
+            });
+
+            const cfg = (gameState.layout && gameState.layout[selectedLayoutKey]) || defaultLayout()[selectedLayoutKey];
+            if (!cfg) return;
+            document.getElementById("slider-layout-x").value = cfg.x;
+            document.getElementById("slider-layout-y").value = cfg.y;
+            document.getElementById("slider-layout-scale").value = Math.round(cfg.scale * 100);
+            document.getElementById("layout-val-x").textContent = `${cfg.x}%`;
+            document.getElementById("layout-val-y").textContent = `${cfg.y}%`;
+            document.getElementById("layout-val-scale").textContent = `${Math.round(cfg.scale * 100)}%`;
+        }
+
+        window.selectLayoutGraphic = (key) => {
+            selectedLayoutKey = key;
+            renderLayoutControlsUI();
+        };
+
+        window.updateLayoutSlider = (prop, rawVal) => {
+            if (!gameState.layout[selectedLayoutKey]) {
+                gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
+            }
+            gameState.layout[selectedLayoutKey][prop] = Number(rawVal);
+            pushStateToCloud();
+        };
+
+        window.nudgeLayout = (prop, delta) => {
+            const cfg = gameState.layout[selectedLayoutKey] || defaultLayout()[selectedLayoutKey];
+            if (prop === "scale") {
+                cfg.scale = Math.max(0.25, Math.min(1.8, Number((cfg.scale + delta).toFixed(2))));
+            } else {
+                cfg[prop] = Math.max(0, Math.min(100, Math.round(cfg[prop] + delta)));
+            }
+            gameState.layout[selectedLayoutKey] = cfg;
+            pushStateToCloud();
+        };
+
+        window.snapLayout = (x, y) => {
+            if (!gameState.layout[selectedLayoutKey]) {
+                gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
+            }
+            gameState.layout[selectedLayoutKey].x = x;
+            gameState.layout[selectedLayoutKey].y = y;
+            pushStateToCloud();
+        };
+
+        window.resetSelectedLayout = () => {
+            gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
+            pushStateToCloud();
+            showToast("Position & size reset");
+        };
+
+        window.previewSelectedGraphic = () => {
+            if (selectedLayoutKey === "scorebug") window.toggleScorebug();
+            else if (selectedLayoutKey === "batter") window.toggleBatterCard();
+            else if (selectedLayoutKey === "ticker") window.toggleTicker();
+            else if (selectedLayoutKey === "bigScoreboard") window.toggleBigScoreboard();
+            else if (selectedLayoutKey === "defense") window.toggleDefenseVisible();
+            else if (selectedLayoutKey === "impact") {
+                if (gameState.activeGraphic) window.hideActiveGraphic();
+                else window.triggerGraphic("homerun", "HOME RUN!", "PREVIEW BANNER");
+            } else {
+                showToast("Bombers Corner Logo is always on screen");
+            }
+        };
+
+        // ==================== VIEW NAVIGATION & OVERLAY MENU ====================
+        window.toggleMiniPreview = () => {
+            const box = document.getElementById("mini-preview-container");
+            const btn = document.getElementById("btn-toggle-preview");
+            if (!box || !btn) return;
+            const hidden = box.classList.toggle("hidden");
+            btn.textContent = hidden ? "Show View" : "Hide View";
+        };
+
+        window.toggleOverlayMenu = () => {
+            const menu = document.getElementById("overlay-gear-menu");
+            if (menu) menu.classList.toggle("hidden");
+        };
+
+        window.setOverlayBg = (type) => {
+            document.body.classList.remove("overlay-transparent", "overlay-chroma");
+            document.body.classList.add(type === "chroma" ? "overlay-chroma" : "overlay-transparent");
+            const menu = document.getElementById("overlay-gear-menu");
+            if (menu) menu.classList.add("hidden");
+        };
+
+        window.returnToLanding = () => {
+            currentMode = "landing";
+            document.body.classList.remove("overlay-transparent", "overlay-chroma");
+            document.body.classList.add("bg-slate-950");
+            document.getElementById("view-overlay").classList.add("hidden");
+            document.getElementById("view-controller").classList.add("hidden");
+            document.getElementById("view-landing").classList.remove("hidden");
+            const menu = document.getElementById("overlay-gear-menu");
+            if (menu) menu.classList.add("hidden");
+        };
+
+        function launchMode(mode, roomOverride) {
+            const roomInput = document.getElementById("input-room-code");
+            const room = roomOverride || (roomInput ? roomInput.value : "BOMBERS");
+            currentMode = mode;
+
+            document.getElementById("view-landing").classList.add("hidden");
+            if (mode === "overlay") {
+                document.getElementById("view-controller").classList.add("hidden");
+                document.getElementById("view-overlay").classList.remove("hidden");
+                document.body.classList.remove("bg-slate-950", "overlay-chroma");
+                document.body.classList.add("overlay-transparent");
+            } else {
+                document.getElementById("view-overlay").classList.add("hidden");
+                document.getElementById("view-controller").classList.remove("hidden");
+                document.body.classList.remove("overlay-transparent", "overlay-chroma");
+                document.body.classList.add("bg-slate-950");
+            }
+
+            connectToRoom(room);
+            renderAll();
+        }
+
+        // ==================== BOOTSTRAP EVENT LISTENERS ====================
+        document.getElementById("btn-launch-controller").addEventListener("click", () => launchMode("controller"));
+        document.getElementById("btn-launch-overlay").addEventListener("click", () => launchMode("overlay"));
+
+        document.querySelectorAll(".ctrl-tab").forEach(tabBtn => {
+            tabBtn.addEventListener("click", () => {
+                const target = tabBtn.getAttribute("data-tab");
+                document.querySelectorAll(".ctrl-tab").forEach(b => {
+                    const active = b.getAttribute("data-tab") === target;
+                    b.className = active
+                        ? "ctrl-tab py-2 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                        : "ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+                });
+                ["game", "graphics", "roster", "field", "setup"].forEach(id => {
+                    const pane = document.getElementById(`tab-${id}`);
+                    if (pane) pane.classList.toggle("hidden", id !== target);
+                });
+                renderAll();
+            });
+        });
+
+        // Auto-launch if URL has ?mode=overlay&room=BOMBERS (for Mevo Studio)
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramRoom = urlParams.get("room");
+        const paramMode = urlParams.get("mode");
+        if (paramRoom) {
+            const roomInput = document.getElementById("input-room-code");
+            if (roomInput) roomInput.value = paramRoom.toUpperCase();
+        }
+        if (paramMode === "overlay" || paramMode === "controller") {
+            launchMode(paramMode, paramRoom || "BOMBERS");
+        }
+
+        // Start Cloud Sync immediately in the background
+        initCloudSync();
     </script>
 </body>
 </html>
