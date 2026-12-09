@@ -366,6 +366,16 @@
                     </button>
                 </div>
 
+                <!-- Impact Banner Team Logo Selector -->
+                <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2 mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Impact Logo</span>
+                    <div class="flex items-center gap-1">
+                        <button id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">Home</button>
+                        <button id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400 hover:text-white transition">Away</button>
+                        <button id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400 hover:text-white transition">None</button>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2.5">
                     <button onclick="triggerGraphic('homerun', 'HOME RUN!', 'OUTTA HERE!')" class="py-4 px-3 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 hover:brightness-110 active:scale-95 transition text-white font-broadcast text-2xl font-extrabold uppercase tracking-wide shadow-lg">
                         💣 Home Run!
@@ -385,30 +395,8 @@
                     <button onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')" class="py-3.5 px-3 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 border border-slate-600 hover:brightness-110 active:scale-95 transition text-white font-broadcast text-xl font-extrabold uppercase tracking-wide">
                         🔄 Pitching Change
                     </button>
-                </div>
-            </div>
-
-            <!-- Batter Up / Player Lower-Third -->
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-bold uppercase tracking-wider text-white">Now Batting Lower-Third</h2>
-                    <button id="btn-toggle-batter" onclick="toggleBatterCard()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700">
-                        OFF
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-4 gap-2">
-                    <input id="input-batter-num" type="text" placeholder="#12" maxlength="3" class="col-span-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold text-center text-red-400 focus:border-blue-500 focus:outline-none" value="14">
-                    <input id="input-batter-name" type="text" placeholder="Player Name" maxlength="24" class="col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:border-blue-500 focus:outline-none" value="MAYA SMITH">
-                    <input id="input-batter-pos" type="text" placeholder="Pos" maxlength="4" class="col-span-1 bg-slate-950 border border-slate-700 rounded-xl px-2 py-2.5 text-sm font-bold text-center text-slate-300 uppercase focus:border-blue-500 focus:outline-none" value="SS">
-                </div>
-
-                <div class="flex gap-2">
-                    <button onclick="showBatterCard('away')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700">
-                        Show (Away Color)
-                    </button>
-                    <button onclick="showBatterCard('home')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700">
-                        Show (Home Color)
+                    <button onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS VICTORY!', 8000)" class="col-span-2 py-4 px-4 rounded-2xl bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 border-2 border-white/85 hover:brightness-110 active:scale-95 transition text-white font-broadcast text-2xl font-extrabold uppercase tracking-wider shadow-lg shadow-blue-900/40">
+                        🏆 Bombers Win!
                     </button>
                 </div>
             </div>
@@ -510,6 +498,28 @@
                     </button>
                 </div>
 
+                <!-- Optional Player Photo Picker for New Player -->
+                <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="new-player-photo-preview" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 text-sm overflow-hidden shrink-0">
+                            📷
+                        </div>
+                        <div class="truncate">
+                            <div class="text-xs font-bold text-slate-200">Player Headshot (Optional)</div>
+                            <div id="new-player-photo-status" class="text-[11px] text-slate-400 truncate">Auto-sized for fast live sync</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="triggerPlayerPhotoUpload('new')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">
+                            Choose Photo
+                        </button>
+                        <button type="button" id="btn-clear-new-photo" onclick="clearNewPlayerPhoto()" class="hidden px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition" title="Clear Photo">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+                <input id="roster-photo-input" type="file" accept="image/*" class="hidden" />
+
                 <!-- Collapsible Bulk Paste Area -->
                 <div id="bulk-import-panel" class="hidden pt-2 border-t border-slate-800 space-y-2">
                     <p class="text-[11px] text-slate-400">Paste one player per line as: <code class="text-red-300">Number, Name, Pos</code> (e.g. <code class="text-slate-300">14, Maya Smith, SS</code>)</p>
@@ -532,8 +542,25 @@
                 <div class="space-y-1.5">
                     <label class="text-xs font-semibold text-slate-400">Away Team (Top of Inning)</label>
                     <div class="flex gap-2">
-                        <input id="setup-away-color" type="color" value="#dc2626" class="w-12 h-11 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer p-1">
+                        <input id="setup-away-color" type="color" value="#dc2626" oninput="setTeamColor('away', this.value)" class="w-12 h-11 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer p-1">
                         <input id="setup-away-name" type="text" maxlength="14" value="VIPERS" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold uppercase text-white focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <!-- Quick Simple Color Swatches (Away) -->
+                    <div id="swatches-away" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                    <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="preview-logo-away" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 text-xs overflow-hidden shrink-0 p-1">
+                                🏷️
+                            </div>
+                            <div class="truncate">
+                                <div class="text-xs font-bold text-slate-200">Away Team Logo</div>
+                                <div id="status-logo-away" class="text-[11px] text-slate-400 truncate">No logo uploaded</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="triggerLogoUpload('away')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">Upload</button>
+                            <button type="button" id="btn-clear-logo-away" onclick="clearTeamLogo('away')" class="hidden px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition" title="Remove Logo">✕</button>
+                        </div>
                     </div>
                 </div>
 
@@ -541,10 +568,49 @@
                 <div class="space-y-1.5">
                     <label class="text-xs font-semibold text-slate-400">Home Team (Bottom of Inning)</label>
                     <div class="flex gap-2">
-                        <input id="setup-home-color" type="color" value="#0038A8" class="w-12 h-11 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer p-1">
+                        <input id="setup-home-color" type="color" value="#0038A8" oninput="setTeamColor('home', this.value)" class="w-12 h-11 rounded-xl bg-slate-950 border border-slate-700 cursor-pointer p-1">
                         <input id="setup-home-name" type="text" maxlength="14" value="LADY BOMBERS" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold uppercase text-white focus:border-blue-500 focus:outline-none">
                     </div>
+                    <!-- Quick Simple Color Swatches (Home) -->
+                    <div id="swatches-home" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+                    <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="preview-logo-home" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 text-xs overflow-hidden shrink-0 p-1">
+                                🏷️
+                            </div>
+                            <div class="truncate">
+                                <div class="text-xs font-bold text-slate-200">Home Team Logo</div>
+                                <div id="status-logo-home" class="text-[11px] text-slate-400 truncate">No logo uploaded</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="triggerLogoUpload('home')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">Upload</button>
+                            <button type="button" id="btn-clear-logo-home" onclick="clearTeamLogo('home')" class="hidden px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition" title="Remove Logo">✕</button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Upper-Right Corner Bug Logo Override -->
+                <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                    <label class="text-xs font-semibold text-slate-400">Upper Corner Bug Logo</label>
+                    <div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="preview-logo-corner" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-400 text-xs overflow-hidden shrink-0 p-1">
+                                ⭐
+                            </div>
+                            <div class="truncate">
+                                <div class="text-xs font-bold text-slate-200">Corner Broadcast Bug</div>
+                                <div id="status-logo-corner" class="text-[11px] text-slate-400 truncate">Using default Lady Bombers logo</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="triggerLogoUpload('corner')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">Upload</button>
+                            <button type="button" id="btn-clear-logo-corner" onclick="clearTeamLogo('corner')" class="hidden px-2 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold transition" title="Reset to Default">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <input id="team-logo-input" type="file" accept="image/*" class="hidden" />
 
                 <button onclick="saveTeamSetup()" class="w-full py-3 bg-[#0038A8] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm rounded-xl transition">
                     Save Teams
@@ -704,7 +770,7 @@
     <div id="modal-reset-confirm" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <h3 class="font-broadcast text-2xl font-extrabold uppercase text-red-400 mb-2">Reset Game?</h3>
-            <p class="text-sm text-slate-300 mb-5">This will reset both scores to 0, clear the bases and outs, and return to the Top of the 1st inning. Team names, colors, layout, and rosters will be kept.</p>
+            <p class="text-sm text-slate-300 mb-5">This will reset both scores to 0, clear the bases and outs, and return to the Top of the 1st inning. Team names, colors, layout, logos, and rosters will be kept.</p>
             <div class="flex gap-2">
                 <button onclick="closeModal('modal-reset-confirm')" class="flex-1 py-3 bg-slate-800 text-white font-bold text-sm rounded-xl">Cancel</button>
                 <button onclick="confirmGameReset()" class="flex-1 py-3 bg-red-600 text-white font-bold text-sm rounded-xl">Yes, Reset</button>
@@ -751,8 +817,10 @@
 
         // Default Game State
         const defaultState = () => ({
-            away: { name: "VIPERS", score: 0, color: "#dc2626" },
-            home: { name: "LADY BOMBERS", score: 0, color: "#0038A8" },
+            away: { name: "VIPERS", score: 0, color: "#dc2626", logo: "" },
+            home: { name: "LADY BOMBERS", score: 0, color: "#0038A8", logo: "" },
+            cornerLogo: "",
+            impactLogoTeam: "home",
             inning: 1,
             half: "TOP", // "TOP" | "BOT"
             balls: 0,
@@ -765,21 +833,21 @@
             layout: defaultLayout(),
             tickerText: "14U FASTPITCH • FIELD 3",
             tickerVisible: false,
-            batter: { number: "14", name: "MAYA SMITH", pos: "SS", team: "home", visible: false },
+            batter: { number: "14", name: "MAYA SMITH", pos: "SS", team: "home", photo: "", visible: false },
             bigScoreboardVisible: false,
             bigScoreboardTitle: "END OF INNING",
             activeGraphic: null,
             rosters: {
                 away: [
-                    { id: "a1", number: "3", name: "SOPHIA REED", pos: "CF" },
-                    { id: "a2", number: "11", name: "EMMA BROOKS", pos: "SS" },
-                    { id: "a3", number: "24", name: "OLIVIA GRANT", pos: "P" }
+                    { id: "a1", number: "3", name: "SOPHIA REED", pos: "CF", photo: "" },
+                    { id: "a2", number: "11", name: "EMMA BROOKS", pos: "SS", photo: "" },
+                    { id: "a3", number: "24", name: "OLIVIA GRANT", pos: "P", photo: "" }
                 ],
                 home: [
-                    { id: "h1", number: "14", name: "MAYA SMITH", pos: "SS" },
-                    { id: "h2", number: "7", name: "CHLOE DAVIS", pos: "CF" },
-                    { id: "h3", number: "22", name: "AVA JOHNSON", pos: "P" },
-                    { id: "h4", number: "9", name: "RILEY CARTER", pos: "C" }
+                    { id: "h1", number: "14", name: "MAYA SMITH", pos: "SS", photo: "" },
+                    { id: "h2", number: "7", name: "CHLOE DAVIS", pos: "CF", photo: "" },
+                    { id: "h3", number: "22", name: "AVA JOHNSON", pos: "P", photo: "" },
+                    { id: "h4", number: "9", name: "RILEY CARTER", pos: "C", photo: "" }
                 ]
             },
             activeBatterIndex: { away: -1, home: -1 },
@@ -794,6 +862,9 @@
         let rosterEditMode = false;
         let selectedLayoutKey = "scorebug";
         let layoutSyncTimer = null;
+        let pendingNewPlayerPhoto = "";
+        let photoUploadTarget = "new"; // "new" or numeric player index
+        let logoUploadTarget = "home"; // "away" | "home" | "corner"
 
         // ==================== HELPER: ESCAPE HTML ====================
         function escapeHTML(str) {
@@ -804,6 +875,54 @@
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
         }
+
+        // ==================== HELPER: TEAM COLOR CONTRAST & SWATCHES ====================
+        const TEAM_COLOR_PRESETS = [
+            { name: "Red", hex: "#dc2626" },
+            { name: "Royal Blue", hex: "#0038A8" },
+            { name: "Navy", hex: "#1e3a8a" },
+            { name: "Black", hex: "#111827" },
+            { name: "Green", hex: "#15803d" },
+            { name: "Orange", hex: "#ea580c" },
+            { name: "Purple", hex: "#7e22ce" },
+            { name: "Maroon", hex: "#881337" },
+            { name: "Gold", hex: "#eab308" },
+            { name: "Teal", hex: "#0d9488" },
+            { name: "Gray", hex: "#475569" },
+            { name: "White", hex: "#f8fafc" }
+        ];
+
+        function getContrastTextColor(hex) {
+            const clean = String(hex || "#000000").replace("#", "");
+            if (clean.length !== 6) return "#ffffff";
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+            return yiq >= 155 ? "#0f172a" : "#ffffff";
+        }
+
+        function renderTeamColorSwatches() {
+            ["away", "home"].forEach(team => {
+                const container = document.getElementById(`swatches-${team}`);
+                if (!container) return;
+                const currentHex = (gameState[team]?.color || "").toLowerCase();
+                container.innerHTML = TEAM_COLOR_PRESETS.map(c => {
+                    const isSelected = c.hex.toLowerCase() === currentHex;
+                    return `<button type="button" onclick="setTeamColor('${team}', '${c.hex}')" title="${c.name}"
+                        class="w-7 h-7 rounded-lg border-2 transition active:scale-90 ${isSelected ? 'border-white ring-2 ring-blue-400 scale-110' : 'border-slate-700 hover:border-slate-400'}"
+                        style="background-color: ${c.hex}"></button>`;
+                }).join("");
+            });
+        }
+
+        window.setTeamColor = (team, hex) => {
+            if (!gameState[team]) return;
+            gameState[team].color = hex;
+            const picker = document.getElementById(`setup-${team}-color`);
+            if (picker) picker.value = hex;
+            pushStateToCloud();
+        };
 
         // ==================== HELPER: GAME STOPWATCH ====================
         function getClockElapsedMs(clock) {
@@ -879,6 +998,20 @@
                     </svg>
                 </div>
             `;
+        }
+
+        function buildCornerLogoHTML(state, isMini) {
+            if (state.cornerLogo && state.cornerLogo.trim() !== "") {
+                const sizeClass = isMini
+                    ? "max-w-[88px] max-h-[46px]"
+                    : "max-w-[180px] max-h-[96px]";
+                return `
+                    <div class="pointer-events-none select-none logo-bug-shadow flex items-center justify-center">
+                        <img src="${escapeHTML(state.cornerLogo)}" alt="Corner Logo" class="${sizeClass} w-auto h-auto object-contain" />
+                    </div>
+                `;
+            }
+            return buildLadyBombersLogoSVG(isMini);
         }
 
         // ==================== INITIALIZE CLOUD & LOCAL SYNC ====================
@@ -1073,9 +1206,10 @@
                 baseSize: "w-2.5 h-2.5",
                 dotSize: "w-1.5 h-1.5",
                 tickerStyle: "text-[10px] px-2.5 py-0.5",
-                batterNum: "text-base px-2 py-1",
+                batterPhoto: "w-11 h-11",
+                batterNum: "text-base px-2 py-0.5",
                 batterName: "text-xs",
-                batterSub: "text-[9px]",
+                batterSub: "text-[8px]",
                 impactTitle: "text-2xl px-5 py-2",
                 impactSub: "text-[10px]",
                 bigCard: "w-[260px] p-3",
@@ -1091,8 +1225,9 @@
                 baseSize: "w-3.5 h-3.5",
                 dotSize: "w-2.5 h-2.5",
                 tickerStyle: "text-xs px-3.5 py-1",
-                batterNum: "text-2xl px-3 py-1.5",
-                batterName: "text-xl",
+                batterPhoto: "w-20 h-20",
+                batterNum: "text-2xl px-3 py-0.5",
+                batterName: "text-2xl",
                 batterSub: "text-xs",
                 impactTitle: "text-5xl px-8 py-3.5",
                 impactSub: "text-lg",
@@ -1104,8 +1239,8 @@
 
             let html = "";
 
-            // 1. PERMANENT LADY BOMBERS LOGO BUG
-            html += wrapPositionedGraphic("logo", state, "z-20", buildLadyBombersLogoSVG(isMini));
+            // 1. PERMANENT UPPER CORNER LOGO BUG (Custom upload or default Lady Bombers)
+            html += wrapPositionedGraphic("logo", state, "z-20", buildCornerLogoHTML(state, isMini));
 
             // 2. TOP INFO / SPONSOR PILL
             if (state.tickerVisible && state.tickerText) {
@@ -1122,26 +1257,37 @@
                 const outsDots = [0, 1].map(i =>
                     `<span class="${s.dotSize} rounded-full border ${i < state.outs ? 'bg-red-500 border-red-300 shadow-[0_0_8px_rgba(239,68,68,0.9)]' : 'bg-slate-800 border-slate-600'}"></span>`
                 ).join("");
+                const bugLogoSize = isMini ? "w-4 h-4" : "w-6 h-6";
+                const awayBugLogo = state.away.logo
+                    ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${bugLogoSize} object-contain shrink-0 drop-shadow" />`
+                    : "";
+                const homeBugLogo = state.home.logo
+                    ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${bugLogoSize} object-contain shrink-0 drop-shadow" />`
+                    : "";
+                const awayTextColor = getContrastTextColor(state.away.color);
+                const homeTextColor = getContrastTextColor(state.home.color);
+                const awayScoreBg = awayTextColor === "#ffffff" ? "bg-black/35 text-white" : "bg-slate-900/15 text-slate-950";
+                const homeScoreBg = homeTextColor === "#ffffff" ? "bg-black/35 text-white" : "bg-slate-900/15 text-slate-950";
 
                 html += wrapPositionedGraphic("scorebug", state, "z-20", `
                     <div class="bg-slate-950/92 backdrop-blur-md border-2 border-[#0038A8] rounded-2xl shadow-2xl overflow-hidden flex items-stretch whitespace-nowrap">
                         <!-- Teams & Scores -->
-                        <div class="flex flex-col justify-center divide-y divide-slate-800/90">
-                            <!-- Away Row -->
-                            <div class="flex items-center justify-between gap-2.5 ${isMini ? 'px-2 py-1' : 'px-3 py-1.5'}">
+                        <div class="flex flex-col justify-center divide-y divide-black/30">
+                            <!-- Away Row (Solid Team Color Background) -->
+                            <div class="flex items-center justify-between gap-2.5 ${isMini ? 'px-2 py-1' : 'px-3 py-1.5'}" style="background-color: ${state.away.color}; color: ${awayTextColor};">
                                 <div class="flex items-center gap-2">
-                                    <span class="${isMini ? 'w-1.5 h-4' : 'w-2 h-5'} rounded-full" style="background-color: ${state.away.color}"></span>
-                                    <span class="font-broadcast ${s.teamText} font-extrabold uppercase tracking-wide text-white leading-none">${escapeHTML(state.away.name)}</span>
+                                    ${awayBugLogo}
+                                    <span class="font-broadcast ${s.teamText} font-extrabold uppercase tracking-wide leading-none drop-shadow-sm">${escapeHTML(state.away.name)}</span>
                                 </div>
-                                <span class="font-broadcast ${s.scoreText} font-extrabold text-red-400 leading-none min-w-[1.2ch] text-right">${state.away.score}</span>
+                                <span class="font-broadcast ${s.scoreText} font-extrabold leading-none min-w-[1.5ch] text-center rounded-md ${isMini ? 'px-1 py-0.5' : 'px-1.5 py-0.5'} ${awayScoreBg}">${state.away.score}</span>
                             </div>
-                            <!-- Home Row -->
-                            <div class="flex items-center justify-between gap-2.5 ${isMini ? 'px-2 py-1' : 'px-3 py-1.5'}">
+                            <!-- Home Row (Solid Team Color Background) -->
+                            <div class="flex items-center justify-between gap-2.5 ${isMini ? 'px-2 py-1' : 'px-3 py-1.5'}" style="background-color: ${state.home.color}; color: ${homeTextColor};">
                                 <div class="flex items-center gap-2">
-                                    <span class="${isMini ? 'w-1.5 h-4' : 'w-2 h-5'} rounded-full" style="background-color: ${state.home.color}"></span>
-                                    <span class="font-broadcast ${s.teamText} font-extrabold uppercase tracking-wide text-white leading-none">${escapeHTML(state.home.name)}</span>
+                                    ${homeBugLogo}
+                                    <span class="font-broadcast ${s.teamText} font-extrabold uppercase tracking-wide leading-none drop-shadow-sm">${escapeHTML(state.home.name)}</span>
                                 </div>
-                                <span class="font-broadcast ${s.scoreText} font-extrabold text-white leading-none min-w-[1.2ch] text-right">${state.home.score}</span>
+                                <span class="font-broadcast ${s.scoreText} font-extrabold leading-none min-w-[1.5ch] text-center rounded-md ${isMini ? 'px-1 py-0.5' : 'px-1.5 py-0.5'} ${homeScoreBg}">${state.home.score}</span>
                             </div>
                         </div>
 
@@ -1159,17 +1305,17 @@
                             </div>
 
                             <!-- Base Runners Diamond -->
-                            <div class="relative ${isMini ? 'w-8 h-6' : 'w-11 h-8'} flex items-center justify-center">
-                                <div class="absolute top-0 left-1/2 -translate-x-1/2 ${s.baseSize} rotate-45 border ${state.bases.second ? 'base-active' : 'bg-slate-900 border-blue-400/50'}"></div>
-                                <div class="absolute bottom-0.5 left-0.5 ${s.baseSize} rotate-45 border ${state.bases.third ? 'base-active' : 'bg-slate-900 border-blue-400/50'}"></div>
-                                <div class="absolute bottom-0.5 right-0.5 ${s.baseSize} rotate-45 border ${state.bases.first ? 'base-active' : 'bg-slate-900 border-blue-400/50'}"></div>
+                            <div class="relative ${isMini ? 'w-7 h-5' : 'w-11 h-8'} flex items-center justify-center">
+                                <span class="absolute top-0 left-1/2 -translate-x-1/2 ${s.baseSize} rotate-45 rounded-[2px] border ${state.bases.second ? 'bg-yellow-400 border-yellow-200 shadow-[0_0_8px_rgba(250,204,21,0.9)]' : 'bg-slate-800/90 border-slate-600'}"></span>
+                                <span class="absolute bottom-0 left-0.5 ${s.baseSize} rotate-45 rounded-[2px] border ${state.bases.third ? 'bg-yellow-400 border-yellow-200 shadow-[0_0_8px_rgba(250,204,21,0.9)]' : 'bg-slate-800/90 border-slate-600'}"></span>
+                                <span class="absolute bottom-0 right-0.5 ${s.baseSize} rotate-45 rounded-[2px] border ${state.bases.first ? 'bg-yellow-400 border-yellow-200 shadow-[0_0_8px_rgba(250,204,21,0.9)]' : 'bg-slate-800/90 border-slate-600'}"></span>
                             </div>
 
-                            ${state.clock && state.clock.visible ? `
-                            <!-- Game Stopwatch -->
-                            <div class="flex flex-col items-center justify-center border-l border-blue-700/70 ${isMini ? 'pl-2' : 'pl-2.5'}">
-                                <span data-clock-display class="font-broadcast ${s.countText} font-extrabold tracking-wider text-white leading-none tabular-nums">${formatClock(getClockElapsedMs(state.clock))}</span>
-                                <span class="${isMini ? 'text-[7px]' : 'text-[9px]'} font-bold uppercase tracking-widest text-red-400 mt-0.5">TIME</span>
+                            ${(state.clock && state.clock.visible) ? `
+                            <!-- Live Game Stopwatch -->
+                            <div class="border-l border-blue-700/70 ${isMini ? 'pl-2' : 'pl-3'} flex flex-col items-center justify-center">
+                                <span class="${isMini ? 'text-[7px]' : 'text-[10px]'} font-bold uppercase tracking-wider text-blue-300 leading-none">TIME</span>
+                                <span data-clock-display class="font-broadcast ${s.countText} font-extrabold text-white tabular-nums leading-tight mt-0.5">${formatClock(getClockElapsedMs(state.clock))}</span>
                             </div>
                             ` : ''}
                         </div>
@@ -1177,20 +1323,41 @@
                 `);
             }
 
-            // 4. NOW BATTING LOWER-THIRD
+            // 4. NOW BATTING LOWER-THIRD (RED / WHITE / BLUE WITH PLAYER PHOTO)
             if (state.batter && state.batter.visible && !state.bigScoreboardVisible) {
-                const teamColor = state.batter.team === "away" ? state.away.color : state.home.color;
                 const teamName = state.batter.team === "away" ? state.away.name : state.home.name;
+                const hasPhoto = !!(state.batter.photo && state.batter.photo.trim() !== "");
+
                 html += wrapPositionedGraphic("batter", state, "z-20", `
-                    <div class="anim-slide-up flex items-stretch rounded-2xl overflow-hidden shadow-2xl border-2 border-[#0038A8] bg-slate-950/92 backdrop-blur-md whitespace-nowrap">
-                        <div class="flex items-center justify-center font-broadcast font-extrabold text-white ${s.batterNum}" style="background-color: ${teamColor}">
-                            #${escapeHTML(state.batter.number)}
+                    <div class="anim-slide-up flex items-stretch rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.75)] border-2 border-white bg-gradient-to-r from-[#0038A8] via-[#002B82] to-[#001A52] whitespace-nowrap">
+                        ${hasPhoto ? `
+                        <!-- Player Headshot Frame -->
+                        <div class="relative ${s.batterPhoto} shrink-0 bg-white p-0.5 border-r-2 border-red-600">
+                            <img src="${escapeHTML(state.batter.photo)}" alt="${escapeHTML(state.batter.name)}"
+                                class="w-full h-full object-cover object-top rounded-l-xl bg-slate-900"
+                                onerror="this.parentElement.style.display='none'" />
                         </div>
-                        <div class="${isMini ? 'px-2.5 py-1' : 'px-4 py-1.5'} flex flex-col justify-center">
-                            <div class="${s.batterSub} font-bold uppercase tracking-widest text-red-400 leading-none">NOW BATTING • ${escapeHTML(teamName)}</div>
-                            <div class="flex items-baseline gap-2 mt-0.5">
-                                <span class="font-broadcast ${s.batterName} font-extrabold uppercase tracking-wide text-white leading-none">${escapeHTML(state.batter.name)}</span>
-                                ${state.batter.pos ? `<span class="${s.batterSub} font-bold uppercase text-blue-300">${escapeHTML(state.batter.pos)}</span>` : ''}
+                        ` : `
+                        <!-- Red Accent Bar when no photo -->
+                        <div class="w-2 bg-red-600 shrink-0"></div>
+                        `}
+
+                        <!-- Right Side: Red Header + White/Blue Nameplate -->
+                        <div class="flex flex-col justify-between min-w-0">
+                            <!-- Top Red Banner Strip -->
+                            <div class="bg-red-600 ${isMini ? 'px-2.5 py-0.5' : 'px-4 py-1'} border-b border-white/80 flex items-center justify-between gap-2">
+                                <span class="${s.batterSub} font-extrabold uppercase tracking-[0.16em] text-white leading-none">NOW BATTING • ${escapeHTML(teamName)}</span>
+                                ${state.batter.pos ? `<span class="${s.batterSub} font-extrabold uppercase px-1.5 py-0.5 rounded bg-white text-[#0038A8] leading-none">${escapeHTML(state.batter.pos)}</span>` : ''}
+                            </div>
+
+                            <!-- Main White & Royal Blue Number + Player Name -->
+                            <div class="${isMini ? 'px-2.5 py-1.5 gap-2' : 'px-4 py-2 gap-3'} flex items-center">
+                                <div class="rounded-lg bg-white text-[#0038A8] border border-red-500/40 shadow font-broadcast font-extrabold leading-none ${s.batterNum}">
+                                    #${escapeHTML(state.batter.number)}
+                                </div>
+                                <span class="font-broadcast ${s.batterName} font-extrabold uppercase tracking-wide text-white drop-shadow leading-none">
+                                    ${escapeHTML(state.batter.name)}
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -1199,6 +1366,16 @@
 
             // 5. FULL-SCREEN BREAK / FINAL SCORE CARD
             if (state.bigScoreboardVisible) {
+                const bigLogoSize = isMini ? "w-8 h-8 mb-1" : "w-14 h-14 mb-2";
+                const awayBigLogo = state.away.logo
+                    ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${bigLogoSize} object-contain drop-shadow" />`
+                    : "";
+                const homeBigLogo = state.home.logo
+                    ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${bigLogoSize} object-contain drop-shadow" />`
+                    : "";
+                const awayBigText = getContrastTextColor(state.away.color);
+                const homeBigText = getContrastTextColor(state.home.color);
+
                 html += wrapPositionedGraphic("bigScoreboard", state, "z-30", `
                     <div class="${s.bigCard} anim-pop bg-slate-950/95 backdrop-blur-lg border-2 border-[#0038A8] rounded-3xl shadow-2xl text-center overflow-hidden">
                         <div class="inline-block px-4 py-1 rounded-full bg-red-600 text-white font-broadcast ${s.bigTitle} font-extrabold uppercase tracking-widest mb-4">
@@ -1207,9 +1384,9 @@
                         <div class="grid grid-cols-3 items-center gap-2">
                             <!-- Away -->
                             <div class="flex flex-col items-center">
-                                <div class="w-10 h-1.5 rounded-full mb-2" style="background-color: ${state.away.color}"></div>
-                                <div class="font-broadcast ${s.bigTeam} font-extrabold uppercase text-white leading-tight">${escapeHTML(state.away.name)}</div>
-                                <div class="font-broadcast ${s.bigScore} font-extrabold text-red-400 leading-none mt-1">${state.away.score}</div>
+                                ${awayBigLogo}
+                                <div class="font-broadcast ${s.bigTeam} font-extrabold uppercase leading-tight px-3 py-1 rounded-xl shadow-md w-full truncate" style="background-color: ${state.away.color}; color: ${awayBigText};">${escapeHTML(state.away.name)}</div>
+                                <div class="font-broadcast ${s.bigScore} font-extrabold text-red-400 leading-none mt-2">${state.away.score}</div>
                             </div>
                             <!-- Divider / Inning -->
                             <div class="flex flex-col items-center justify-center">
@@ -1220,9 +1397,9 @@
                             </div>
                             <!-- Home -->
                             <div class="flex flex-col items-center">
-                                <div class="w-10 h-1.5 rounded-full mb-2" style="background-color: ${state.home.color}"></div>
-                                <div class="font-broadcast ${s.bigTeam} font-extrabold uppercase text-white leading-tight">${escapeHTML(state.home.name)}</div>
-                                <div class="font-broadcast ${s.bigScore} font-extrabold text-white leading-none mt-1">${state.home.score}</div>
+                                ${homeBigLogo}
+                                <div class="font-broadcast ${s.bigTeam} font-extrabold uppercase leading-tight px-3 py-1 rounded-xl shadow-md w-full truncate" style="background-color: ${state.home.color}; color: ${homeBigText};">${escapeHTML(state.home.name)}</div>
+                                <div class="font-broadcast ${s.bigScore} font-extrabold text-white leading-none mt-2">${state.home.score}</div>
                             </div>
                         </div>
                     </div>
@@ -1237,17 +1414,23 @@
                     grandslam: "from-yellow-400 via-amber-500 to-orange-500 border-white text-slate-950",
                     doubleplay: "from-blue-600 via-indigo-700 to-slate-900 border-sky-300 text-white",
                     rbi: "from-emerald-500 via-teal-600 to-emerald-800 border-emerald-200 text-white",
-                    pitching: "from-slate-800 via-slate-900 to-slate-950 border-slate-400 text-white"
+                    pitching: "from-slate-800 via-slate-900 to-slate-950 border-slate-400 text-white",
+                    bomberswin: "from-[#0038A8] via-blue-700 to-red-600 border-white text-white"
                 };
                 const styleClass = palettes[state.activeGraphic.type] || palettes.homerun;
+                const impactLogo = state.activeGraphic.logo || "";
+                const impactLogoSize = isMini ? "w-10 h-10" : "w-20 h-20";
 
                 html += wrapPositionedGraphic("impact", state, "z-40", `
-                    <div class="anim-pop relative overflow-hidden sheen-overlay bg-gradient-to-r ${styleClass} border-2 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-center whitespace-nowrap ${s.impactTitle}">
-                        <div class="font-broadcast font-extrabold italic uppercase tracking-wider leading-none drop-shadow">
-                            ${escapeHTML(state.activeGraphic.title)}
-                        </div>
-                        <div class="font-broadcast ${s.impactSub} font-bold uppercase tracking-[0.2em] opacity-90 mt-1">
-                            ${escapeHTML(state.activeGraphic.subtitle)}
+                    <div class="anim-pop relative overflow-hidden sheen-overlay bg-gradient-to-r ${styleClass} border-2 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] whitespace-nowrap ${s.impactTitle} flex items-center justify-center ${isMini ? 'gap-2.5' : 'gap-5'}">
+                        ${impactLogo ? `<img src="${escapeHTML(impactLogo)}" alt="" class="${impactLogoSize} object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" />` : ''}
+                        <div class="${impactLogo ? 'text-left' : 'text-center'}">
+                            <div class="font-broadcast font-extrabold italic uppercase tracking-wider leading-none drop-shadow">
+                                ${escapeHTML(state.activeGraphic.title)}
+                            </div>
+                            <div class="font-broadcast ${s.impactSub} font-bold uppercase tracking-[0.2em] opacity-90 mt-1">
+                                ${escapeHTML(state.activeGraphic.subtitle)}
+                            </div>
                         </div>
                     </div>
                 `);
@@ -1351,6 +1534,11 @@
                 // Render Pinpoint Layout Controls
                 renderLayoutControls();
 
+                // Render Team & Corner Logo Setup Previews + Impact Logo Selector
+                renderTeamColorSwatches();
+                renderLogoSetupUI();
+                renderImpactLogoSelector();
+
                 // Render Roster Manager UI
                 renderRosterUI();
             }
@@ -1393,15 +1581,136 @@
             if (sliderY) sliderY.value = Math.round(cfg.y);
             if (sliderScale) sliderScale.value = Math.round(cfg.scale * 100);
 
-            document.getElementById("layout-val-x").textContent = `${Math.round(cfg.x)}%`;
-            document.getElementById("layout-val-y").textContent = `${Math.round(cfg.y)}%`;
-            document.getElementById("layout-val-scale").textContent = `${Math.round(cfg.scale * 100)}%`;
+            const valX = document.getElementById("layout-val-x");
+            const valY = document.getElementById("layout-val-y");
+            const valScale = document.getElementById("layout-val-scale");
+            if (valX) valX.textContent = `${Math.round(cfg.x)}%`;
+            if (valY) valY.textContent = `${Math.round(cfg.y)}%`;
+            if (valScale) valScale.textContent = `${Math.round(cfg.scale * 100)}%`;
         }
 
         window.selectLayoutGraphic = (key) => {
             selectedLayoutKey = key;
             renderLayoutControls();
         };
+
+        // ==================== TEAM & CORNER LOGO UPLOAD LOGIC ====================
+        function compressLogoFile(file, maxSize = 200) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Failed to read file"));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Invalid image"));
+                    img.onload = () => {
+                        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * scale));
+                        const h = Math.max(1, Math.round(img.height * scale));
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        // Preserve PNG transparency for logos
+                        resolve(canvas.toDataURL("image/png"));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderLogoSetupUI() {
+            const slots = [
+                { key: "away", logo: gameState.away?.logo, emptyIcon: "🏷️", emptyText: "No logo uploaded" },
+                { key: "home", logo: gameState.home?.logo, emptyIcon: "🏷️", emptyText: "No logo uploaded" },
+                { key: "corner", logo: gameState.cornerLogo, emptyIcon: "⭐", emptyText: "Using default Lady Bombers logo" }
+            ];
+
+            slots.forEach(({ key, logo, emptyIcon, emptyText }) => {
+                const preview = document.getElementById(`preview-logo-${key}`);
+                const status = document.getElementById(`status-logo-${key}`);
+                const clearBtn = document.getElementById(`btn-clear-logo-${key}`);
+                if (!preview || !status || !clearBtn) return;
+
+                if (logo && logo.trim() !== "") {
+                    preview.innerHTML = `<img src="${escapeHTML(logo)}" alt="" class="w-full h-full object-contain" />`;
+                    status.textContent = "Custom logo active";
+                    clearBtn.classList.remove("hidden");
+                } else {
+                    preview.innerHTML = emptyIcon;
+                    status.textContent = emptyText;
+                    clearBtn.classList.add("hidden");
+                }
+            });
+        }
+
+        function renderImpactLogoSelector() {
+            const current = gameState.impactLogoTeam || "home";
+            ["home", "away", "none"].forEach(opt => {
+                const btn = document.getElementById(`btn-impact-logo-${opt}`);
+                if (!btn) return;
+                const active = current === opt;
+                btn.className = active
+                    ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                    : "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-400 hover:text-white transition";
+            });
+        }
+
+        window.setImpactLogoTeam = (team) => {
+            gameState.impactLogoTeam = team;
+            pushStateToCloud();
+        };
+
+        window.triggerLogoUpload = (target) => {
+            logoUploadTarget = target;
+            const input = document.getElementById("team-logo-input");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        };
+
+        window.clearTeamLogo = (target) => {
+            if (target === "away") gameState.away.logo = "";
+            else if (target === "home") gameState.home.logo = "";
+            else if (target === "corner") gameState.cornerLogo = "";
+            pushStateToCloud();
+            showToast(target === "corner" ? "Restored default Lady Bombers logo" : "Team logo removed");
+        };
+
+        document.getElementById("team-logo-input").addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            try {
+                const maxDim = logoUploadTarget === "corner" ? 260 : 180;
+                const dataUrl = await compressLogoFile(file, maxDim);
+
+                const prevAway = gameState.away.logo;
+                const prevHome = gameState.home.logo;
+                const prevCorner = gameState.cornerLogo;
+
+                if (logoUploadTarget === "away") gameState.away.logo = dataUrl;
+                else if (logoUploadTarget === "home") gameState.home.logo = dataUrl;
+                else if (logoUploadTarget === "corner") gameState.cornerLogo = dataUrl;
+
+                if (JSON.stringify(gameState).length > 920000) {
+                    gameState.away.logo = prevAway;
+                    gameState.home.logo = prevHome;
+                    gameState.cornerLogo = prevCorner;
+                    showToast("Storage limit reached — try a smaller image");
+                    return;
+                }
+
+                pushStateToCloud();
+                showToast("Logo updated!");
+            } catch (err) {
+                console.warn("Logo upload error:", err);
+                showToast("Could not load that logo image");
+            }
+        });
 
         window.onLayoutSliderInput = (prop, rawVal) => {
             if (!gameState.layout) gameState.layout = defaultLayout();
@@ -1474,7 +1783,7 @@
             } else if (selectedLayoutKey === "impact") {
                 window.triggerGraphic("homerun", "HOME RUN!", "PREVIEW POSITION");
             } else {
-                showToast("Lady Bombers logo is always visible");
+                showToast("Corner logo is always visible");
             }
         };
 
@@ -1523,16 +1832,28 @@
                     && gameState.batter.team === selectedRosterTeam
                     && gameState.batter.name === p.name
                     && gameState.batter.number === p.number;
+                const hasPhoto = !!(p.photo && p.photo.trim() !== "");
 
                 if (rosterEditMode) {
                     return `
                         <div class="flex items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="text-xs font-bold text-slate-500 w-4 text-center">${idx + 1}</span>
-                                <span class="font-broadcast text-lg font-extrabold text-red-400 w-8 text-center">#${escapeHTML(p.number)}</span>
+                                <button type="button" onclick="triggerPlayerPhotoUpload(${idx})" class="relative w-10 h-10 rounded-lg overflow-hidden border ${hasPhoto ? 'border-white/70' : 'border-dashed border-slate-600'} bg-slate-800 flex items-center justify-center shrink-0 hover:brightness-110 transition" title="Add or Change Photo">
+                                    ${hasPhoto
+                                        ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-full h-full object-cover object-top" />`
+                                        : `<span class="text-sm">📷</span>`}
+                                </button>
                                 <div class="truncate">
-                                    <span class="font-broadcast text-lg font-bold uppercase text-white">${escapeHTML(p.name)}</span>
-                                    <span class="ml-1.5 text-xs font-bold text-slate-400 uppercase">${escapeHTML(p.pos)}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-broadcast text-lg font-extrabold text-red-400">#${escapeHTML(p.number)}</span>
+                                        <span class="font-broadcast text-lg font-bold uppercase text-white truncate">${escapeHTML(p.name)}</span>
+                                        <span class="text-xs font-bold text-slate-400 uppercase">${escapeHTML(p.pos)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <button type="button" onclick="triggerPlayerPhotoUpload(${idx})" class="text-[11px] font-semibold text-blue-400 hover:text-blue-300">${hasPhoto ? 'Change Photo' : '+ Add Photo'}</button>
+                                        ${hasPhoto ? `<button type="button" onclick="clearPlayerPhoto(${idx})" class="text-[11px] font-semibold text-red-400 hover:text-red-300">Remove Photo</button>` : ''}
+                                    </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
@@ -1546,8 +1867,13 @@
 
                 return `
                     <button onclick="tapRosterPlayer(${idx})" class="w-full text-left flex items-center justify-between gap-3 p-2.5 rounded-xl border transition active:scale-[0.99] ${isActive ? 'bg-slate-800 border-red-500 shadow-lg shadow-red-500/10' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}">
-                        <div class="flex items-center gap-3 min-w-0">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="text-xs font-bold text-slate-500 w-4 text-center">${idx + 1}</span>
+                            ${hasPhoto ? `
+                            <div class="w-10 h-10 rounded-lg overflow-hidden border-2 border-white/80 bg-slate-800 shrink-0">
+                                <img src="${escapeHTML(p.photo)}" alt="" class="w-full h-full object-cover object-top" />
+                            </div>
+                            ` : ''}
                             <div class="w-10 h-9 rounded-lg flex items-center justify-center font-broadcast text-xl font-extrabold text-white shrink-0" style="background-color: ${teamColor}">
                                 #${escapeHTML(p.number)}
                             </div>
@@ -1563,6 +1889,114 @@
                 `;
             }).join("");
         }
+
+        // ==================== PLAYER PHOTO COMPRESSION & UPLOAD ====================
+        function compressImageFile(file, size = 160, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("Failed to read file"));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("Invalid image"));
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext("2d");
+
+                        // Center-crop to square, biased slightly toward top so faces stay framed
+                        const minSide = Math.min(img.width, img.height);
+                        const sx = (img.width - minSide) / 2;
+                        const sy = Math.max(0, (img.height - minSide) * 0.25);
+
+                        ctx.fillStyle = "#0f172a";
+                        ctx.fillRect(0, 0, size, size);
+                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateNewPlayerPhotoUI() {
+            const previewEl = document.getElementById("new-player-photo-preview");
+            const statusEl = document.getElementById("new-player-photo-status");
+            const clearBtn = document.getElementById("btn-clear-new-photo");
+            if (!previewEl || !statusEl || !clearBtn) return;
+
+            if (pendingNewPlayerPhoto) {
+                previewEl.innerHTML = `<img src="${escapeHTML(pendingNewPlayerPhoto)}" alt="" class="w-full h-full object-cover object-top" />`;
+                statusEl.textContent = "Photo ready to attach";
+                clearBtn.classList.remove("hidden");
+            } else {
+                previewEl.innerHTML = "📷";
+                statusEl.textContent = "Auto-sized for fast live sync";
+                clearBtn.classList.add("hidden");
+            }
+        }
+
+        window.triggerPlayerPhotoUpload = (target) => {
+            photoUploadTarget = target;
+            const input = document.getElementById("roster-photo-input");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        };
+
+        window.clearNewPlayerPhoto = () => {
+            pendingNewPlayerPhoto = "";
+            updateNewPlayerPhotoUI();
+        };
+
+        window.clearPlayerPhoto = (index) => {
+            const player = gameState.rosters?.[selectedRosterTeam]?.[index];
+            if (!player) return;
+            player.photo = "";
+            if (gameState.batter && gameState.batter.team === selectedRosterTeam && gameState.batter.name === player.name && gameState.batter.number === player.number) {
+                gameState.batter.photo = "";
+            }
+            pushStateToCloud();
+            showToast("Photo removed");
+        };
+
+        document.getElementById("roster-photo-input").addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressedDataUrl = await compressImageFile(file, 160, 0.72);
+
+                if (photoUploadTarget === "new") {
+                    pendingNewPlayerPhoto = compressedDataUrl;
+                    updateNewPlayerPhotoUI();
+                    showToast("Photo ready — tap + Add");
+                } else {
+                    const idx = Number(photoUploadTarget);
+                    const player = gameState.rosters?.[selectedRosterTeam]?.[idx];
+                    if (player) {
+                        player.photo = compressedDataUrl;
+                        // If this player is currently on air, update their live graphic immediately
+                        if (gameState.batter && gameState.batter.team === selectedRosterTeam && gameState.batter.name === player.name && gameState.batter.number === player.number) {
+                            gameState.batter.photo = compressedDataUrl;
+                        }
+                        if (JSON.stringify(gameState).length > 920000) {
+                            player.photo = "";
+                            showToast("Roster storage limit reached — remove an old photo first");
+                            return;
+                        }
+                        pushStateToCloud();
+                        showToast(`Updated photo for #${player.number} ${player.name}`);
+                    }
+                }
+            } catch (err) {
+                console.warn("Photo upload error:", err);
+                showToast("Could not load that image");
+            }
+        });
 
         window.selectRosterTeam = (team) => {
             selectedRosterTeam = team;
@@ -1585,12 +2019,16 @@
                 name: player.name,
                 pos: player.pos,
                 team: selectedRosterTeam,
+                photo: player.photo || "",
                 visible: true
             };
 
-            document.getElementById("input-batter-num").value = player.number;
-            document.getElementById("input-batter-name").value = player.name;
-            document.getElementById("input-batter-pos").value = player.pos;
+            const numEl = document.getElementById("input-batter-num");
+            const nameEl = document.getElementById("input-batter-name");
+            const posEl = document.getElementById("input-batter-pos");
+            if (numEl) numEl.value = player.number;
+            if (nameEl) nameEl.value = player.name;
+            if (posEl) posEl.value = player.pos;
 
             pushStateToCloud();
             showToast(`Now Batting: #${player.number} ${player.name}`);
@@ -1626,12 +2064,15 @@
                 id: "p_" + Date.now(),
                 number,
                 name,
-                pos
+                pos,
+                photo: pendingNewPlayerPhoto || ""
             });
 
             numEl.value = "";
             nameEl.value = "";
             posEl.value = "";
+            pendingNewPlayerPhoto = "";
+            updateNewPlayerPhotoUI();
             pushStateToCloud();
             showToast(`Added #${number} ${name}`);
         };
@@ -1670,11 +2111,12 @@
                         id: `b_${Date.now()}_${i}`,
                         number: parts[0].replace("#", "") || "0",
                         name: parts[1].toUpperCase(),
-                        pos: (parts[2] || "").toUpperCase()
+                        pos: (parts[2] || "").toUpperCase(),
+                        photo: ""
                     };
                 }
                 if (parts[0]) {
-                    return { id: `b_${Date.now()}_${i}`, number: String(i + 1), name: parts[0].toUpperCase(), pos: "" };
+                    return { id: `b_${Date.now()}_${i}`, number: String(i + 1), name: parts[0].toUpperCase(), pos: "", photo: "" };
                 }
                 return null;
             }).filter(Boolean);
@@ -1762,8 +2204,8 @@
             if (gameState.half === "BOT") {
                 gameState.half = "TOP";
             } else if (gameState.inning > 1) {
-                gameState.half = "BOT";
                 gameState.inning -= 1;
+                gameState.half = "BOT";
             }
             pushStateToCloud();
         };
@@ -1773,17 +2215,28 @@
             pushStateToCloud();
         };
 
-        window.triggerGraphic = (type, title, subtitle) => {
+        window.triggerGraphic = (type, title, subtitle, durationMs = 5000) => {
             clearTimeout(graphicTimeout);
-            const expiresAt = Date.now() + 5000;
-            gameState.activeGraphic = { id: Date.now(), type, title, subtitle, expiresAt };
+            const expiresAt = Date.now() + durationMs;
+
+            // Attach the selected team logo (or Home logo for Bombers Win)
+            let logo = "";
+            if (type === "bomberswin") {
+                logo = gameState.home?.logo || gameState.cornerLogo || "";
+            } else if (gameState.impactLogoTeam === "home") {
+                logo = gameState.home?.logo || "";
+            } else if (gameState.impactLogoTeam === "away") {
+                logo = gameState.away?.logo || "";
+            }
+
+            gameState.activeGraphic = { id: Date.now(), type, title, subtitle, logo, expiresAt };
             pushStateToCloud();
             showToast(`Triggered: ${title}`);
 
             graphicTimeout = setTimeout(() => {
                 gameState.activeGraphic = null;
                 pushStateToCloud();
-            }, 5000);
+            }, durationMs);
         };
 
         window.clearActiveGraphic = () => {
@@ -1794,11 +2247,19 @@
         };
 
         window.showBatterCard = (team) => {
+            const numEl = document.getElementById("input-batter-num");
+            const nameEl = document.getElementById("input-batter-name");
+            const posEl = document.getElementById("input-batter-pos");
+            const number = numEl ? (numEl.value.trim() || "0") : (gameState.batter?.number || "0");
+            const name = nameEl ? (nameEl.value.trim().toUpperCase() || "PLAYER") : (gameState.batter?.name || "PLAYER");
+            const pos = posEl ? posEl.value.trim().toUpperCase() : (gameState.batter?.pos || "");
+            const rosterMatch = (gameState.rosters?.[team] || []).find(p => p.name === name && p.number === number);
             gameState.batter = {
-                number: document.getElementById("input-batter-num").value.trim() || "0",
-                name: document.getElementById("input-batter-name").value.trim().toUpperCase() || "PLAYER",
-                pos: document.getElementById("input-batter-pos").value.trim().toUpperCase(),
+                number,
+                name,
+                pos,
                 team,
+                photo: rosterMatch?.photo || "",
                 visible: true
             };
             pushStateToCloud();
@@ -1851,10 +2312,14 @@
             const homeTeam = { ...gameState.home, score: 0 };
             const savedLayout = gameState.layout || defaultLayout();
             const savedRosters = gameState.rosters || defaultState().rosters;
+            const savedCornerLogo = gameState.cornerLogo || "";
+            const savedImpactLogoTeam = gameState.impactLogoTeam || "home";
             const clockVisible = gameState.clock ? gameState.clock.visible : true;
             gameState = defaultState();
             gameState.away = awayTeam;
             gameState.home = homeTeam;
+            gameState.cornerLogo = savedCornerLogo;
+            gameState.impactLogoTeam = savedImpactLogoTeam;
             gameState.layout = savedLayout;
             gameState.rosters = savedRosters;
             gameState.clock.visible = clockVisible;
