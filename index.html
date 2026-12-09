@@ -1,6 +1,2636 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>BomberCast — 14U Softball Graphics Engine</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Broadcast & Logo Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Graduate&family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bomber-blue: #0038A8;
+            --bomber-red: #dc2626;
+        }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body.overlay-transparent {
+            background: transparent !important;
+            overflow: hidden !important;
+        }
+
+        body.overlay-chroma {
+            background: #00ff00 !important;
+            overflow: hidden !important;
+        }
+
+        .font-broadcast {
+            font-family: 'Barlow Condensed', sans-serif;
+        }
+
+        .font-lady-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-bombers-block {
+            font-family: 'Graduate', 'Barlow Condensed', serif;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .logo-bug-shadow {
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.72));
+        }
+
+        /* Broadcast Entrance Animations */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.86); }
+            70% { opacity: 1; transform: scale(1.03); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(18px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes impactBurst {
+            0% { opacity: 0; transform: scale(0.6) skewX(-6deg); }
+            60% { opacity: 1; transform: scale(1.06) skewX(-6deg); }
+            100% { opacity: 1; transform: scale(1) skewX(-6deg); }
+        }
+
+        @keyframes sheenSweep {
+            0% { transform: translateX(-140%) skewX(-24deg); }
+            100% { transform: translateX(260%) skewX(-24deg); }
+        }
+
+        .anim-pop {
+            animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .anim-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .anim-impact {
+            animation: impactBurst 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .sheen-overlay::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 42%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            animation: sheenSweep 1.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            accent-color: #0038A8;
+        }
+
+        /* Checkerboard preview backdrop for transparent graphics */
+        .preview-backdrop {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(circle at 50% 40%, rgba(0, 56, 168, 0.28), transparent 65%),
+                linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%);
+            background-size: 100% 100%, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+            background-position: 0 0, 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- ==================== VIEW 1: LANDING / PAIRING SCREEN ==================== -->
+    <section id="view-landing" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-[#07142e] via-slate-950 to-[#1a070b]">
+        <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-6">
+            <!-- Brand Header -->
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0038A8]/25 border border-blue-500/40 text-blue-300 text-xs font-bold uppercase tracking-widest">
+                    14U Softball Live Broadcast
+                </div>
+                <h1 class="font-broadcast text-5xl font-extrabold tracking-tight">
+                    <span class="text-white">BOMBER</span><span class="text-red-500">CAST</span>
+                </h1>
+                <p class="text-xs text-slate-400">
+                    Control live scoreboards, lineups &amp; graphics from your phone straight into Mevo Studio on your iPad.
+                </p>
+            </div>
+
+            <!-- Room Code Box -->
+            <div class="space-y-2">
+                <label for="input-room-code" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Game Room Code
+                </label>
+                <input id="input-room-code" type="text" value="BOMBERS" maxlength="16"
+                    class="w-full bg-slate-950 border-2 border-slate-700 focus:border-[#0038A8] rounded-2xl px-4 py-3.5 text-center font-broadcast text-3xl font-extrabold uppercase tracking-widest text-white focus:outline-none" />
+                <div class="flex items-center justify-center gap-2 pt-1">
+                    <span id="sync-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="sync-status-text" class="text-xs font-medium text-slate-400">Connecting to sync...</span>
+                </div>
+            </div>
+
+            <!-- Launch Buttons -->
+            <div class="space-y-3">
+                <button id="btn-launch-controller" type="button"
+                    class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#0038A8] to-blue-700 hover:from-blue-600 hover:to-blue-700 active:scale-[0.98] text-white font-bold text-base shadow-lg shadow-blue-900/40 border border-blue-400/30 transition flex items-center justify-center gap-2.5">
+                    <span>📱</span>
+                    <span>Open Phone Controller</span>
+                </button>
+
+                <button id="btn-launch-overlay" type="button"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-red-950/40 border border-red-400/30 transition flex items-center justify-center gap-2.5">
+                    <span>📺</span>
+                    <span>Open Mevo Studio Overlay (iPad)</span>
+                </button>
+            </div>
+
+            <p class="text-[11px] text-center text-slate-500 leading-relaxed">
+                Use the same Room Code on both devices. For Mevo Studio, add <code class="text-slate-300">?mode=overlay&amp;room=BOMBERS</code> to your URL to auto-launch transparently.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MEVO STUDIO OVERLAY (iPAD) ==================== -->
+    <section id="view-overlay" class="hidden fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none">
+        <!-- Live Full-Screen Graphics Stage -->
+        <div id="overlay-stage" class="relative w-full h-full overflow-hidden"></div>
+
+        <!-- Discreet Upper-Left Settings Gear (never overlaps Upper-Right Lady Bombers Logo) -->
+        <div class="fixed top-3 left-3 z-50 pointer-events-auto">
+            <button id="btn-overlay-gear" type="button" onclick="toggleOverlayMenu()"
+                class="w-9 h-9 rounded-full bg-slate-950/40 hover:bg-slate-950/85 text-white/60 hover:text-white border border-white/15 flex items-center justify-center text-sm transition opacity-40 hover:opacity-100">
+                ⚙️
+            </button>
+            <div id="overlay-gear-menu" class="hidden mt-2 w-52 bg-slate-900/95 border border-slate-700 rounded-2xl p-2 shadow-2xl space-y-1.5 text-xs">
+                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Room: <span id="overlay-room-label" class="text-white">BOMBERS</span>
+                </div>
+                <button type="button" onclick="setOverlayBg('transparent')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-white font-semibold">
+                    Transparent (Mevo Default)
+                </button>
+                <button type="button" onclick="setOverlayBg('chroma')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-emerald-400 font-semibold">
+                    Chroma Key Green
+                </button>
+                <button type="button" onclick="returnToLanding()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-red-900/50 text-red-400 font-semibold">
+                    Exit to Start Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PHONE CONTROLLER ==================== -->
+    <section id="view-controller" class="hidden min-h-screen pb-10 bg-slate-950 max-w-2xl mx-auto">
+        <!-- Sticky Top Bar -->
+        <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-3 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="font-broadcast text-2xl font-extrabold tracking-tight leading-none">
+                    <span class="text-white">BOMBER</span><span class="text-red-500">CAST</span>
+                </span>
+                <span id="ctrl-room-badge" class="px-2 py-0.5 rounded-lg bg-[#0038A8]/30 border border-blue-500/40 text-blue-200 font-broadcast text-sm font-bold tracking-wider">
+                    BOMBERS
+                </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleMiniPreview()" id="btn-toggle-preview"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-300 hover:text-white">
+                    Hide Preview
+                </button>
+                <button type="button" onclick="openModal('modal-ipad-info')"
+                    class="px-2.5 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 text-[11px] font-bold text-white">
+                    iPad Info
+                </button>
+                <button type="button" onclick="returnToLanding()"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-400 hover:text-white">
+                    Exit
+                </button>
+            </div>
+        </header>
+
+        <!-- Live 16:9 Mini Preview -->
+        <div id="mini-preview-container" class="px-3 pt-3">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-800 shadow-xl preview-backdrop">
+                <div class="absolute top-1.5 left-2 z-40 px-1.5 py-0.5 rounded bg-red-600/90 text-[9px] font-extrabold uppercase tracking-widest text-white flex items-center gap-1 pointer-events-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    LIVE PREVIEW
+                </div>
+                <div id="mini-preview-stage" class="relative w-full h-full overflow-hidden"></div>
+            </div>
+        </div>
+
+        <!-- Controller Navigation Tabs -->
+        <nav class="px-3 pt-3">
+            <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+                <button data-tab="game" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold bg-[#0038A8] text-white transition">
+                    Score
+                </button>
+                <button data-tab="graphics" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                    Graphics
+                </button>
+                <button data-tab="roster" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                    Roster
+                </button>
+                <button data-tab="field" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                    Field
+                </button>
+                <button data-tab="setup" class="ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition">
+                    Setup
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== TAB 1: SCORE & OUTS ==================== -->
+        <main id="tab-game" class="p-3 space-y-3">
+            <!-- Scoreboard Controls -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- Away Team Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span id="ctrl-away-swatch" class="w-3 h-3 rounded-full shrink-0 border border-white/40 bg-red-600"></span>
+                        <span id="ctrl-away-name" class="font-broadcast text-lg font-extrabold uppercase truncate text-white">VISITORS</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="adjustScore('away', -1)"
+                            class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-2xl font-bold border border-slate-700">−</button>
+                        <span id="ctrl-away-score" class="font-broadcast text-5xl font-extrabold tabular-nums text-white">0</span>
+                        <button type="button" onclick="adjustScore('away', 1)"
+                            class="w-12 h-12 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-2xl font-bold shadow-lg shadow-red-900/40">+</button>
+                    </div>
+                </div>
+
+                <!-- Home Team Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <span id="ctrl-home-swatch" class="w-3 h-3 rounded-full shrink-0 border border-white/40 bg-[#0038A8]"></span>
+                        <span id="ctrl-home-name" class="font-broadcast text-lg font-extrabold uppercase truncate text-white">LADY BOMBERS</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="adjustScore('home', -1)"
+                            class="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-2xl font-bold border border-slate-700">−</button>
+                        <span id="ctrl-home-score" class="font-broadcast text-5xl font-extrabold tabular-nums text-white">0</span>
+                        <button type="button" onclick="adjustScore('home', 1)"
+                            class="w-12 h-12 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-2xl font-bold shadow-lg shadow-blue-900/40">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inning & Base Runners Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Inning & Outs -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Inning</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="prevHalfInning()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold border border-slate-700">◀ Prev</button>
+                            <span id="ctrl-inning-display" class="font-broadcast text-2xl font-extrabold text-white min-w-[74px] text-center">▲ TOP 1</span>
+                            <button type="button" onclick="nextHalfInning()" class="px-3 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">Next ▶</button>
+                        </div>
+                    </div>
+
+                    <!-- Streamlined One-Tap Outs (No Ball/Strike Count) -->
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Outs</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">0 Outs</button>
+                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">1 Out</button>
+                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-3 rounded-xl font-bold text-sm border transition active:scale-95">2 Outs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Base Runners -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Base Runners</span>
+                        <button type="button" onclick="clearBases()" class="text-[11px] font-bold text-red-400 hover:text-red-300 px-2 py-0.5 rounded-lg bg-red-950/40 border border-red-900/50">
+                            Clear Bases
+                        </button>
+                    </div>
+                    <div class="relative h-28 flex items-center justify-center">
+                        <!-- 2nd Base -->
+                        <button type="button" id="btn-base-second" onclick="toggleBase('second')"
+                            class="absolute top-1 left-1/2 -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90">
+                            <span class="-rotate-45 text-xs font-extrabold">2B</span>
+                        </button>
+                        <!-- 3rd Base -->
+                        <button type="button" id="btn-base-third" onclick="toggleBase('third')"
+                            class="absolute bottom-2 left-[24%] -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90">
+                            <span class="-rotate-45 text-xs font-extrabold">3B</span>
+                        </button>
+                        <!-- 1st Base -->
+                        <button type="button" id="btn-base-first" onclick="toggleBase('first')"
+                            class="absolute bottom-2 left-[76%] -translate-x-1/2 w-11 h-11 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90">
+                            <span class="-rotate-45 text-xs font-extrabold">1B</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Stopwatch Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Game Stopwatch</span>
+                        <span id="ctrl-clock-display" class="font-broadcast text-3xl font-extrabold tabular-nums text-white tracking-wider">00:00</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="btn-clock-start" onclick="toggleClockRunning()"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                            ▶ Start
+                        </button>
+                        <button type="button" onclick="resetClock()"
+                            class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-xs font-bold border border-slate-700 transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-slate-800">
+                    <span class="text-[11px] text-slate-400">Display game timer inside live scorebug</span>
+                    <button type="button" id="btn-clock-visible" onclick="toggleClockVisible()"
+                        class="px-3 py-1 rounded-lg text-[11px] font-bold border transition">
+                        On Scorebug: ON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Scorebug Visibility & Reset -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="btn-toggle-scorebug" onclick="toggleScorebug()"
+                    class="py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border transition active:scale-95">
+                    Scorebug: ON
+                </button>
+                <button type="button" onclick="openModal('modal-reset-confirm')"
+                    class="py-3 rounded-2xl bg-slate-900 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-xs uppercase tracking-wider transition active:scale-95">
+                    Reset Game
+                </button>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 2: BROADCAST GRAPHICS ==================== -->
+        <main id="tab-graphics" class="hidden p-3 space-y-3.5">
+            <!-- Instant Impact Graphics -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Instant Impact Graphics</span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Impact Logo:</span>
+                        <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                            <button type="button" id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-2 py-1 rounded text-[10px] font-bold transition">Home</button>
+                            <button type="button" id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-2 py-1 rounded text-[10px] font-bold transition">Away</button>
+                            <button type="button" id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-2 py-1 rounded text-[10px] font-bold transition">None</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="triggerGraphic('homerun', 'HOME RUN!', 'OUT OF THE PARK')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        💣 HOME RUN!
+                    </button>
+                    <button type="button" onclick="triggerGraphic('strikeout', 'STRIKEOUT!', 'SIT HER DOWN')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        🔥 STRIKEOUT!
+                    </button>
+                    <button type="button" onclick="triggerGraphic('grandslam', 'GRAND SLAM!', 'BASES CLEARED')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        💥 GRAND SLAM!
+                    </button>
+                    <button type="button" onclick="triggerGraphic('doubleplay', 'DOUBLE PLAY!', 'TWO FOR ONE')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        ⚡ DOUBLE PLAY!
+                    </button>
+                    <button type="button" onclick="triggerGraphic('rbi', 'RBI HIT!', 'RUN SCORES')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white shadow">
+                        🥎 RBI HIT!
+                    </button>
+                    <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
+                        class="py-3 px-3 rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-lg font-extrabold tracking-wide text-white border border-slate-600 shadow">
+                        🔄 PITCHING CHANGE
+                    </button>
+                </div>
+
+                <!-- Full-Width Bombers Win! Victory Banner -->
+                <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY', 8000)"
+                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-2xl font-extrabold tracking-wider text-white border-2 border-white/40 shadow-lg shadow-blue-950/60">
+                    🏆 BOMBERS WIN!
+                </button>
+
+                <button type="button" onclick="hideActiveGraphic()"
+                    class="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
+                    Hide Active Banner Now
+                </button>
+            </div>
+
+            <!-- Now Batting Lower-Third Quick Control -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Now Batting Lower-Third</span>
+                    <button type="button" id="btn-toggle-batter" onclick="toggleBatterCard()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+                        OFF AIR
+                    </button>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                    <input id="input-batter-num" type="text" maxlength="3" placeholder="#"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-batter-name" type="text" maxlength="28" placeholder="Player Name"
+                        class="col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-batter-pos" type="text" maxlength="6" placeholder="Pos"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <button type="button" onclick="pushManualBatter()"
+                    class="w-full py-2 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">
+                    Show Custom Batter
+                </button>
+            </div>
+
+            <!-- Full-Screen Break / Final Score Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Break / Final Score Card</span>
+                    <button type="button" id="btn-toggle-bigboard" onclick="toggleBigScoreboard()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+                        OFF AIR
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">End of Inning</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-xs font-bold text-red-200">Final Score</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Pre-Game</button>
+                    <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Weather Delay</button>
+                </div>
+            </div>
+
+            <!-- Top Tournament / Sponsor Pill -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Top Info / Tournament Pill</span>
+                    <button type="button" id="btn-toggle-ticker" onclick="toggleTicker()"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+                        OFF AIR
+                    </button>
+                </div>
+                <div class="flex gap-2">
+                    <input id="input-ticker-text" type="text" maxlength="60" placeholder="14U FALL CLASSIC • FIELD 3"
+                        class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                    <button type="button" onclick="updateTickerText()"
+                        class="px-3.5 py-2 rounded-xl bg-[#0038A8] hover:bg-blue-700 text-xs font-bold text-white">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 3: TEAM ROSTER MANAGER ==================== -->
+        <main id="tab-roster" class="hidden p-3 space-y-3">
+            <!-- Roster Team Switcher & Next Batter -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="btn-roster-home" onclick="setRosterTabTeam('home')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Home</button>
+                        <button type="button" id="btn-roster-away" onclick="setRosterTabTeam('away')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">Away</button>
+                    </div>
+                    <button type="button" id="btn-roster-edit-mode" onclick="toggleRosterEditMode()"
+                        class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition">
+                        ✏️ Edit Lineup
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="advanceNextBatter()"
+                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm shadow">
+                        ▶ Next Batter On Air
+                    </button>
+                    <button type="button" onclick="hideBatterCard()"
+                        class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300">
+                        Hide
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Lineup List -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span id="roster-list-title" class="text-xs font-bold uppercase tracking-wider text-slate-400">Home Lineup</span>
+                    <span class="text-[11px] text-slate-500">Tap player to send Now Batting</span>
+                </div>
+                <div id="roster-list-container" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Add Single Player (with Photo) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-white block">Add Player to Lineup</span>
+                <div class="grid grid-cols-5 gap-2">
+                    <input id="input-new-num" type="text" maxlength="3" placeholder="#"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-new-name" type="text" maxlength="28" placeholder="Player Name"
+                        class="col-span-3 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-new-pos" type="text" maxlength="6" placeholder="Pos"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-bold text-center text-white focus:border-blue-500 focus:outline-none" />
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-dashed border-slate-600 text-xs font-bold text-slate-300 cursor-pointer">
+                        <span id="new-player-photo-label">📷 Choose Photo (Optional)</span>
+                        <input id="input-new-photo" type="file" accept="image/*" class="hidden" onchange="handleNewPlayerPhotoSelect(event)" />
+                    </label>
+                    <button type="button" onclick="addRosterPlayer()"
+                        class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs font-extrabold">
+                        + Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bulk Paste Roster -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-white block">Bulk Paste Lineup</span>
+                <p class="text-[11px] text-slate-400">One player per line: <code class="text-slate-300">Number, Name, Pos</code></p>
+                <textarea id="input-bulk-roster" rows="4" placeholder="7, Chloe Davis, CF&#10;14, Maya Smith, SS&#10;22, Ava Johnson, P"
+                    class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" onclick="importBulkRoster(false)" class="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl border border-slate-700">Append to List</button>
+                    <button type="button" onclick="importBulkRoster(true)" class="flex-1 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl">Replace Lineup</button>
+                </div>
+            </div>
+
+            <!-- Hidden File Input for Updating Existing Player Photo -->
+            <input id="input-existing-player-photo" type="file" accept="image/*" class="hidden" onchange="handleExistingPlayerPhotoSelect(event)" />
+        </main>
+
+        <!-- ==================== TAB 4: STARTING FIELD LINEUP (DRAGGABLE) ==================== -->
+        <main id="tab-field" class="hidden p-3 space-y-3">
+            <!-- Top On-Air Toggle & Theme Bar -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Starting Field Lineup</h2>
+                        <p class="text-[11px] text-slate-400">Drag player cards onto positions, then toggle ON AIR</p>
+                    </div>
+                    <button id="btn-toggle-defense" type="button" onclick="toggleDefenseVisible()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95 shrink-0">
+                        OFF AIR
+                    </button>
+                </div>
+
+                <!-- Header Text Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input id="input-defense-title" type="text" maxlength="42" placeholder="Clearwater Lady Bombers 14u"
+                        oninput="updateDefenseHeader()"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-blue-500 focus:outline-none" />
+                    <input id="input-defense-subtitle" type="text" maxlength="32" placeholder="STARTING LINEUP"
+                        oninput="updateDefenseHeader()"
+                        class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold uppercase text-red-400 focus:border-blue-500 focus:outline-none" />
+                </div>
+
+                <!-- Field Style & Quick Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button id="btn-field-theme-red" type="button" onclick="setDefenseTheme('red')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 text-white transition">Bombers Red</button>
+                        <button id="btn-field-theme-green" type="button" onclick="setDefenseTheme('green')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Classic Green</button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="autoFillDefenseFromRoster()" class="px-3 py-1.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-white text-[11px] font-bold transition">
+                            Auto-Fill Roster
+                        </button>
+                        <button type="button" onclick="clearDefenseField()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[11px] font-bold border border-slate-700 transition">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Draggable Cartoon Softball Field -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-2.5 space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Drag Players to Position</span>
+                    <span class="text-[11px] text-slate-500">Tap ✕ on card to remove</span>
+                </div>
+                <div id="defense-editor-wrapper" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-slate-700 shadow-2xl select-none"></div>
+            </div>
+
+            <!-- Roster Bench Tray (Tap to Add to Field) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Tap Roster Player to Place</span>
+                    <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                        <button id="btn-defense-team-home" type="button" onclick="setDefenseTeam('home')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">Home</button>
+                        <button id="btn-defense-team-away" type="button" onclick="setDefenseTeam('away')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Away</button>
+                    </div>
+                </div>
+                <div id="defense-bench-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
+        </main>
+
+        <!-- ==================== TAB 5: TEAMS, LOGOS & PINPOINT LAYOUT ==================== -->
+        <main id="tab-setup" class="hidden p-3 space-y-4">
+            <!-- Team Names & Solid Selectable Team Colors -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-white block">Teams &amp; Solid Scoreboard Colors</span>
+
+                <!-- Away Team Setup -->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Away Team (Opponent)</label>
+                    <div class="flex gap-2">
+                        <input id="input-away-name" type="text" maxlength="20" placeholder="VISITORS"
+                            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
+                        <input id="input-away-color" type="color" value="#dc2626" onchange="setTeamColor('away', this.value)"
+                            class="w-11 h-10 rounded-xl bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                    </div>
+                    <div id="swatches-away" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Home Team Setup -->
+                <div class="space-y-2 pt-2 border-t border-slate-800">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Home Team</label>
+                    <div class="flex gap-2">
+                        <input id="input-home-name" type="text" maxlength="20" placeholder="LADY BOMBERS"
+                            class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-white uppercase focus:border-blue-500 focus:outline-none" />
+                        <input id="input-home-color" type="color" value="#0038A8" onchange="setTeamColor('home', this.value)"
+                            class="w-11 h-10 rounded-xl bg-slate-950 border border-slate-700 p-1 cursor-pointer" />
+                    </div>
+                    <div id="swatches-home" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <button type="button" onclick="saveTeamNames()"
+                    class="w-full py-2.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-extrabold uppercase tracking-wider text-white">
+                    Save Team Names
+                </button>
+            </div>
+
+            <!-- Team & Upper-Corner Logo Uploads -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-white block">Team &amp; Corner Logos (PNG Transparent)</span>
+                    <p class="text-[11px] text-slate-400">Appears on the Scorebug, Break Card, Impact Banners &amp; Upper Corner</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <!-- Away Logo -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Away Logo</span>
+                        <div id="preview-away-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-slate-500">None</div>
+                        <label class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
+                            Upload
+                            <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'away')" />
+                        </label>
+                        <button type="button" onclick="clearLogo('away')" class="text-[10px] text-red-400 hover:text-red-300 font-semibold">Clear</button>
+                    </div>
+
+                    <!-- Home Logo -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Home Logo</span>
+                        <div id="preview-home-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-slate-500">None</div>
+                        <label class="w-full py-1.5 rounded-lg bg-[#0038A8] hover:bg-blue-700 text-[10px] font-bold text-white cursor-pointer">
+                            Upload
+                            <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'home')" />
+                        </label>
+                        <button type="button" onclick="clearLogo('home')" class="text-[10px] text-red-400 hover:text-red-300 font-semibold">Clear</button>
+                    </div>
+
+                    <!-- Corner Bug Logo -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center gap-1.5 text-center">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Corner Bug</span>
+                        <div id="preview-corner-logo" class="w-12 h-12 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center overflow-hidden text-[10px] text-blue-300">Default</div>
+                        <label class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-white cursor-pointer">
+                            Upload
+                            <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'corner')" />
+                        </label>
+                        <button type="button" onclick="clearLogo('corner')" class="text-[10px] text-slate-400 hover:text-white font-semibold">Default</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pinpoint Graphic Size & Position Controls -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-white">Pinpoint Size &amp; Position</span>
+                    <button type="button" onclick="previewSelectedGraphic()"
+                        class="px-2.5 py-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-[11px] font-bold text-red-200">
+                        Show on Screen
+                    </button>
+                </div>
+
+                <!-- Graphic Selector Pills -->
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="selectLayoutGraphic('scorebug')" data-layout-key="scorebug" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Scorebug</button>
+                    <button type="button" onclick="selectLayoutGraphic('logo')" data-layout-key="logo" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Bombers Logo</button>
+                    <button type="button" onclick="selectLayoutGraphic('batter')" data-layout-key="batter" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Now Batting</button>
+                    <button type="button" onclick="selectLayoutGraphic('ticker')" data-layout-key="ticker" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Top Pill</button>
+                    <button type="button" onclick="selectLayoutGraphic('impact')" data-layout-key="impact" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Impact Banner</button>
+                    <button type="button" onclick="selectLayoutGraphic('bigScoreboard')" data-layout-key="bigScoreboard" class="layout-key-btn py-2 px-2 rounded-xl text-xs font-bold border transition">Break Card</button>
+                    <button type="button" onclick="selectLayoutGraphic('defense')" data-layout-key="defense" class="layout-key-btn col-span-3 py-2 px-2 rounded-xl text-xs font-bold border transition">Starting Field Lineup</button>
+                </div>
+
+                <!-- Sliders & Pinpoint Nudge Controls -->
+                <div class="space-y-3 pt-1">
+                    <!-- Horizontal X -->
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-300">Horizontal (Left ↔ Right)</span>
+                            <span id="layout-val-x" class="font-mono text-blue-300 font-bold">3%</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="nudgeLayout('x', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">◀</button>
+                            <input id="slider-layout-x" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('x', this.value)" class="flex-1" />
+                            <button type="button" onclick="nudgeLayout('x', 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▶</button>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Y -->
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-300">Vertical (Top ↕ Bottom)</span>
+                            <span id="layout-val-y" class="font-mono text-blue-300 font-bold">95%</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="nudgeLayout('y', -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▲</button>
+                            <input id="slider-layout-y" type="range" min="0" max="100" step="1" oninput="updateLayoutSlider('y', this.value)" class="flex-1" />
+                            <button type="button" onclick="nudgeLayout('y', 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">▼</button>
+                        </div>
+                    </div>
+
+                    <!-- Scale (25% - 180%) -->
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-slate-300">Graphic Size</span>
+                            <span id="layout-val-scale" class="font-mono text-blue-300 font-bold">100%</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="nudgeLayout('scale', -0.05)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">−</button>
+                            <input id="slider-layout-scale" type="range" min="25" max="180" step="5" oninput="updateLayoutSlider('scale', this.value / 100)" class="flex-1" />
+                            <button type="button" onclick="nudgeLayout('scale', 0.05)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Snap Corners -->
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button type="button" onclick="snapLayout(3, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Left</button>
+                    <button type="button" onclick="snapLayout(50, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Center</button>
+                    <button type="button" onclick="snapLayout(97, 4)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Top Right</button>
+                    <button type="button" onclick="snapLayout(3, 95)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Left</button>
+                    <button type="button" onclick="snapLayout(50, 50)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Center</button>
+                    <button type="button" onclick="snapLayout(97, 95)" class="py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[10px] font-bold text-slate-300">Bottom Right</button>
+                </div>
+
+                <button type="button" onclick="resetSelectedLayout()"
+                    class="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
+                    Reset Selected Graphic Position &amp; Size
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <!-- ==================== MODALS (NO BROWSER ALERTS) ==================== -->
+    <!-- iPad Mevo Studio Setup Modal -->
+    <div id="modal-ipad-info" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-broadcast text-2xl font-extrabold text-white">MEVO STUDIO iPAD LINK</h3>
+                <button type="button" onclick="closeModal('modal-ipad-info')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                In <strong>Mevo Studio</strong> on your iPad, tap <strong>Graphics → Add Graphic → Web Page</strong> and paste this exact URL. It will auto-launch transparently into Room <strong id="modal-room-code" class="text-blue-300">BOMBERS</strong>:
+            </p>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                <code id="modal-mevo-url" class="text-[11px] text-emerald-300 break-all select-all"></code>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="copyMevoUrl()" class="flex-1 py-2.5 rounded-xl bg-[#0038A8] hover:bg-blue-700 text-white text-xs font-extrabold">
+                    📋 Copy Mevo URL
+                </button>
+                <button type="button" onclick="closeModal('modal-ipad-info')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Game Reset Modal -->
+    <div id="modal-reset-confirm" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-4 shadow-2xl">
+            <h3 class="font-broadcast text-2xl font-extrabold text-white">RESET GAME?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                This will reset scores to 0–0, clear bases and outs, reset the stopwatch, and return to Top 1st. Your rosters, logos, team colors, and field lineup will be kept safe.
+            </p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeModal('modal-reset-confirm')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmGameReset()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold">
+                    Reset Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-blue-500/50 text-white text-xs font-bold shadow-2xl"></div>
+
+    <!-- ==================== APPLICATION LOGIC & FIREBASE SYNC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // FIREBASE CONFIGURATION (WIRED FOR LADY BOMBERS GRAPHICS)
+        // =========================================================================
+        const MY_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBddSm6zYWKt_eZornSsxa1elTiYm-1NLw",
+            authDomain: "lady-bombers-graphics.firebaseapp.com",
+            projectId: "lady-bombers-graphics",
+            storageBucket: "lady-bombers-graphics.firebasestorage.app",
+            messagingSenderId: "847840839155",
+            appId: "1:847840839155:web:6d6f721c2ce21eb326fe86"
+        };
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "softball-graphics-engine";
+
+        // Resolve Firebase Config (Environment or MY_FIREBASE_CONFIG)
+        let activeFirebaseConfig = null;
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+            try {
+                activeFirebaseConfig = JSON.parse(__firebase_config);
+            } catch (e) {
+                console.warn("Could not parse environment firebase config:", e);
+            }
+        } else if (MY_FIREBASE_CONFIG.apiKey && MY_FIREBASE_CONFIG.projectId) {
+            activeFirebaseConfig = MY_FIREBASE_CONFIG;
+        }
+
+        // 12 Simple Selectable Opponent / Team Color Swatches
+        const TEAM_COLOR_SWATCHES = [
+            { name: "Red", hex: "#dc2626" },
+            { name: "Royal Blue", hex: "#0038A8" },
+            { name: "Navy", hex: "#1e3a8a" },
+            { name: "Black", hex: "#111827" },
+            { name: "Green", hex: "#15803d" },
+            { name: "Orange", hex: "#ea580c" },
+            { name: "Purple", hex: "#7e22ce" },
+            { name: "Maroon", hex: "#7f1d1d" },
+            { name: "Gold", hex: "#eab308" },
+            { name: "Teal", hex: "#0d9488" },
+            { name: "Gray", hex: "#4b5563" },
+            { name: "White", hex: "#f8fafc" }
+        ];
+
+        // Default Graphic Positions (0-100%) & Scales (0.25 - 1.8)
+        const defaultLayout = () => ({
+            scorebug: { x: 3, y: 95, scale: 1.0 },
+            logo: { x: 97, y: 4, scale: 1.0 },
+            batter: { x: 97, y: 95, scale: 1.0 },
+            ticker: { x: 50, y: 4, scale: 1.0 },
+            impact: { x: 50, y: 50, scale: 1.0 },
+            bigScoreboard: { x: 50, y: 50, scale: 1.0 },
+            defense: { x: 50, y: 50, scale: 1.0 }
+        });
+
+        // Standard Softball Defensive Position Coordinates (% on field canvas)
+        const DEFENSE_POS_COORDS = {
+            "CF": { x: 50, y: 20 },
+            "LF": { x: 17, y: 34 },
+            "RF": { x: 83, y: 34 },
+            "SS": { x: 36, y: 42 },
+            "2B": { x: 64, y: 42 },
+            "3B": { x: 21, y: 58 },
+            "P":  { x: 50, y: 58 },
+            "1B": { x: 79, y: 58 },
+            "C":  { x: 50, y: 85 }
+        };
+
+        // Default Game State
+        const defaultState = () => ({
+            away: { name: "VISITORS", color: "#dc2626", score: 0, logo: "" },
+            home: { name: "LADY BOMBERS", color: "#0038A8", score: 0, logo: "" },
+            cornerLogo: "",
+            impactLogoTeam: "home",
+            inning: 1,
+            half: "TOP",
+            outs: 0,
+            bases: { first: false, second: false, third: false },
+            clock: { running: false, startedAt: null, elapsedMs: 0, visible: true },
+            scorebugVisible: true,
+            tickerVisible: false,
+            tickerText: "14U SOFTBALL • LIVE",
+            bigScoreboardVisible: false,
+            bigScoreboardTitle: "END OF INNING",
+            activeGraphic: null,
+            batter: { visible: false, number: "7", name: "CHLOE DAVIS", pos: "CF", team: "home", photo: "" },
+            defense: {
+                visible: false,
+                title: "Clearwater Lady Bombers 14u",
+                subtitle: "STARTING LINEUP",
+                theme: "red",
+                team: "home",
+                players: [
+                    { id: "d1", number: "7", name: "CHLOE DAVIS", pos: "CF", photo: "", x: 50, y: 20 },
+                    { id: "d2", number: "14", name: "MAYA SMITH", pos: "SS", photo: "", x: 36, y: 42 },
+                    { id: "d3", number: "22", name: "AVA JOHNSON", pos: "P", photo: "", x: 50, y: 58 },
+                    { id: "d4", number: "9", name: "RILEY CARTER", pos: "C", photo: "", x: 50, y: 85 }
+                ]
+            },
+            rosters: {
+                home: [
+                    { number: "7", name: "CHLOE DAVIS", pos: "CF", photo: "" },
+                    { number: "14", name: "MAYA SMITH", pos: "SS", photo: "" },
+                    { number: "22", name: "AVA JOHNSON", pos: "P", photo: "" },
+                    { number: "9", name: "RILEY CARTER", pos: "C", photo: "" }
+                ],
+                away: [
+                    { number: "3", name: "PLAYER ONE", pos: "SS", photo: "" },
+                    { number: "12", name: "PLAYER TWO", pos: "P", photo: "" }
+                ]
+            },
+            activeBatterIndex: { away: -1, home: -1 },
+            layout: defaultLayout(),
+            updatedAt: Date.now()
+        });
+
+        let gameState = defaultState();
+        let currentMode = "landing"; // "landing" | "controller" | "overlay"
+        let currentRoom = "BOMBERS";
+        let rosterTabTeam = "home";
+        let rosterEditMode = false;
+        let selectedLayoutKey = "scorebug";
+        let pendingNewPlayerPhoto = "";
+        let photoEditTargetIndex = -1;
+        let activeGraphicTimer = null;
+
+        // Cloud & Local Sync Handles
+        let db = null;
+        let auth = null;
+        let authUser = null;
+        let unsubscribeRoom = null;
+        let localChannel = null;
+
+        // ==================== UTILITIES ====================
+        function escapeHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function getContrastTextColor(hex) {
+            const clean = String(hex || "#0038A8").replace("#", "");
+            if (clean.length !== 6) return "#ffffff";
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.65 ? "#0f172a" : "#ffffff";
+        }
+
+        function formatElapsedMs(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            const mm = String(mins).padStart(2, "0");
+            const ss = String(secs).padStart(2, "0");
+            return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+        }
+
+        function getCurrentClockMs(clock) {
+            if (!clock) return 0;
+            let total = clock.elapsedMs || 0;
+            if (clock.running && clock.startedAt) {
+                total += Math.max(0, Date.now() - clock.startedAt);
+            }
+            return total;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toast-box");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+        }
+
+        window.openModal = (id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === "modal-ipad-info") {
+                const base = window.location.origin + window.location.pathname;
+                const url = `${base}?mode=overlay&room=${encodeURIComponent(currentRoom)}`;
+                document.getElementById("modal-room-code").textContent = currentRoom;
+                document.getElementById("modal-mevo-url").textContent = url;
+            }
+            el.classList.remove("hidden");
+        };
+
+        window.closeModal = (id) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("hidden");
+        };
+
+        window.copyMevoUrl = () => {
+            const urlText = document.getElementById("modal-mevo-url").textContent;
+            const temp = document.createElement("textarea");
+            temp.value = urlText;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Mevo Studio URL copied!");
+            } catch (e) {
+                showToast("Select and copy the URL manually");
+            }
+            document.body.removeChild(temp);
+        };
+
+        function mergeIncomingState(incoming) {
+            if (!incoming || typeof incoming !== "object") return;
+            const base = defaultState();
+            const mergedLayout = { ...defaultLayout() };
+            if (incoming.layout) {
+                Object.keys(mergedLayout).forEach(k => {
+                    if (incoming.layout[k]) {
+                        mergedLayout[k] = { ...mergedLayout[k], ...incoming.layout[k] };
+                    }
+                });
+            }
+            gameState = {
+                ...base,
+                ...incoming,
+                away: { ...base.away, ...(incoming.away || {}) },
+                home: { ...base.home, ...(incoming.home || {}) },
+                bases: { ...base.bases, ...(incoming.bases || {}) },
+                clock: { ...base.clock, ...(incoming.clock || {}) },
+                layout: mergedLayout,
+                batter: { ...base.batter, ...(incoming.batter || {}) },
+                defense: {
+                    ...base.defense,
+                    ...(incoming.defense || {}),
+                    players: Array.isArray(incoming.defense?.players) ? incoming.defense.players : base.defense.players
+                },
+                rosters: incoming.rosters || base.rosters,
+                activeBatterIndex: incoming.activeBatterIndex || { away: -1, home: -1 }
+            };
+        }
+
+        // ==================== CLOUD & LOCAL SYNC ====================
+        async function initCloudSync() {
+            const dot = document.getElementById("sync-status-dot");
+            const txt = document.getElementById("sync-status-text");
+
+            if (!activeFirebaseConfig) {
+                dot.className = "w-2.5 h-2.5 rounded-full bg-blue-400";
+                txt.textContent = "Local Preview Sync Active";
+                return;
+            }
+
+            try {
+                const app = initializeApp(activeFirebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    authUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    authUser = cred.user;
+                }
+
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                txt.textContent = "Cloud Sync Ready (Phone ↔ iPad)";
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                dot.className = "w-2.5 h-2.5 rounded-full bg-blue-400";
+                txt.textContent = "Local Preview Sync Active";
+            }
+        }
+
+        function connectToRoom(roomCode) {
+            currentRoom = (roomCode || "BOMBERS").toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "BOMBERS";
+            document.getElementById("ctrl-room-badge").textContent = currentRoom;
+            document.getElementById("overlay-room-label").textContent = currentRoom;
+
+            // Tear down previous listeners
+            if (unsubscribeRoom) {
+                unsubscribeRoom();
+                unsubscribeRoom = null;
+            }
+            if (localChannel) {
+                localChannel.close();
+                localChannel = null;
+            }
+
+            // Local BroadcastChannel for same-browser testing
+            if ("BroadcastChannel" in window) {
+                localChannel = new BroadcastChannel(`bombercast_${currentRoom}`);
+                localChannel.onmessage = (evt) => {
+                    if (evt.data && evt.data.type === "STATE_UPDATE") {
+                        mergeIncomingState(evt.data.payload);
+                        renderAll();
+                    }
+                };
+            }
+
+            // Cloud Firestore Listener (Rule 1 & Rule 3 compliant)
+            if (db && authUser) {
+                const roomRef = doc(db, "artifacts", appId, "public", "data", "softball_rooms", currentRoom);
+                unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+                    if (snap.exists()) {
+                        mergeIncomingState(snap.data());
+                        renderAll();
+                    } else if (currentMode === "controller") {
+                        pushStateToCloud();
+                    }
+                }, (error) => {
+                    console.error("Firestore listen error:", error);
+                    showToast("Sync warning: Check Firestore rules");
+                });
+            }
+        }
+
+        async function pushStateToCloud() {
+            gameState.updatedAt = Date.now();
+            renderAll();
+
+            if (localChannel) {
+                try {
+                    localChannel.postMessage({ type: "STATE_UPDATE", payload: gameState });
+                } catch (e) {}
+            }
+
+            if (db && authUser) {
+                try {
+                    const roomRef = doc(db, "artifacts", appId, "public", "data", "softball_rooms", currentRoom);
+                    await setDoc(roomRef, gameState);
+                } catch (err) {
+                    console.error("Firestore write error:", err);
+                    showToast("Cloud sync write error");
+                }
+            }
+        }
+
+        // ==================== SVG GRAPHICS & BROADCAST RENDERERS ====================
+        function buildLadyBombersLogoSVG(isMini) {
+            const widthClass = isMini ? "w-[82px]" : "w-[162px]";
+            return `
+                <div class="pointer-events-none select-none logo-bug-shadow ${widthClass}">
+                    <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto overflow-visible">
+                        <g transform="translate(10, 82) rotate(-14)">
+                            <text x="0" y="0" class="font-lady-script" font-size="68" fill="#0A3AA6" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" style="paint-order: stroke fill;">Lady</text>
+                        </g>
+                        <g transform="translate(12, 160) scale(0.79, 1.24)">
+                            <text x="0" y="0" class="font-bombers-block" font-size="88" font-weight="900" fill="#0A3AA6" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" style="paint-order: stroke fill;">BOMBERS</text>
+                        </g>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function buildCornerLogoHTML(state, isMini) {
+            if (state.cornerLogo && state.cornerLogo.trim() !== "") {
+                const sizeClass = isMini
+                    ? "max-w-[76px] max-h-[40px]"
+                    : "max-w-[155px] max-h-[82px]";
+                return `
+                    <div class="pointer-events-none select-none logo-bug-shadow flex items-center justify-center">
+                        <img src="${escapeHTML(state.cornerLogo)}" alt="Corner Logo" class="${sizeClass} w-auto h-auto object-contain" />
+                    </div>
+                `;
+            }
+            return buildLadyBombersLogoSVG(isMini);
+        }
+
+        function buildCartoonFieldSVG(theme) {
+            if (theme === "green") {
+                return `
+                    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
+                        <defs>
+                            <linearGradient id="fieldGrassGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#15803d"/>
+                                <stop offset="100%" stop-color="#166534"/>
+                            </linearGradient>
+                            <linearGradient id="fieldDirtGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#d4a373"/>
+                                <stop offset="100%" stop-color="#b57d4c"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="500" fill="url(#fieldGrassGrad)"/>
+                        <g opacity="0.14" fill="#4ade80">
+                            <rect x="0" y="0" width="80" height="500"/>
+                            <rect x="160" y="0" width="80" height="500"/>
+                            <rect x="320" y="0" width="80" height="500"/>
+                            <rect x="480" y="0" width="80" height="500"/>
+                            <rect x="640" y="0" width="80" height="500"/>
+                        </g>
+                        <path d="M 35 235 Q 400 -20 765 235 L 400 475 Z" fill="#a47148" opacity="0.5"/>
+                        <path d="M 60 250 Q 400 35 740 250 L 400 465 Z" fill="url(#fieldDirtGrad)"/>
+                        <polygon points="400,192 595,305 400,418 205,305" fill="#16a34a"/>
+                        <circle cx="400" cy="305" r="36" fill="url(#fieldDirtGrad)" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.7"/>
+                        <rect x="387" y="302" width="26" height="6" rx="2" fill="#ffffff"/>
+                        <circle cx="400" cy="436" r="46" fill="url(#fieldDirtGrad)"/>
+                        <line x1="400" y1="440" x2="35" y2="235" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="400" y1="440" x2="765" y2="235" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="389" y="181" width="22" height="22" rx="3" fill="#ffffff" transform="rotate(45 400 192)"/>
+                        <rect x="584" y="294" width="22" height="22" rx="3" fill="#ffffff" transform="rotate(45 595 305)"/>
+                        <rect x="194" y="294" width="22" height="22" rx="3" fill="#ffffff" transform="rotate(45 205 305)"/>
+                        <polygon points="400,450 388,438 388,428 412,428 412,438" fill="#ffffff"/>
+                    </svg>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none">
+                    <defs>
+                        <linearGradient id="bombersRedBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#8b0000"/>
+                            <stop offset="55%" stop-color="#cc0000"/>
+                            <stop offset="100%" stop-color="#f20000"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#bombersRedBg)"/>
+                    <path d="M 38 250 Q 400 25 762 250 L 400 465 Z" fill="#ffffff" fill-opacity="0.46"/>
+                    <polygon points="400,192 595,305 400,418 205,305" fill="#b80000"/>
+                    <ellipse cx="400" cy="186" rx="52" ry="26" fill="#e58c8c" fill-opacity="0.72"/>
+                    <ellipse cx="185" cy="306" rx="36" ry="20" fill="#e58c8c" fill-opacity="0.72"/>
+                    <ellipse cx="615" cy="306" rx="36" ry="20" fill="#e58c8c" fill-opacity="0.72"/>
+                    <ellipse cx="400" cy="306" rx="32" ry="17" fill="#ffffff" fill-opacity="0.48"/>
+                    <ellipse cx="400" cy="434" rx="56" ry="30" fill="#ffffff" fill-opacity="0.46"/>
+                </svg>
+            `;
+        }
+
+        function buildDefenseCardHTML(state, mode) {
+            const def = state.defense || defaultState().defense;
+            const isMini = mode === "mini";
+            const isEditor = mode === "editor";
+
+            const logoSrc = (def.team === "away" ? state.away?.logo : state.home?.logo) || state.cornerLogo || "";
+            const headerLogoHTML = logoSrc
+                ? `<img src="${escapeHTML(logoSrc)}" alt="" class="w-full h-full object-contain p-1" />`
+                : `<div class="w-full h-full flex items-center justify-center p-1">
+                    <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto overflow-visible">
+                        <g transform="translate(10, 82) rotate(-14)">
+                            <text x="0" y="0" class="font-lady-script" font-size="68" fill="#0A3AA6" stroke="#dc2626" stroke-width="10" stroke-linejoin="round" style="paint-order: stroke fill;">Lady</text>
+                        </g>
+                        <g transform="translate(12, 160) scale(0.79, 1.24)">
+                            <text x="0" y="0" class="font-bombers-block" font-size="88" font-weight="900" fill="#0A3AA6" stroke="#dc2626" stroke-width="11" stroke-linejoin="round" style="paint-order: stroke fill;">BOMBERS</text>
+                        </g>
+                    </svg>
+                </div>`;
+
+            const sz = isMini ? {
+                wrap: "w-[260px] aspect-[4/3]",
+                logoBox: "w-10",
+                title: "text-[10px] px-2 py-0.5",
+                sub: "text-[8px] px-2 py-0.5",
+                photo: "w-6 h-6",
+                badge: "w-6 h-6 text-[9px]",
+                name: "text-[8px]"
+            } : isEditor ? {
+                wrap: "w-full h-full",
+                logoBox: "w-14 sm:w-16",
+                title: "text-sm sm:text-base px-2.5 py-1",
+                sub: "text-[10px] sm:text-xs px-2.5 py-0.5",
+                photo: "w-11 h-11 sm:w-12 sm:h-12",
+                badge: "w-10 h-10 sm:w-11 sm:h-11 text-sm",
+                name: "text-xs sm:text-sm"
+            } : {
+                wrap: "w-[680px] max-w-[88vw] aspect-[4/3]",
+                logoBox: "w-20 sm:w-24",
+                title: "text-xl sm:text-2xl px-3.5 py-1",
+                sub: "text-sm sm:text-base px-3.5 py-0.5",
+                photo: "w-14 h-14 sm:w-16 sm:h-16",
+                badge: "w-12 h-12 sm:w-14 sm:h-14 text-xl",
+                name: "text-lg sm:text-xl"
+            };
+
+            const playersHTML = (def.players || []).map(p => {
+                const hasPhoto = !!(p.photo && p.photo.trim() !== "");
+                const displayName = escapeHTML(p.name || "PLAYER");
+                const dragClass = isEditor
+                    ? "draggable-field-player pointer-events-auto cursor-grab active:cursor-grabbing group"
+                    : "pointer-events-none";
+                const dragAttrs = isEditor
+                    ? `data-def-id="${escapeHTML(p.id)}" style="left: ${p.x}%; top: ${p.y}%; transform: translate(-50%, -50%); touch-action: none;"`
+                    : `style="left: ${p.x}%; top: ${p.y}%; transform: translate(-50%, -50%);"`;
+
+                return `
+                    <div class="absolute z-10 flex flex-col items-center select-none ${dragClass}" ${dragAttrs}>
+                        <div class="relative">
+                            ${hasPhoto ? `
+                            <div class="${sz.photo} rounded-full overflow-hidden border-2 border-white shadow-[0_4px_12px_rgba(0,0,0,0.65)] bg-slate-900">
+                                <img src="${escapeHTML(p.photo)}" alt="${displayName}" class="w-full h-full object-cover object-top pointer-events-none" />
+                            </div>
+                            ` : `
+                            <div class="${sz.badge} rounded-full border-2 border-white shadow-[0_4px_12px_rgba(0,0,0,0.65)] bg-[#0038A8] text-white font-broadcast font-extrabold flex items-center justify-center">
+                                #${escapeHTML(p.number || "0")}
+                            </div>
+                            `}
+                            ${isEditor ? `
+                            <button type="button" onclick="event.stopPropagation(); removePlayerFromDefenseField('${escapeHTML(p.id)}')"
+                                class="btn-remove-field-player absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-950/90 hover:bg-red-600 text-white border border-white/80 text-[10px] font-bold flex items-center justify-center shadow">
+                                ✕
+                            </button>
+                            ` : ""}
+                        </div>
+                        <div class="font-broadcast ${sz.name} font-extrabold text-white tracking-wide leading-tight mt-0.5 text-center whitespace-nowrap drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">
+                            ${displayName}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <div class="${sz.wrap} ${isEditor ? "" : "anim-pop"} flex flex-col rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.85)] border-2 border-white/80 bg-slate-950">
+                    <div class="flex items-stretch shrink-0 border-b-2 border-white/30">
+                        <div class="${sz.logoBox} bg-white flex items-center justify-center shrink-0">
+                            ${headerLogoHTML}
+                        </div>
+                        <div class="flex-1 flex flex-col min-w-0">
+                            <div class="bg-[#0028FF] text-white font-broadcast ${sz.title} font-extrabold tracking-wide leading-tight truncate">
+                                ${escapeHTML(def.title || "LADY BOMBERS 14U")}
+                            </div>
+                            <div class="bg-[#FF0000] text-white font-broadcast ${sz.sub} font-extrabold uppercase tracking-wider leading-tight truncate">
+                                ${escapeHTML(def.subtitle || "STARTING LINEUP")}
+                            </div>
+                        </div>
+                    </div>
+                    <div ${isEditor ? 'id="defense-drag-stage"' : ""} class="relative flex-1 w-full overflow-hidden">
+                        ${buildCartoonFieldSVG(def.theme || "red")}
+                        ${playersHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        function wrapPositionedGraphic(key, state, zClass, innerHTML) {
+            const cfg = (state.layout && state.layout[key]) || defaultLayout()[key] || { x: 50, y: 50, scale: 1 };
+            const x = Number(cfg.x ?? 50);
+            const y = Number(cfg.y ?? 50);
+            const scale = Number(cfg.scale ?? 1);
+            const anchorX = x <= 20 ? 0 : (x >= 80 ? -100 : -50);
+            const anchorY = y <= 20 ? 0 : (y >= 80 ? -100 : -50);
+            const originX = x <= 20 ? "left" : (x >= 80 ? "right" : "center");
+            const originY = y <= 20 ? "top" : (y >= 80 ? "bottom" : "center");
+
+            return `
+                <div class="absolute ${zClass} pointer-events-none"
+                    style="left: ${x}%; top: ${y}%; transform: translate(${anchorX}%, ${anchorY}%) scale(${scale}); transform-origin: ${originX} ${originY};">
+                    ${innerHTML}
+                </div>
+            `;
+        }
+
+        function renderStageHTML(state, isMini) {
+            let html = "";
+
+            // 1. PERMANENT UPPER-RIGHT LADY BOMBERS LOGO BUG
+            html += wrapPositionedGraphic("logo", state, "z-20", buildCornerLogoHTML(state, isMini));
+
+            // 2. TOP INFO / TOURNAMENT PILL
+            if (state.tickerVisible && state.tickerText) {
+                const pillSize = isMini
+                    ? "px-2.5 py-0.5 text-[9px] border"
+                    : "px-4 py-1 text-sm border-2";
+                html += wrapPositionedGraphic("ticker", state, "z-20", `
+                    <div class="anim-pop rounded-full bg-gradient-to-r from-[#0038A8] via-slate-900 to-red-600 border-white/40 shadow-lg font-broadcast font-extrabold uppercase tracking-widest text-white whitespace-nowrap ${pillSize}">
+                        ${escapeHTML(state.tickerText)}
+                    </div>
+                `);
+            }
+
+            // 3. LIVE SCOREBUG (Compact Broadcast Design, Solid Team Colors, No Pitch Count)
+            if (state.scorebugVisible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible)) {
+                const awayText = getContrastTextColor(state.away.color);
+                const homeText = getContrastTextColor(state.home.color);
+                const clockStr = formatElapsedMs(getCurrentClockMs(state.clock));
+                const showClock = state.clock && state.clock.visible;
+
+                const outsDots = [0, 1].map(i => {
+                    const active = state.outs > i;
+                    const dotClass = isMini ? "w-1.5 h-1.5" : "w-2.5 h-2.5";
+                    return `<span class="${dotClass} rounded-full border ${active ? "bg-red-500 border-red-300 shadow-[0_0_6px_#ef4444]" : "bg-slate-800 border-slate-600"}"></span>`;
+                }).join("");
+
+                const baseBox = isMini ? "w-2 h-2" : "w-3.5 h-3.5";
+                const basesHTML = `
+                    <div class="relative ${isMini ? "w-7 h-5" : "w-12 h-8"} flex items-center justify-center">
+                        <span class="absolute top-0 left-1/2 -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.second ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                        <span class="absolute bottom-0 left-[22%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.third ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                        <span class="absolute bottom-0 left-[78%] -translate-x-1/2 ${baseBox} rotate-45 border ${state.bases.first ? "bg-amber-400 border-amber-200 shadow-[0_0_6px_#fbbf24]" : "bg-slate-800 border-slate-600"}"></span>
+                    </div>
+                `;
+
+                const awayLogo = state.away.logo
+                    ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
+                    : "";
+                const homeLogo = state.home.logo
+                    ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-3 h-3" : "w-5 h-5"} object-contain shrink-0" />`
+                    : "";
+
+                html += wrapPositionedGraphic("scorebug", state, "z-20", `
+                    <div class="anim-slide-up flex items-stretch rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.85)] border ${isMini ? "border-blue-400/60" : "border-2 border-blue-400/70"} bg-slate-950/95">
+                        <!-- Teams & Scores -->
+                        <div class="flex flex-col divide-y divide-black/30">
+                            <!-- Away Row (Solid Team Color) -->
+                            <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
+                                style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
+                                <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
+                                    ${awayLogo}
+                                    <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.away.name)}</span>
+                                </div>
+                                <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.away.score}</span>
+                            </div>
+                            <!-- Home Row (Solid Team Color) -->
+                            <div class="flex items-center justify-between ${isMini ? "gap-2 px-1.5 py-0.5 min-w-[92px]" : "gap-3 px-2.5 py-1 min-w-[168px]"}"
+                                style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
+                                <div class="flex items-center ${isMini ? "gap-1" : "gap-1.5"} min-w-0">
+                                    ${homeLogo}
+                                    <span class="font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold uppercase tracking-wide truncate">${escapeHTML(state.home.name)}</span>
+                                </div>
+                                <span class="font-broadcast ${isMini ? "text-xs min-w-[14px]" : "text-2xl min-w-[26px]"} font-extrabold tabular-nums text-right leading-none">${state.home.score}</span>
+                            </div>
+                        </div>
+
+                        <!-- Inning & Outs -->
+                        <div class="flex flex-col items-center justify-center bg-[#071a42] border-l border-white/15 ${isMini ? "px-1.5 py-0.5" : "px-3 py-1"}">
+                            <div class="flex items-center gap-0.5 font-broadcast ${isMini ? "text-[10px]" : "text-lg"} font-extrabold text-white leading-none">
+                                <span class="text-red-400 ${isMini ? "text-[8px]" : "text-xs"}">${state.half === "TOP" ? "▲" : "▼"}</span>
+                                <span>${state.inning}</span>
+                            </div>
+                            <div class="flex items-center gap-1 ${isMini ? "mt-0.5" : "mt-1.5"}">
+                                ${outsDots}
+                            </div>
+                        </div>
+
+                        <!-- Bases Diamond -->
+                        <div class="flex items-center justify-center bg-slate-950 border-l border-white/15 ${isMini ? "px-1" : "px-2"}">
+                            ${basesHTML}
+                        </div>
+
+                        ${showClock ? `
+                        <!-- Live Game Stopwatch -->
+                        <div class="flex flex-col items-center justify-center bg-slate-900 border-l border-white/15 ${isMini ? "px-1.5" : "px-2.5"}">
+                            <span class="font-bold uppercase tracking-wider text-slate-400 ${isMini ? "text-[6px]" : "text-[9px]"} leading-none">TIME</span>
+                            <span data-live-clock="true" class="font-broadcast ${isMini ? "text-[10px]" : "text-base"} font-extrabold tabular-nums text-white leading-tight">${clockStr}</span>
+                        </div>
+                        ` : ""}
+                    </div>
+                `);
+            }
+
+            // 4. NOW BATTING LOWER-THIRD (RED / WHITE / BLUE WITH PLAYER PHOTO)
+            if (state.batter && state.batter.visible && !state.bigScoreboardVisible && !(state.defense && state.defense.visible)) {
+                const teamName = state.batter.team === "away" ? state.away.name : state.home.name;
+                const hasPhoto = !!(state.batter.photo && state.batter.photo.trim() !== "");
+                html += wrapPositionedGraphic("batter", state, "z-20", `
+                    <div class="anim-slide-up flex items-stretch rounded-xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.85)] border-2 border-white/80 bg-[#0038A8]">
+                        ${hasPhoto ? `
+                        <div class="${isMini ? "w-10 h-10" : "w-16 h-16"} shrink-0 bg-slate-900 border-r-2 border-white overflow-hidden">
+                            <img src="${escapeHTML(state.batter.photo)}" alt="" class="w-full h-full object-cover object-top" />
+                        </div>
+                        ` : ""}
+                        <div class="flex flex-col justify-between min-w-0">
+                            <div class="bg-red-600 text-white font-broadcast font-extrabold uppercase tracking-widest flex items-center justify-between gap-2 ${isMini ? "px-2 py-0.5 text-[7px]" : "px-3 py-0.5 text-xs"}">
+                                <span>NOW BATTING</span>
+                                <span class="text-white/85 truncate">${escapeHTML(teamName)}</span>
+                            </div>
+                            <div class="flex items-center gap-2 ${isMini ? "px-2 py-1" : "px-3 py-1.5"} bg-gradient-to-r from-[#0038A8] to-blue-800">
+                                <span class="bg-white text-[#0038A8] font-broadcast font-extrabold rounded ${isMini ? "px-1 text-[10px]" : "px-2 py-0.5 text-lg"} leading-none">
+                                    #${escapeHTML(state.batter.number || "0")}
+                                </span>
+                                <span class="font-broadcast font-extrabold uppercase tracking-wide text-white whitespace-nowrap ${isMini ? "text-xs" : "text-2xl"} leading-none">
+                                    ${escapeHTML(state.batter.name || "BATTER")}
+                                </span>
+                                ${state.batter.pos ? `
+                                <span class="font-broadcast font-bold uppercase text-blue-200 ${isMini ? "text-[9px]" : "text-sm"} leading-none">
+                                    ${escapeHTML(state.batter.pos)}
+                                </span>
+                                ` : ""}
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 5. FULL-SCREEN BREAK / FINAL SCORE CARD
+            if (state.bigScoreboardVisible) {
+                const awayText = getContrastTextColor(state.away.color);
+                const homeText = getContrastTextColor(state.home.color);
+                html += wrapPositionedGraphic("bigScoreboard", state, "z-30", `
+                    <div class="anim-pop ${isMini ? "w-[230px]" : "w-[500px] max-w-[90vw]"} rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-2 border-white/70 bg-slate-950/95">
+                        <div class="bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 text-center ${isMini ? "py-1 px-2" : "py-2 px-4"}">
+                            <div class="font-broadcast font-extrabold uppercase tracking-widest text-white ${isMini ? "text-xs" : "text-2xl"}">
+                                ${escapeHTML(state.bigScoreboardTitle || "END OF INNING")}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 divide-x divide-white/20">
+                            <!-- Away Column -->
+                            <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
+                                style="background-color: ${escapeHTML(state.away.color)}; color: ${awayText};">
+                                ${state.away.logo ? `<img src="${escapeHTML(state.away.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
+                                <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.away.name)}</div>
+                                <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.away.score}</div>
+                            </div>
+                            <!-- Home Column -->
+                            <div class="flex flex-col items-center justify-center ${isMini ? "p-2 gap-1" : "p-4 gap-2"}"
+                                style="background-color: ${escapeHTML(state.home.color)}; color: ${homeText};">
+                                ${state.home.logo ? `<img src="${escapeHTML(state.home.logo)}" alt="" class="${isMini ? "w-7 h-7" : "w-14 h-14"} object-contain" />` : ""}
+                                <div class="font-broadcast font-extrabold uppercase tracking-wide text-center leading-tight ${isMini ? "text-xs" : "text-2xl"}">${escapeHTML(state.home.name)}</div>
+                                <div class="font-broadcast font-extrabold tabular-nums leading-none ${isMini ? "text-3xl" : "text-6xl"}">${state.home.score}</div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950 text-center font-broadcast font-bold uppercase tracking-widest text-slate-300 ${isMini ? "py-0.5 text-[9px]" : "py-1.5 text-sm"}">
+                            ${state.half} ${state.inning} • ${state.outs} ${state.outs === 1 ? "OUT" : "OUTS"}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 5.5. PRE-GAME STARTING FIELD LINEUP / DEFENSE GRAPHIC
+            if (state.defense && state.defense.visible && !state.bigScoreboardVisible) {
+                html += wrapPositionedGraphic("defense", state, "z-30", buildDefenseCardHTML(state, isMini ? "mini" : "overlay"));
+            }
+
+            // 6. INSTANT IMPACT GRAPHIC BANNER
+            if (state.activeGraphic) {
+                const g = state.activeGraphic;
+                const styles = {
+                    homerun: "from-red-600 via-orange-500 to-amber-500 border-amber-200",
+                    strikeout: "from-[#0038A8] via-blue-700 to-indigo-800 border-blue-200",
+                    grandslam: "from-amber-500 via-red-600 to-red-800 border-yellow-200",
+                    doubleplay: "from-emerald-600 via-teal-600 to-emerald-800 border-emerald-200",
+                    rbi: "from-blue-600 via-cyan-600 to-[#0038A8] border-cyan-200",
+                    pitching: "from-slate-800 via-slate-700 to-slate-900 border-slate-300",
+                    bomberswin: "from-[#0038A8] via-blue-700 to-red-600 border-white"
+                };
+                const bgClass = styles[g.type] || styles.homerun;
+
+                let impactLogoSrc = "";
+                if (state.impactLogoTeam === "home") impactLogoSrc = state.home.logo || state.cornerLogo || "";
+                else if (state.impactLogoTeam === "away") impactLogoSrc = state.away.logo || "";
+
+                html += wrapPositionedGraphic("impact", state, "z-40", `
+                    <div class="anim-impact sheen-overlay relative overflow-hidden rounded-2xl bg-gradient-to-r ${bgClass} border-2 shadow-[0_18px_50px_rgba(0,0,0,0.85)] flex items-center ${isMini ? "gap-2 px-4 py-2" : "gap-4 px-8 py-4"}">
+                        ${impactLogoSrc ? `<img src="${escapeHTML(impactLogoSrc)}" alt="" class="${isMini ? "w-8 h-8" : "w-16 h-16"} object-contain drop-shadow-lg shrink-0" />` : ""}
+                        <div class="text-center">
+                            <div class="font-broadcast font-extrabold italic uppercase tracking-wider text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)] leading-none ${isMini ? "text-xl" : "text-5xl"}">
+                                ${escapeHTML(g.title)}
+                            </div>
+                            ${g.subtitle ? `
+                            <div class="font-broadcast font-bold uppercase tracking-widest text-white/90 ${isMini ? "text-[8px] mt-0.5" : "text-lg mt-1"}">
+                                ${escapeHTML(g.subtitle)}
+                            </div>
+                            ` : ""}
+                        </div>
+                    </div>
+                `);
+            }
+
+            return html;
+        }
+
+        // ==================== RENDER ALL VIEWS ====================
+        function setToggleBtnStyle(btnId, isOn, onText, offText) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.textContent = isOn ? onText : offText;
+            btn.className = isOn
+                ? "px-3 py-1.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 border border-emerald-300 transition active:scale-95"
+                : "px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95";
+        }
+
+        function renderAll() {
+            // Render Overlay Stage if in overlay mode
+            if (currentMode === "overlay") {
+                const stage = document.getElementById("overlay-stage");
+                if (stage) stage.innerHTML = renderStageHTML(gameState, false);
+                return;
+            }
+
+            // Render Mini Preview & Controller UI if in controller mode
+            if (currentMode === "controller") {
+                const miniStage = document.getElementById("mini-preview-stage");
+                if (miniStage) miniStage.innerHTML = renderStageHTML(gameState, true);
+
+                // Score Tab
+                document.getElementById("ctrl-away-name").textContent = gameState.away.name;
+                document.getElementById("ctrl-home-name").textContent = gameState.home.name;
+                document.getElementById("ctrl-away-score").textContent = gameState.away.score;
+                document.getElementById("ctrl-home-score").textContent = gameState.home.score;
+                document.getElementById("ctrl-away-swatch").style.backgroundColor = gameState.away.color;
+                document.getElementById("ctrl-home-swatch").style.backgroundColor = gameState.home.color;
+                document.getElementById("ctrl-inning-display").textContent = `${gameState.half === "TOP" ? "▲" : "▼"} ${gameState.half} ${gameState.inning}`;
+
+                // Outs Buttons
+                [0, 1, 2].forEach(n => {
+                    const b = document.getElementById(`btn-outs-${n}`);
+                    if (!b) return;
+                    const active = gameState.outs === n;
+                    b.className = active
+                        ? "py-3 rounded-xl font-extrabold text-sm border bg-red-600 border-red-400 text-white shadow-lg shadow-red-900/40 transition active:scale-95"
+                        : "py-3 rounded-xl font-bold text-sm border bg-slate-950 border-slate-800 text-slate-400 hover:text-white transition active:scale-95";
+                });
+
+                // Bases Buttons
+                ["first", "second", "third"].forEach(baseKey => {
+                    const b = document.getElementById(`btn-base-${baseKey}`);
+                    if (!b) return;
+                    const active = !!gameState.bases[baseKey];
+                    b.className = b.className.replace(/bg-[^\s]+|border-[^\s]+|text-[^\s]+/g, "").trim() + (active
+                        ? " bg-amber-400 border-amber-200 text-slate-950 shadow-lg shadow-amber-500/30"
+                        : " bg-slate-950 border-slate-700 text-slate-400");
+                });
+
+                // Stopwatch UI
+                document.getElementById("ctrl-clock-display").textContent = formatElapsedMs(getCurrentClockMs(gameState.clock));
+                const clkBtn = document.getElementById("btn-clock-start");
+                if (gameState.clock.running) {
+                    clkBtn.textContent = "⏸ Pause";
+                    clkBtn.className = "px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition";
+                } else {
+                    clkBtn.textContent = gameState.clock.elapsedMs > 0 ? "▶ Resume" : "▶ Start";
+                    clkBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-extrabold uppercase tracking-wider transition";
+                }
+                setToggleBtnStyle("btn-clock-visible", gameState.clock.visible, "On Scorebug: ON", "On Scorebug: OFF");
+
+                const sbBtn = document.getElementById("btn-toggle-scorebug");
+                if (sbBtn) {
+                    sbBtn.textContent = gameState.scorebugVisible ? "Scorebug: ON" : "Scorebug: OFF";
+                    sbBtn.className = gameState.scorebugVisible
+                        ? "py-3 rounded-2xl font-extrabold text-xs uppercase tracking-wider border bg-emerald-500/20 border-emerald-500/60 text-emerald-300 transition active:scale-95"
+                        : "py-3 rounded-2xl font-bold text-xs uppercase tracking-wider border bg-slate-900 border-slate-800 text-slate-400 transition active:scale-95";
+                }
+
+                // Graphics Tab
+                ["home", "away", "none"].forEach(k => {
+                    const b = document.getElementById(`btn-impact-logo-${k}`);
+                    if (!b) return;
+                    const active = (gameState.impactLogoTeam || "home") === k;
+                    b.className = active
+                        ? "px-2 py-1 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
+                        : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+                });
+                setToggleBtnStyle("btn-toggle-batter", gameState.batter.visible, "● ON AIR", "OFF AIR");
+                setToggleBtnStyle("btn-toggle-bigboard", gameState.bigScoreboardVisible, "● ON AIR", "OFF AIR");
+                setToggleBtnStyle("btn-toggle-ticker", gameState.tickerVisible, "● ON AIR", "OFF AIR");
+
+                const tickerInput = document.getElementById("input-ticker-text");
+                if (tickerInput && document.activeElement !== tickerInput) tickerInput.value = gameState.tickerText || "";
+
+                // Setup Tab Team Inputs & Logo Previews
+                const awayNameEl = document.getElementById("input-away-name");
+                const homeNameEl = document.getElementById("input-home-name");
+                if (awayNameEl && document.activeElement !== awayNameEl) awayNameEl.value = gameState.away.name;
+                if (homeNameEl && document.activeElement !== homeNameEl) homeNameEl.value = gameState.home.name;
+                document.getElementById("input-away-color").value = gameState.away.color;
+                document.getElementById("input-home-color").value = gameState.home.color;
+                renderTeamColorSwatches();
+                renderLogoPreviews();
+                renderLayoutControlsUI();
+
+                // Roster & Starting Field Lineup UIs
+                renderRosterUI();
+                renderDefenseControllerUI();
+            }
+        }
+
+        // Live 1-Second Ticker for Stopwatch (updates clock text smoothly without re-triggering animations)
+        setInterval(() => {
+            if (!gameState.clock || !gameState.clock.running) return;
+            const formatted = formatElapsedMs(getCurrentClockMs(gameState.clock));
+            const ctrlDisp = document.getElementById("ctrl-clock-display");
+            if (ctrlDisp) ctrlDisp.textContent = formatted;
+            document.querySelectorAll('[data-live-clock="true"]').forEach(el => {
+                el.textContent = formatted;
+            });
+        }, 500);
+
+        // ==================== SCORE, INNING, BASES & CLOCK ACTIONS ====================
+        window.adjustScore = (team, delta) => {
+            gameState[team].score = Math.max(0, (gameState[team].score || 0) + delta);
+            pushStateToCloud();
+        };
+
+        window.setOuts = (n) => {
+            gameState.outs = n;
+            pushStateToCloud();
+        };
+
+        window.nextHalfInning = () => {
+            if (gameState.half === "TOP") {
+                gameState.half = "BOT";
+            } else {
+                gameState.half = "TOP";
+                gameState.inning += 1;
+            }
+            gameState.outs = 0;
+            gameState.bases = { first: false, second: false, third: false };
+            pushStateToCloud();
+        };
+
+        window.prevHalfInning = () => {
+            if (gameState.half === "BOT") {
+                gameState.half = "TOP";
+            } else if (gameState.inning > 1) {
+                gameState.half = "BOT";
+                gameState.inning -= 1;
+            }
+            pushStateToCloud();
+        };
+
+        window.toggleBase = (baseKey) => {
+            gameState.bases[baseKey] = !gameState.bases[baseKey];
+            pushStateToCloud();
+        };
+
+        window.clearBases = () => {
+            gameState.bases = { first: false, second: false, third: false };
+            pushStateToCloud();
+        };
+
+        window.toggleClockRunning = () => {
+            if (gameState.clock.running) {
+                gameState.clock.elapsedMs = getCurrentClockMs(gameState.clock);
+                gameState.clock.running = false;
+                gameState.clock.startedAt = null;
+            } else {
+                gameState.clock.running = true;
+                gameState.clock.startedAt = Date.now();
+            }
+            pushStateToCloud();
+        };
+
+        window.resetClock = () => {
+            gameState.clock.running = false;
+            gameState.clock.startedAt = null;
+            gameState.clock.elapsedMs = 0;
+            pushStateToCloud();
+            showToast("Stopwatch reset to 00:00");
+        };
+
+        window.toggleClockVisible = () => {
+            gameState.clock.visible = !gameState.clock.visible;
+            pushStateToCloud();
+        };
+
+        window.toggleScorebug = () => {
+            gameState.scorebugVisible = !gameState.scorebugVisible;
+            pushStateToCloud();
+        };
+
+        // ==================== GRAPHICS ACTIONS ====================
+        window.setImpactLogoTeam = (choice) => {
+            gameState.impactLogoTeam = choice;
+            pushStateToCloud();
+        };
+
+        window.triggerGraphic = (type, title, subtitle, durationMs = 5000) => {
+            gameState.activeGraphic = { type, title, subtitle, id: Date.now() };
+            pushStateToCloud();
+            clearTimeout(activeGraphicTimer);
+            activeGraphicTimer = setTimeout(() => {
+                gameState.activeGraphic = null;
+                pushStateToCloud();
+            }, durationMs);
+        };
+
+        window.hideActiveGraphic = () => {
+            clearTimeout(activeGraphicTimer);
+            gameState.activeGraphic = null;
+            pushStateToCloud();
+        };
+
+        window.toggleBatterCard = () => {
+            gameState.batter.visible = !gameState.batter.visible;
+            if (gameState.batter.visible) {
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+            }
+            pushStateToCloud();
+        };
+
+        window.hideBatterCard = () => {
+            gameState.batter.visible = false;
+            pushStateToCloud();
+        };
+
+        window.pushManualBatter = () => {
+            const num = document.getElementById("input-batter-num").value.trim() || "0";
+            const name = document.getElementById("input-batter-name").value.trim() || "BATTER";
+            const pos = document.getElementById("input-batter-pos").value.trim();
+            gameState.batter = {
+                visible: true,
+                number: num,
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
+                team: rosterTabTeam,
+                photo: ""
+            };
+            gameState.bigScoreboardVisible = false;
+            if (gameState.defense) gameState.defense.visible = false;
+            pushStateToCloud();
+        };
+
+        window.toggleBigScoreboard = () => {
+            gameState.bigScoreboardVisible = !gameState.bigScoreboardVisible;
+            if (gameState.bigScoreboardVisible && gameState.defense) {
+                gameState.defense.visible = false;
+            }
+            pushStateToCloud();
+        };
+
+        window.showBigScoreboardWithTitle = (title) => {
+            gameState.bigScoreboardTitle = title;
+            gameState.bigScoreboardVisible = true;
+            if (gameState.defense) gameState.defense.visible = false;
+            pushStateToCloud();
+        };
+
+        window.toggleTicker = () => {
+            gameState.tickerVisible = !gameState.tickerVisible;
+            pushStateToCloud();
+        };
+
+        window.updateTickerText = () => {
+            gameState.tickerText = document.getElementById("input-ticker-text").value.trim();
+            gameState.tickerVisible = true;
+            pushStateToCloud();
+            showToast("Top pill updated");
+        };
+
+        // ==================== TEAM SETUP, SWATCHES & LOGOS ====================
+        function renderTeamColorSwatches() {
+            ["away", "home"].forEach(teamKey => {
+                const wrap = document.getElementById(`swatches-${teamKey}`);
+                if (!wrap) return;
+                const currentHex = (gameState[teamKey].color || "").toLowerCase();
+                wrap.innerHTML = TEAM_COLOR_SWATCHES.map(sw => {
+                    const active = sw.hex.toLowerCase() === currentHex;
+                    return `
+                        <button type="button" title="${sw.name}" onclick="setTeamColor('${teamKey}', '${sw.hex}')"
+                            class="w-7 h-7 rounded-lg border-2 transition active:scale-90 ${active ? "border-white scale-110 shadow-md" : "border-slate-700"}"
+                            style="background-color: ${sw.hex};"></button>
+                    `;
+                }).join("");
+            });
+        }
+
+        window.setTeamColor = (teamKey, hex) => {
+            gameState[teamKey].color = hex;
+            pushStateToCloud();
+        };
+
+        window.saveTeamNames = () => {
+            const awayName = document.getElementById("input-away-name").value.trim();
+            const homeName = document.getElementById("input-home-name").value.trim();
+            if (awayName) gameState.away.name = awayName.toUpperCase();
+            if (homeName) gameState.home.name = homeName.toUpperCase();
+            pushStateToCloud();
+            showToast("Team names saved");
+        };
+
+        function compressImageFile(file, maxSize, asPng) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        if (asPng) {
+                            const ratio = Math.min(maxSize / img.width, maxSize / img.height, 1);
+                            canvas.width = Math.max(1, Math.round(img.width * ratio));
+                            canvas.height = Math.max(1, Math.round(img.height * ratio));
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL("image/png"));
+                        } else {
+                            // Square face-centered headshot crop
+                            canvas.width = maxSize;
+                            canvas.height = maxSize;
+                            const ctx = canvas.getContext("2d");
+                            const side = Math.min(img.width, img.height);
+                            const sx = (img.width - side) / 2;
+                            const sy = Math.max(0, (img.height - side) * 0.2);
+                            ctx.drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+                            resolve(canvas.toDataURL("image/jpeg", 0.78));
+                        }
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handleLogoUpload = async (event, target) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 220, true);
+                if (target === "away") gameState.away.logo = dataUrl;
+                else if (target === "home") gameState.home.logo = dataUrl;
+                else if (target === "corner") gameState.cornerLogo = dataUrl;
+                pushStateToCloud();
+                showToast("Logo uploaded!");
+            } catch (e) {
+                showToast("Could not load logo image");
+            }
+            event.target.value = "";
+        };
+
+        window.clearLogo = (target) => {
+            if (target === "away") gameState.away.logo = "";
+            else if (target === "home") gameState.home.logo = "";
+            else if (target === "corner") gameState.cornerLogo = "";
+            pushStateToCloud();
+        };
+
+        function renderLogoPreviews() {
+            const setPrev = (id, src, emptyLabel) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.innerHTML = src
+                    ? `<img src="${escapeHTML(src)}" alt="" class="w-full h-full object-contain p-1" />`
+                    : `<span class="text-[10px] text-slate-500">${emptyLabel}</span>`;
+            };
+            setPrev("preview-away-logo", gameState.away.logo, "None");
+            setPrev("preview-home-logo", gameState.home.logo, "None");
+            setPrev("preview-corner-logo", gameState.cornerLogo, "Default");
+        }
+
+        // ==================== PINPOINT LAYOUT CONTROLS ====================
+        function renderLayoutControlsUI() {
+            document.querySelectorAll(".layout-key-btn").forEach(btn => {
+                const active = btn.dataset.layoutKey === selectedLayoutKey;
+                btn.className = btn.className.replace(/bg-[^\s]+|border-[^\s]+|text-[^\s]+/g, "").trim() + (active
+                    ? " bg-[#0038A8] border-blue-400 text-white"
+                    : " bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
+            });
+
+            const cfg = (gameState.layout && gameState.layout[selectedLayoutKey]) || defaultLayout()[selectedLayoutKey];
+            document.getElementById("slider-layout-x").value = cfg.x;
+            document.getElementById("slider-layout-y").value = cfg.y;
+            document.getElementById("slider-layout-scale").value = Math.round(cfg.scale * 100);
+            document.getElementById("layout-val-x").textContent = `${cfg.x}%`;
+            document.getElementById("layout-val-y").textContent = `${cfg.y}%`;
+            document.getElementById("layout-val-scale").textContent = `${Math.round(cfg.scale * 100)}%`;
+        }
+
+        window.selectLayoutGraphic = (key) => {
+            selectedLayoutKey = key;
+            renderLayoutControlsUI();
+        };
+
+        window.updateLayoutSlider = (prop, val) => {
+            if (!gameState.layout) gameState.layout = defaultLayout();
+            if (!gameState.layout[selectedLayoutKey]) gameState.layout[selectedLayoutKey] = { x: 50, y: 50, scale: 1 };
+            gameState.layout[selectedLayoutKey][prop] = Number(val);
+            pushStateToCloud();
+        };
+
+        window.nudgeLayout = (prop, delta) => {
+            if (!gameState.layout) gameState.layout = defaultLayout();
+            const cfg = gameState.layout[selectedLayoutKey];
+            if (prop === "scale") {
+                cfg.scale = Math.max(0.25, Math.min(1.8, Math.round((cfg.scale + delta) * 100) / 100));
+            } else {
+                cfg[prop] = Math.max(0, Math.min(100, Math.round(cfg[prop] + delta)));
+            }
+            pushStateToCloud();
+        };
+
+        window.snapLayout = (x, y) => {
+            if (!gameState.layout) gameState.layout = defaultLayout();
+            gameState.layout[selectedLayoutKey].x = x;
+            gameState.layout[selectedLayoutKey].y = y;
+            pushStateToCloud();
+        };
+
+        window.resetSelectedLayout = () => {
+            if (!gameState.layout) gameState.layout = defaultLayout();
+            gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
+            pushStateToCloud();
+            showToast("Reset graphic position & size");
+        };
+
+        window.previewSelectedGraphic = () => {
+            if (selectedLayoutKey === "scorebug") {
+                gameState.scorebugVisible = true;
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+                pushStateToCloud();
+            } else if (selectedLayoutKey === "batter") {
+                gameState.batter.visible = true;
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+                pushStateToCloud();
+            } else if (selectedLayoutKey === "ticker") {
+                gameState.tickerVisible = true;
+                pushStateToCloud();
+            } else if (selectedLayoutKey === "bigScoreboard") {
+                gameState.bigScoreboardVisible = !gameState.bigScoreboardVisible;
+                pushStateToCloud();
+            } else if (selectedLayoutKey === "defense") {
+                if (!gameState.defense) gameState.defense = defaultState().defense;
+                gameState.defense.visible = !gameState.defense.visible;
+                gameState.bigScoreboardVisible = false;
+                pushStateToCloud();
+            } else if (selectedLayoutKey === "impact") {
+                window.triggerGraphic("homerun", "HOME RUN!", "PREVIEW POSITION");
+            } else {
+                showToast("Corner logo is always visible");
+            }
+        };
+
+        // ==================== ROSTER MANAGER ====================
+        function renderRosterUI() {
+            const isHome = rosterTabTeam === "home";
+            document.getElementById("btn-roster-home").className = isHome
+                ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0038A8] text-white transition"
+                : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+            document.getElementById("btn-roster-away").className = !isHome
+                ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white transition"
+                : "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+
+            const editBtn = document.getElementById("btn-roster-edit-mode");
+            editBtn.textContent = rosterEditMode ? "✓ Done Editing" : "✏️ Edit Lineup";
+            editBtn.className = rosterEditMode
+                ? "px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold transition"
+                : "px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition";
+
+            document.getElementById("roster-list-title").textContent = `${isHome ? gameState.home.name : gameState.away.name} Lineup`;
+
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            const activeIdx = gameState.activeBatterIndex?.[rosterTabTeam] ?? -1;
+            const container = document.getElementById("roster-list-container");
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">No players yet. Add players below or bulk paste your lineup.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((p, idx) => {
+                const isUp = idx === activeIdx && gameState.batter.visible && gameState.batter.team === rosterTabTeam;
+                const hasPhoto = !!(p.photo && p.photo.trim() !== "");
+
+                if (rosterEditMode) {
+                    return `
+                        <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-950 border border-slate-800">
+                            <span class="text-[11px] font-bold text-slate-500 w-5 text-center">${idx + 1}.</span>
+                            <button type="button" onclick="triggerExistingPhotoUpload(${idx})" title="Upload Photo"
+                                class="w-9 h-9 rounded-full overflow-hidden border border-slate-600 bg-slate-900 flex items-center justify-center shrink-0">
+                                ${hasPhoto ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-full h-full object-cover object-top" />` : `<span class="text-sm">📷</span>`}
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-broadcast text-base font-bold uppercase text-white truncate">#${escapeHTML(p.number)} ${escapeHTML(p.name)}</div>
+                                <div class="text-[10px] text-slate-400 uppercase">${escapeHTML(p.pos || "Player")}</div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="moveRosterPlayer(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">▲</button>
+                                <button type="button" onclick="moveRosterPlayer(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold">▼</button>
+                                <button type="button" onclick="deleteRosterPlayer(${idx})" class="w-7 h-7 rounded-lg bg-red-900/60 text-red-300 text-xs font-bold">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <button type="button" onclick="tapRosterPlayer(${idx})"
+                        class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition active:scale-[0.98] ${isUp ? "bg-[#0038A8]/35 border-blue-400 shadow" : "bg-slate-950 hover:bg-slate-900 border-slate-800"}">
+                        <span class="text-xs font-bold text-slate-500 w-4 text-center">${idx + 1}</span>
+                        ${hasPhoto
+                            ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-9 h-9 rounded-full object-cover object-top border border-white/60 shrink-0" />`
+                            : `<span class="w-9 h-9 rounded-full bg-[#0038A8] text-white font-broadcast text-base font-extrabold flex items-center justify-center shrink-0">#${escapeHTML(p.number)}</span>`}
+                        <div class="flex-1 min-w-0">
+                            <div class="font-broadcast text-lg font-extrabold uppercase text-white leading-tight truncate">${escapeHTML(p.name)}</div>
+                            <div class="text-[10px] font-bold uppercase text-slate-400">#${escapeHTML(p.number)} ${p.pos ? "• " + escapeHTML(p.pos) : ""}</div>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase px-2 py-1 rounded-lg ${isUp ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-300"}">
+                            ${isUp ? "ON AIR" : "BAT"}
+                        </span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        window.setRosterTabTeam = (team) => {
+            rosterTabTeam = team;
+            renderRosterUI();
+        };
+
+        window.toggleRosterEditMode = () => {
+            rosterEditMode = !rosterEditMode;
+            renderRosterUI();
+        };
+
+        window.tapRosterPlayer = (idx) => {
+            const player = gameState.rosters?.[rosterTabTeam]?.[idx];
+            if (!player) return;
+            gameState.activeBatterIndex[rosterTabTeam] = idx;
+            gameState.batter = {
+                visible: true,
+                number: player.number,
+                name: player.name,
+                pos: player.pos || "",
+                team: rosterTabTeam,
+                photo: player.photo || ""
+            };
+            gameState.bigScoreboardVisible = false;
+            if (gameState.defense) gameState.defense.visible = false;
+            pushStateToCloud();
+        };
+
+        window.advanceNextBatter = () => {
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            if (list.length === 0) {
+                showToast("Add players to the lineup first");
+                return;
+            }
+            const nextIdx = ((gameState.activeBatterIndex?.[rosterTabTeam] ?? -1) + 1) % list.length;
+            window.tapRosterPlayer(nextIdx);
+        };
+
+        window.handleNewPlayerPhotoSelect = async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                pendingNewPlayerPhoto = await compressImageFile(file, 160, false);
+                document.getElementById("new-player-photo-label").textContent = "✓ Photo Ready";
+            } catch (e) {
+                showToast("Could not process photo");
+            }
+        };
+
+        window.addRosterPlayer = () => {
+            const num = document.getElementById("input-new-num").value.trim() || "0";
+            const name = document.getElementById("input-new-name").value.trim();
+            const pos = document.getElementById("input-new-pos").value.trim();
+            if (!name) {
+                showToast("Enter a player name");
+                return;
+            }
+            if (!gameState.rosters[rosterTabTeam]) gameState.rosters[rosterTabTeam] = [];
+            gameState.rosters[rosterTabTeam].push({
+                number: num,
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
+                photo: pendingNewPlayerPhoto
+            });
+            document.getElementById("input-new-num").value = "";
+            document.getElementById("input-new-name").value = "";
+            document.getElementById("input-new-pos").value = "";
+            document.getElementById("input-new-photo").value = "";
+            document.getElementById("new-player-photo-label").textContent = "📷 Choose Photo (Optional)";
+            pendingNewPlayerPhoto = "";
+            pushStateToCloud();
+            showToast("Player added to lineup");
+        };
+
+        window.triggerExistingPhotoUpload = (idx) => {
+            photoEditTargetIndex = idx;
+            document.getElementById("input-existing-player-photo").click();
+        };
+
+        window.handleExistingPlayerPhotoSelect = async (event) => {
+            const file = event.target.files?.[0];
+            if (!file || photoEditTargetIndex < 0) return;
+            try {
+                const dataUrl = await compressImageFile(file, 160, false);
+                const player = gameState.rosters?.[rosterTabTeam]?.[photoEditTargetIndex];
+                if (player) {
+                    player.photo = dataUrl;
+                    // Also sync photo if player is on Starting Field Lineup
+                    if (gameState.defense?.players) {
+                        gameState.defense.players.forEach(dp => {
+                            if (dp.number === player.number && dp.name === player.name) dp.photo = dataUrl;
+                        });
+                    }
+                    pushStateToCloud();
+                    showToast(`Updated photo for ${player.name}`);
+                }
+            } catch (e) {
+                showToast("Could not update photo");
+            }
+            event.target.value = "";
+            photoEditTargetIndex = -1;
+        };
+
+        window.moveRosterPlayer = (idx, dir) => {
+            const list = gameState.rosters?.[rosterTabTeam];
+            if (!list) return;
+            const target = idx + dir;
+            if (target < 0 || target >= list.length) return;
+            [list[idx], list[target]] = [list[target], list[idx]];
+            pushStateToCloud();
+        };
+
+        window.deleteRosterPlayer = (idx) => {
+            const list = gameState.rosters?.[rosterTabTeam];
+            if (!list) return;
+            list.splice(idx, 1);
+            pushStateToCloud();
+        };
+
+        window.importBulkRoster = (replaceAll) => {
+            const raw = document.getElementById("input-bulk-roster").value.trim();
+            if (!raw) return;
+            const parsed = raw.split(/\r?\n/).map(line => {
+                const parts = line.split(",").map(s => s.trim());
+                if (parts.length >= 2) {
+                    return { number: parts[0] || "0", name: (parts[1] || "PLAYER").toUpperCase(), pos: (parts[2] || "").toUpperCase(), photo: "" };
+                }
+                return { number: "0", name: parts[0].toUpperCase(), pos: "", photo: "" };
+            }).filter(p => p.name);
+
+            if (replaceAll) gameState.rosters[rosterTabTeam] = parsed;
+            else gameState.rosters[rosterTabTeam] = [...(gameState.rosters[rosterTabTeam] || []), ...parsed];
+
+            document.getElementById("input-bulk-roster").value = "";
+            pushStateToCloud();
+            showToast(`Imported ${parsed.length} players`);
+        };
+
+        // ==================== STARTING FIELD LINEUP (DRAG & DROP) ====================
+        let activeDragState = null;
+
+        function renderDefenseControllerUI() {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            const def = gameState.defense;
+
+            const toggleBtn = document.getElementById("btn-toggle-defense");
+            if (toggleBtn) {
+                toggleBtn.textContent = def.visible ? "● ON AIR" : "OFF AIR";
+                toggleBtn.className = def.visible
+                    ? "px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 border border-emerald-300 shadow-lg shadow-emerald-500/30 transition active:scale-95 shrink-0"
+                    : "px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700 transition active:scale-95 shrink-0";
+            }
+
+            const titleEl = document.getElementById("input-defense-title");
+            const subEl = document.getElementById("input-defense-subtitle");
+            if (titleEl && document.activeElement !== titleEl) titleEl.value = def.title || "";
+            if (subEl && document.activeElement !== subEl) subEl.value = def.subtitle || "";
+
+            const redBtn = document.getElementById("btn-field-theme-red");
+            const greenBtn = document.getElementById("btn-field-theme-green");
+            if (redBtn && greenBtn) {
+                const isRed = (def.theme || "red") === "red";
+                redBtn.className = isRed
+                    ? "px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 text-white transition"
+                    : "px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+                greenBtn.className = !isRed
+                    ? "px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white transition"
+                    : "px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+            }
+
+            const homeBtn = document.getElementById("btn-defense-team-home");
+            const awayBtn = document.getElementById("btn-defense-team-away");
+            if (homeBtn && awayBtn) {
+                const isHome = (def.team || "home") === "home";
+                homeBtn.className = isHome
+                    ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                    : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+                awayBtn.className = !isHome
+                    ? "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                    : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+            }
+
+            if (!activeDragState) {
+                const editorWrap = document.getElementById("defense-editor-wrapper");
+                if (editorWrap) {
+                    editorWrap.innerHTML = buildDefenseCardHTML(gameState, "editor");
+                    wireDefenseFieldDragging();
+                }
+            }
+
+            const benchEl = document.getElementById("defense-bench-list");
+            if (benchEl) {
+                const teamKey = def.team || "home";
+                const roster = gameState.rosters?.[teamKey] || [];
+                const placedKeys = new Set((def.players || []).map(p => `${p.number}|${p.name}`));
+
+                if (roster.length === 0) {
+                    benchEl.innerHTML = `<div class="col-span-2 sm:col-span-3 text-center py-4 text-xs text-slate-500">Add players in the Roster tab first.</div>`;
+                } else {
+                    benchEl.innerHTML = roster.map((p, idx) => {
+                        const onField = placedKeys.has(`${p.number}|${p.name}`);
+                        const hasPhoto = !!(p.photo && p.photo.trim() !== "");
+                        return `
+                            <button type="button" onclick="addPlayerToDefenseField(${idx})"
+                                class="flex items-center gap-2 p-2 rounded-xl border text-left transition active:scale-95 ${onField ? "bg-blue-950/60 border-blue-500/60 text-blue-100" : "bg-slate-950 border-slate-800 hover:border-slate-600 text-white"}">
+                                ${hasPhoto
+                                    ? `<img src="${escapeHTML(p.photo)}" alt="" class="w-8 h-8 rounded-full object-cover object-top border border-white/70 shrink-0" />`
+                                    : `<span class="w-8 h-8 rounded-full bg-[#0038A8] text-white font-broadcast text-sm font-extrabold flex items-center justify-center shrink-0">#${escapeHTML(p.number)}</span>`}
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-broadcast text-sm font-bold uppercase truncate leading-tight">${escapeHTML(p.name)}</div>
+                                    <div class="text-[10px] font-bold uppercase ${onField ? "text-emerald-400" : "text-slate-400"}">${onField ? "On Field" : (escapeHTML(p.pos) || "Tap to Add")}</div>
+                                </div>
+                            </button>
+                        `;
+                    }).join("");
+                }
+            }
+        }
+
+        function wireDefenseFieldDragging() {
+            const stage = document.getElementById("defense-drag-stage");
+            if (!stage) return;
+
+            stage.querySelectorAll(".draggable-field-player").forEach(card => {
+                card.addEventListener("pointerdown", (e) => {
+                    if (e.target.closest(".btn-remove-field-player")) return;
+                    e.preventDefault();
+                    const defId = card.dataset.defId;
+                    const rect = stage.getBoundingClientRect();
+                    activeDragState = { defId, card, rect };
+                    card.style.zIndex = "30";
+                    if (card.setPointerCapture) {
+                        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+                    }
+                });
+            });
+        }
+
+        window.addEventListener("pointermove", (e) => {
+            if (!activeDragState) return;
+            const { defId, card, rect } = activeDragState;
+            const x = Math.max(6, Math.min(94, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+            const y = Math.max(10, Math.min(92, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+            card.style.left = `${x}%`;
+            card.style.top = `${y}%`;
+
+            const player = (gameState.defense?.players || []).find(p => p.id === defId);
+            if (player) {
+                player.x = x;
+                player.y = y;
+            }
+        });
+
+        function finishFieldDrag() {
+            if (!activeDragState) return;
+            activeDragState.card.style.zIndex = "";
+            activeDragState = null;
+            pushStateToCloud();
+        }
+        window.addEventListener("pointerup", finishFieldDrag);
+        window.addEventListener("pointercancel", finishFieldDrag);
+
+        window.toggleDefenseVisible = () => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            gameState.defense.visible = !gameState.defense.visible;
+            if (gameState.defense.visible) gameState.bigScoreboardVisible = false;
+            pushStateToCloud();
+            showToast(gameState.defense.visible ? "Starting Lineup ON AIR" : "Starting Lineup hidden");
+        };
+
+        let defenseHeaderTimer = null;
+        window.updateDefenseHeader = () => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            gameState.defense.title = document.getElementById("input-defense-title").value;
+            gameState.defense.subtitle = document.getElementById("input-defense-subtitle").value;
+            clearTimeout(defenseHeaderTimer);
+            defenseHeaderTimer = setTimeout(() => pushStateToCloud(), 220);
+        };
+
+        window.setDefenseTheme = (theme) => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            gameState.defense.theme = theme;
+            pushStateToCloud();
+        };
+
+        window.setDefenseTeam = (team) => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            gameState.defense.team = team;
+            pushStateToCloud();
+        };
+
+        window.addPlayerToDefenseField = (rosterIdx) => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            const teamKey = gameState.defense.team || "home";
+            const player = gameState.rosters?.[teamKey]?.[rosterIdx];
+            if (!player) return;
+
+            const exists = (gameState.defense.players || []).find(p => p.number === player.number && p.name === player.name);
+            if (exists) {
+                showToast(`${player.name} is already on the field — drag to move`);
+                return;
+            }
+
+            const posKey = (player.pos || "").toUpperCase().trim();
+            const defaultCoord = DEFENSE_POS_COORDS[posKey] || { x: 50, y: 50 };
+            gameState.defense.players.push({
+                id: "d_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+                number: player.number,
+                name: player.name,
+                pos: player.pos || "",
+                photo: player.photo || "",
+                x: defaultCoord.x,
+                y: defaultCoord.y
+            });
+            pushStateToCloud();
+        };
+
+        window.removePlayerFromDefenseField = (defId) => {
+            if (!gameState.defense?.players) return;
+            gameState.defense.players = gameState.defense.players.filter(p => p.id !== defId);
+            pushStateToCloud();
+        };
+
+        window.clearDefenseField = () => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            gameState.defense.players = [];
+            pushStateToCloud();
+            showToast("Field cleared");
+        };
+
+        window.autoFillDefenseFromRoster = () => {
+            if (!gameState.defense) gameState.defense = defaultState().defense;
+            const teamKey = gameState.defense.team || "home";
+            const roster = gameState.rosters?.[teamKey] || [];
+            if (roster.length === 0) {
+                showToast("Add players to the roster first");
+                return;
+            }
+
+            const posOrder = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
+            const usedPositions = new Set();
+            const placed = [];
+            const unassigned = [];
+
+            roster.slice(0, 9).forEach((p, idx) => {
+                const posKey = (p.pos || "").toUpperCase().trim();
+                if (DEFENSE_POS_COORDS[posKey] && !usedPositions.has(posKey)) {
+                    usedPositions.add(posKey);
+                    placed.push({
+                        id: `d_auto_${Date.now()}_${idx}`,
+                        number: p.number,
+                        name: p.name,
+                        pos: p.pos || "",
+                        photo: p.photo || "",
+                        x: DEFENSE_POS_COORDS[posKey].x,
+                        y: DEFENSE_POS_COORDS[posKey].y
+                    });
+                } else {
+                    unassigned.push({ p, idx });
+                }
+            });
+
+            const remainingSpots = posOrder.filter(k => !usedPositions.has(k));
+            unassigned.forEach(({ p, idx }, i) => {
+                const spot = remainingSpots[i];
+                const coord = spot ? DEFENSE_POS_COORDS[spot] : { x: 50, y: 50 };
+                placed.push({
+                    id: `d_auto_${Date.now()}_u_${idx}`,
+                    number: p.number,
+                    name: p.name,
+                    pos: p.pos || "",
+                    photo: p.photo || "",
+                    x: coord.x,
+                    y: coord.y
+                });
+            });
+
+            gameState.defense.players = placed;
+            pushStateToCloud();
+            showToast(`Placed ${placed.length} starters on the field`);
+        };
+
+        // ==================== RESET & MODE SWITCHING ====================
+        window.confirmGameReset = () => {
+            const awayTeam = { ...gameState.away, score: 0 };
+            const homeTeam = { ...gameState.home, score: 0 };
+            const savedLayout = gameState.layout || defaultLayout();
+            const savedRosters = gameState.rosters || defaultState().rosters;
+            const savedDefense = gameState.defense ? { ...gameState.defense, visible: false } : defaultState().defense;
+            const savedCornerLogo = gameState.cornerLogo || "";
+            const savedImpactLogoTeam = gameState.impactLogoTeam || "home";
+            const clockVisible = gameState.clock ? gameState.clock.visible : true;
+
+            gameState = defaultState();
+            gameState.away = awayTeam;
+            gameState.home = homeTeam;
+            gameState.cornerLogo = savedCornerLogo;
+            gameState.impactLogoTeam = savedImpactLogoTeam;
+            gameState.layout = savedLayout;
+            gameState.rosters = savedRosters;
+            gameState.defense = savedDefense;
+            gameState.clock.visible = clockVisible;
+
+            closeModal("modal-reset-confirm");
+            pushStateToCloud();
+            showToast("Game reset to Top 1st");
+        };
+
+        function enterMode(mode, roomCode) {
+            currentMode = mode;
+            document.getElementById("view-landing").classList.toggle("hidden", mode !== "landing");
+            document.getElementById("view-controller").classList.toggle("hidden", mode !== "controller");
+            document.getElementById("view-overlay").classList.toggle("hidden", mode !== "overlay");
+
+            document.body.classList.remove("overlay-transparent", "overlay-chroma");
+            if (mode === "overlay") {
+                document.body.classList.add("overlay-transparent");
+            }
+
+            if (mode !== "landing") {
+                connectToRoom(roomCode);
+                renderAll();
+            }
+        }
+
+        window.returnToLanding = () => {
+            if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
+            document.getElementById("overlay-gear-menu").classList.add("hidden");
+            enterMode("landing", currentRoom);
+        };
+
+        window.toggleOverlayMenu = () => {
+            document.getElementById("overlay-gear-menu").classList.toggle("hidden");
+        };
+
+        window.setOverlayBg = (type) => {
+            document.body.classList.remove("overlay-transparent", "overlay-chroma");
+            document.body.classList.add(type === "chroma" ? "overlay-chroma" : "overlay-transparent");
+            document.getElementById("overlay-gear-menu").classList.add("hidden");
+        };
+
+        window.toggleMiniPreview = () => {
+            const box = document.getElementById("mini-preview-container");
+            const btn = document.getElementById("btn-toggle-preview");
+            const isHidden = box.classList.toggle("hidden");
+            btn.textContent = isHidden ? "Show Preview" : "Hide Preview";
+        };
+
+        // Landing Buttons
+        document.getElementById("btn-launch-controller").addEventListener("click", () => {
+            const room = document.getElementById("input-room-code").value.trim() || "BOMBERS";
+            enterMode("controller", room);
+        });
+
+        document.getElementById("btn-launch-overlay").addEventListener("click", () => {
+            const room = document.getElementById("input-room-code").value.trim() || "BOMBERS";
+            enterMode("overlay", room);
+        });
+
+        // Controller Tab Switching
+        document.querySelectorAll(".ctrl-tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.tab;
+                document.querySelectorAll(".ctrl-tab").forEach(b => {
+                    const active = b.dataset.tab === target;
+                    b.className = active
+                        ? "ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold bg-[#0038A8] text-white transition"
+                        : "ctrl-tab py-2.5 rounded-xl text-[11px] sm:text-sm font-bold text-slate-400 hover:text-white transition";
+                });
+                ["game", "graphics", "roster", "field", "setup"].forEach(t => {
+                    document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
+                });
+            });
+        });
+
+        // ==================== BOOTSTRAP ON LOAD ====================
+        window.addEventListener("load", async () => {
+            await initCloudSync();
+
+            const params = new URLSearchParams(window.location.search);
+            const urlMode = (params.get("mode") || "").toLowerCase();
+            const urlRoom = params.get("room") || "BOMBERS";
+            document.getElementById("input-room-code").value = urlRoom.toUpperCase();
+
+            if (urlMode === "overlay") {
+                enterMode("overlay", urlRoom);
+            } else if (urlMode === "controller") {
+                enterMode("controller", urlRoom);
+            }
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>BomberCast — 14U Softball Broadcast Graphics Engine</title>
