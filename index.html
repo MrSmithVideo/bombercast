@@ -1274,34 +1274,67 @@
 
         // ==================== SVG GRAPHICS & BROADCAST RENDERERS ====================
         function buildLadyBombersSVGMarkup(uid) {
-            const gradId = `bomberLogoBlue_${uid}`;
+            const clipId = `sbClip_${uid}`;
+            const topArcId = `sbTopArc_${uid}`;
+            const botArcId = `sbBotArc_${uid}`;
+            const starPts = "0,-8.5 2.2,-2.9 8.2,-2.6 3.5,1.2 5.1,7.0 0,3.6 -5.1,7.0 -3.5,1.2 -8.2,-2.6 -2.2,-2.9";
+
             return `
-                <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto overflow-visible">
+                <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto overflow-visible">
                     <defs>
-                        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#0B3FC2" />
-                            <stop offset="55%" stop-color="#062E8F" />
-                            <stop offset="100%" stop-color="#041F66" />
-                        </linearGradient>
+                        <clipPath id="${clipId}">
+                            <circle cx="180" cy="150" r="68" />
+                        </clipPath>
+                        <path id="${topArcId}" d="M 88,150 A 92,92 0 1,1 272,150" />
+                        <path id="${botArcId}" d="M 76,150 A 104,104 0 0,0 284,150" />
                     </defs>
-                    <!-- Varsity Block "BOMBERS" (Red Outer -> White Middle -> Royal Blue Fill) -->
-                    <g transform="translate(12, 186) scale(0.83, 1.26)">
-                        <text x="0" y="0" class="font-bombers-block" font-size="88" font-weight="900" letter-spacing="1" fill="#E6001A" stroke="#E6001A" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">BOMBERS</text>
-                        <text x="0" y="0" class="font-bombers-block" font-size="88" font-weight="900" letter-spacing="1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">BOMBERS</text>
-                        <text x="0" y="0" class="font-bombers-block" font-size="88" font-weight="900" letter-spacing="1" fill="url(#${gradId})">BOMBERS</text>
+
+                    <!-- Concentric Round Badge Rings -->
+                    <circle cx="180" cy="150" r="134" fill="#091447" />
+                    <circle cx="180" cy="150" r="118" fill="#FFFFFF" />
+                    <circle cx="180" cy="150" r="111" fill="#0D56B5" />
+                    <circle cx="180" cy="150" r="82" fill="#FFFFFF" />
+                    <circle cx="180" cy="150" r="76" fill="#091447" />
+
+                    <!-- Center Optic-Yellow Softball with Red Stitched Seams -->
+                    <circle cx="180" cy="150" r="68" fill="#F7F11C" />
+                    <g clip-path="url(#${clipId})" fill="none" stroke="#E31B23" stroke-linecap="round">
+                        <!-- Upper Seam -->
+                        <path d="M 106,144 Q 178,136 232,94" stroke-width="2.2" />
+                        <path d="M 106,144 Q 178,136 232,94" stroke-width="9" stroke-dasharray="2.6 5.4" opacity="0.95" />
+                        <!-- Lower Seam -->
+                        <path d="M 162,222 Q 214,192 252,146" stroke-width="2.2" />
+                        <path d="M 162,222 Q 214,192 252,146" stroke-width="9" stroke-dasharray="2.6 5.4" opacity="0.95" />
                     </g>
-                    <!-- Angled Script "Lady" (Red Outer -> White Middle -> Royal Blue Fill) -->
-                    <g transform="translate(16, 90) rotate(-15)">
-                        <text x="0" y="0" class="font-lady-script" font-size="70" fill="#E6001A" stroke="#E6001A" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">Lady</text>
-                        <text x="0" y="0" class="font-lady-script" font-size="70" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">Lady</text>
-                        <text x="0" y="0" class="font-lady-script" font-size="70" fill="url(#${gradId})">Lady</text>
+
+                    <!-- Curved Ring Text: CLEARWATER & FASTPITCH -->
+                    <text fill="#FFFFFF" font-family="Inter, sans-serif" font-size="21" font-weight="800" letter-spacing="2.2">
+                        <textPath href="#${topArcId}" startOffset="50%" text-anchor="middle">CLEARWATER</textPath>
+                    </text>
+                    <text fill="#FFFFFF" font-family="Inter, sans-serif" font-size="21" font-weight="800" letter-spacing="2.2">
+                        <textPath href="#${botArcId}" startOffset="50%" text-anchor="middle">FASTPITCH</textPath>
+                    </text>
+
+                    <!-- Accent Stars in Royal Blue Ring -->
+                    <polygon points="${starPts}" fill="#FFFFFF" transform="translate(88, 120)" />
+                    <polygon points="${starPts}" fill="#EE1C25" transform="translate(84, 144)" />
+                    <polygon points="${starPts}" fill="#EE1C25" transform="translate(256, 92)" />
+                    <polygon points="${starPts}" fill="#FFFFFF" transform="translate(272, 178)" />
+                    <polygon points="${starPts}" fill="#EE1C25" transform="translate(259, 200)" />
+
+                    <!-- Tilted Swallowtail Ribbon Banner (Red -> Royal Blue -> Dark Navy) -->
+                    <g transform="rotate(-14 180 150)">
+                        <polygon points="4,117 356,117 336,150 356,183 4,183 24,150" fill="#EE1C25" />
+                        <polygon points="15,117 345,117 325,150 345,183 15,183 35,150" fill="#0D56B5" />
+                        <polygon points="26,117 334,117 314,150 334,183 26,183 46,150" fill="#091447" />
+                        <text x="180" y="160" class="font-bombers-block" font-size="29" font-weight="900" letter-spacing="1" fill="#FFFFFF" text-anchor="middle">LADY BOMBERS</text>
                     </g>
                 </svg>
             `;
         }
 
         function buildLadyBombersLogoSVG(isMini) {
-            const widthClass = isMini ? "w-[86px]" : "w-[172px]";
+            const widthClass = isMini ? "w-[74px]" : "w-[148px]";
             return `
                 <div class="pointer-events-none select-none logo-bug-shadow ${widthClass}">
                     ${buildLadyBombersSVGMarkup(isMini ? "mini" : "overlay")}
