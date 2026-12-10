@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#020617" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BomberCast" />
+    <meta name="application-name" content="BomberCast" />
     <title>BomberCast — 14U Softball Graphics Engine</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -196,16 +202,16 @@
 
     <!-- ==================== VIEW 2: MEVO STUDIO OVERLAY (iPAD) ==================== -->
     <section id="view-overlay" class="hidden fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none">
-        <!-- Live Full-Screen Graphics Stage -->
-        <div id="overlay-stage" class="relative w-full h-full overflow-hidden"></div>
+        <!-- Live Full-Screen Graphics Stage (z-20 so scoreboard & graphics layer cleanly in front of the corner cog) -->
+        <div id="overlay-stage" class="relative z-20 w-full h-full overflow-hidden"></div>
 
-        <!-- Discreet Upper-Left Settings Gear (never overlaps Upper-Right Lady Bombers Logo) -->
-        <div class="fixed top-3 left-3 z-50 pointer-events-auto">
+        <!-- Ultra-Compact Upper-Left Settings Gear (z-10 so it hides behind the scoreboard when placed top-left) -->
+        <div class="fixed top-1 left-1 z-10 pointer-events-auto">
             <button id="btn-overlay-gear" type="button" onclick="toggleOverlayMenu()"
-                class="w-9 h-9 rounded-full bg-slate-950/40 hover:bg-slate-950/85 text-white/60 hover:text-white border border-white/15 flex items-center justify-center text-sm transition opacity-40 hover:opacity-100">
+                class="w-4 h-4 rounded-full bg-slate-950/20 hover:bg-slate-950/85 text-white/40 hover:text-white border border-white/10 flex items-center justify-center text-[8px] leading-none transition opacity-20 hover:opacity-100">
                 ⚙️
             </button>
-            <div id="overlay-gear-menu" class="hidden mt-2 w-52 bg-slate-900/95 border border-slate-700 rounded-2xl p-2 shadow-2xl space-y-1.5 text-xs">
+            <div id="overlay-gear-menu" class="hidden mt-1 w-52 bg-slate-900/95 border border-slate-700 rounded-2xl p-2 shadow-2xl space-y-1.5 text-xs">
                 <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Room: <span id="overlay-room-label" class="text-white">BOMBERS</span>
                 </div>
