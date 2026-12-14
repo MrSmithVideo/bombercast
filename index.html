@@ -273,117 +273,141 @@
                     Exit
                 </button>
             </div>
+        </header>
+
+        <!-- Compact Live 16:9 Mini Preview -->
+        <div id="mini-preview-container" class="px-2.5 pt-2">
+            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-800 preview-backdrop shadow-inner">
+                <div class="absolute top-1.5 left-1.5 z-40 px-1.5 py-0.5 rounded bg-red-600/90 text-[9px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1 pointer-events-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    LIVE
+                </div>
+                <div id="mini-preview-stage" class="relative w-full h-full overflow-hidden"></div>
+            </div>
+        </div>
+
+        <!-- 5-Tab Controller Navigation Bar -->
+        <nav class="px-2.5 pt-2">
+            <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <button type="button" data-tab="game" class="ctrl-tab py-1.5 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">Score</button>
+                <button type="button" data-tab="graphics" class="ctrl-tab py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Graphics</button>
+                <button type="button" data-tab="roster" class="ctrl-tab py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Roster</button>
+                <button type="button" data-tab="field" class="ctrl-tab py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Field</button>
+                <button type="button" data-tab="setup" class="ctrl-tab py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Setup</button>
+            </div>
+        </nav>
+
         <!-- ==================== TAB 1: SCORE & LIVE CONTROL (SINGLE-SCREEN PHONE LAYOUT) ==================== -->
-        <main id="tab-game" class="p-2.5 space-y-2">
+        <main id="tab-game" class="p-2 space-y-1.5">
             <!-- Scoreboard Controls -->
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 gap-1.5">
                 <!-- Away Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 space-y-1">
                     <div class="flex items-center gap-1.5">
                         <span id="ctrl-away-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-red-600"></span>
                         <span id="ctrl-away-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">VISITORS</span>
                     </div>
                     <div class="flex items-center justify-between gap-1">
                         <button type="button" onclick="adjustScore('away', -1)"
-                            class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                            class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
                         <span id="ctrl-away-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('away', 1)"
-                            class="w-10 h-10 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xl font-bold shadow-md shadow-red-900/40">+</button>
+                            class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xl font-bold shadow-md shadow-red-900/40">+</button>
                     </div>
                 </div>
 
                 <!-- Home Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 space-y-1">
                     <div class="flex items-center gap-1.5">
                         <span id="ctrl-home-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-[#0038A8]"></span>
                         <span id="ctrl-home-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">LADY BOMBERS</span>
                     </div>
                     <div class="flex items-center justify-between gap-1">
                         <button type="button" onclick="adjustScore('home', -1)"
-                            class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                            class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
                         <span id="ctrl-home-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('home', 1)"
-                            class="w-10 h-10 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-xl font-bold shadow-md shadow-blue-900/40">+</button>
+                            class="w-9 h-9 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-xl font-bold shadow-md shadow-blue-900/40">+</button>
                     </div>
                 </div>
             </div>
 
             <!-- Compact Side-by-Side Inning/Outs + Base Runners -->
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-2 gap-1.5">
                 <!-- Inning & Outs -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col justify-between gap-1.5">
-                    <div class="space-y-1">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Inning</span>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 flex flex-col justify-between gap-1">
+                    <div class="space-y-0.5">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">Inning</span>
                         <div class="flex items-center justify-between gap-1">
-                            <button type="button" onclick="prevHalfInning()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold border border-slate-700">◀</button>
-                            <span id="ctrl-inning-display" class="font-broadcast text-xl font-extrabold text-white text-center leading-none">▲ TOP 1</span>
-                            <button type="button" onclick="nextHalfInning()" class="w-8 h-8 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">▶</button>
+                            <button type="button" onclick="prevHalfInning()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold border border-slate-700">◀</button>
+                            <span id="ctrl-inning-display" class="font-broadcast text-lg font-extrabold text-white text-center leading-none whitespace-nowrap">▲ TOP 1</span>
+                            <button type="button" onclick="nextHalfInning()" class="w-7 h-7 rounded-lg bg-[#0038A8] hover:bg-blue-700 active:scale-95 text-xs font-bold text-white">▶</button>
                         </div>
                     </div>
 
                     <!-- One-Tap Outs -->
-                    <div class="space-y-1">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Outs</span>
+                    <div class="space-y-0.5">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400 block">Outs</span>
                         <div class="grid grid-cols-3 gap-1">
-                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">0</button>
-                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">1</button>
-                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">2</button>
+                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-1 rounded-lg font-bold text-xs border transition active:scale-95">0</button>
+                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-1 rounded-lg font-bold text-xs border transition active:scale-95">1</button>
+                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-1 rounded-lg font-bold text-xs border transition active:scale-95">2</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Interactive Base Runners -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col justify-between">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bases</span>
-                        <button type="button" onclick="clearBases()" class="text-[10px] font-bold text-red-400 hover:text-red-300 px-1.5 py-0.5 rounded bg-red-950/40 border border-red-900/50">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Bases</span>
+                        <button type="button" onclick="clearBases()" class="text-[9px] font-bold text-red-400 hover:text-red-300 px-1.5 py-0.5 rounded bg-red-950/40 border border-red-900/50">
                             Clear
                         </button>
                     </div>
-                    <div class="relative h-[86px] flex items-center justify-center">
+                    <div class="relative h-[74px] flex items-center justify-center">
                         <!-- 2nd Base -->
                         <button type="button" id="btn-base-second" onclick="toggleBase('second')"
-                            class="absolute top-1 left-1/2 -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-[11px] font-extrabold">2B</span>
+                            class="absolute top-1 left-1/2 -translate-x-1/2 w-8 h-8 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[10px] font-extrabold">2B</span>
                         </button>
                         <!-- 3rd Base -->
                         <button type="button" id="btn-base-third" onclick="toggleBase('third')"
-                            class="absolute bottom-1 left-[22%] -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-[11px] font-extrabold">3B</span>
+                            class="absolute bottom-1 left-[22%] -translate-x-1/2 w-8 h-8 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[10px] font-extrabold">3B</span>
                         </button>
                         <!-- 1st Base -->
                         <button type="button" id="btn-base-first" onclick="toggleBase('first')"
-                            class="absolute bottom-1 left-[78%] -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
-                            <span class="-rotate-45 text-[11px] font-extrabold">1B</span>
+                            class="absolute bottom-1 left-[78%] -translate-x-1/2 w-8 h-8 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            <span class="-rotate-45 text-[10px] font-extrabold">1B</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Compact Single-Row Game Stopwatch -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Clock</span>
-                    <span id="ctrl-clock-display" class="font-broadcast text-2xl font-extrabold tabular-nums text-white leading-none">00:00</span>
+            <!-- Slim Single-Row Game Stopwatch -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-2 py-1 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Clock</span>
+                    <span id="ctrl-clock-display" class="font-broadcast text-xl font-extrabold tabular-nums text-white leading-none">00:00</span>
                 </div>
-                <div class="flex items-center gap-1">
+                <div class="flex items-center gap-1 shrink-0">
                     <button type="button" id="btn-clock-start" onclick="toggleClockRunning()"
-                        class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition">
+                        class="px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[10px] font-extrabold uppercase whitespace-nowrap transition">
                         ▶ Start
                     </button>
                     <button type="button" onclick="resetClock()" title="Reset Clock"
-                        class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[11px] font-bold border border-slate-700 transition">
+                        class="px-1.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 text-[10px] font-bold border border-slate-700 transition">
                         ↺
                     </button>
                     <button type="button" id="btn-clock-visible" onclick="toggleClockVisible()"
-                        class="px-2 py-1.5 rounded-lg text-[10px] font-bold border transition">
+                        class="px-2 py-1 rounded-md text-[10px] font-bold border whitespace-nowrap transition">
                         Show: ON
                     </button>
                 </div>
             </div>
 
             <!-- Quick Next Batter On Air Bar -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 flex items-center gap-1.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1 flex items-center gap-1">
                 <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
                     <button type="button" id="btn-score-roster-home" onclick="setRosterTabTeam('home')" title="Home Batting Order"
                         class="px-2 py-1 rounded text-[10px] font-extrabold transition">H</button>
@@ -391,18 +415,18 @@
                         class="px-2 py-1 rounded text-[10px] font-extrabold transition">A</button>
                 </div>
                 <button type="button" onclick="advanceNextBatter()"
-                    class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white shadow flex items-center justify-center gap-1.5">
+                    class="flex-1 min-w-0 py-1.5 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white shadow flex items-center justify-center gap-1.5">
                     <span class="font-broadcast text-base font-extrabold tracking-wide uppercase leading-none shrink-0">▶ Next Batter</span>
                     <span id="score-next-batter-sub" class="text-[10px] font-bold text-blue-100/90 truncate hidden sm:inline"></span>
                 </button>
                 <button type="button" id="btn-score-toggle-batter" onclick="toggleBatterCard()"
-                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border transition shrink-0">
+                    class="px-2 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border transition shrink-0">
                     Batter
                 </button>
             </div>
 
             <!-- Compact Impact Graphics (6s Auto-Fade) -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 space-y-1">
                 <div class="flex items-center justify-between gap-1.5">
                     <div class="flex items-center gap-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Impact</span>
@@ -423,49 +447,49 @@
 
                 <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="triggerGraphic('homerun', 'HOME RUN!', 'OUT OF THE PARK')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         💣 HOME RUN
                     </button>
                     <button type="button" onclick="triggerGraphic('strikeout', 'STRIKEOUT!', 'SIT HER DOWN')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         🔥 STRIKEOUT
                     </button>
                     <button type="button" onclick="triggerGraphic('grandslam', 'GRAND SLAM!', 'BASES CLEARED')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         💥 GRAND SLAM
                     </button>
                     <button type="button" onclick="triggerGraphic('doubleplay', 'DOUBLE PLAY!', 'TWO FOR ONE')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         ⚡ DBL PLAY
                     </button>
                     <button type="button" onclick="triggerGraphic('rbi', 'RBI HIT!', 'RUN SCORES')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         🥎 RBI HIT
                     </button>
                     <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-tight">
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-none whitespace-nowrap">
                         🔄 PITCH CHG
                     </button>
                 </div>
 
                 <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY')"
-                    class="w-full py-1.5 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow">
+                    class="w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow">
                     🏆 BOMBERS WIN!
                 </button>
             </div>
 
             <!-- Compact Break Card & On-Air Overlay Toggles -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 space-y-1">
                 <!-- Break / Final Score Card Row -->
                 <div class="flex items-center gap-1">
                     <div class="grid grid-cols-4 gap-1 flex-1">
-                        <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Inning</button>
-                        <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-1.5 px-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 active:scale-95 border border-red-500/50 text-[10px] font-bold text-red-200">Final</button>
-                        <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Pre-Game</button>
-                        <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Delay</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-1 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200 whitespace-nowrap">Inning</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-1 px-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 active:scale-95 border border-red-500/50 text-[10px] font-bold text-red-200 whitespace-nowrap">Final</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-1 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200 whitespace-nowrap">Pre-Game</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-1 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200 whitespace-nowrap">Delay</button>
                     </div>
                     <button type="button" id="btn-toggle-bigboard" onclick="toggleBigScoreboard()"
-                        class="px-2 py-1.5 rounded-lg text-[10px] font-bold border transition shrink-0">
+                        class="px-2 py-1 rounded-lg text-[10px] font-bold border transition shrink-0">
                         Break
                     </button>
                 </div>
@@ -473,27 +497,27 @@
                 <!-- Quick On-Air Graphic Toggles + Reset -->
                 <div class="grid grid-cols-3 gap-1">
                     <button type="button" id="btn-toggle-scorebug" onclick="toggleScorebug()"
-                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        class="py-1 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
                         Scorebug
                     </button>
                     <button type="button" id="btn-score-toggle-ticker" onclick="toggleTicker()"
-                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        class="py-1 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
                         Top Pill
                     </button>
                     <button type="button" id="btn-score-toggle-socials" onclick="toggleSocials()"
-                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        class="py-1 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
                         Socials
                     </button>
                     <button type="button" id="btn-score-toggle-playercard" onclick="togglePlayerCard()"
-                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        class="py-1 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
                         🪪 Profile
                     </button>
                     <button type="button" id="btn-score-toggle-defense" onclick="toggleDefenseVisible()"
-                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        class="py-1 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
                         ⚾ Field
                     </button>
                     <button type="button" onclick="openModal('modal-reset-confirm')"
-                        class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-[10px] uppercase tracking-wide transition active:scale-95">
+                        class="py-1 px-1 rounded-lg bg-slate-950 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-[10px] uppercase tracking-wide transition active:scale-95">
                         ↺ Reset
                     </button>
                 </div>
@@ -1379,26 +1403,17 @@
                             <circle cx="130" cy="110" r="46" />
                         </clipPath>
                     </defs>
-                    <!-- Outer Deep Navy Ring -->
                     <circle cx="130" cy="110" r="95" fill="#091447" />
-                    <!-- White Inner Ring -->
                     <circle cx="130" cy="110" r="85" fill="#ffffff" />
-                    <!-- Royal Blue Ring -->
                     <circle cx="130" cy="110" r="79" fill="#0d47a1" />
-                    <!-- Inner White Border -->
                     <circle cx="130" cy="110" r="54" fill="#ffffff" />
-                    <!-- Deep Navy Inner Rim -->
                     <circle cx="130" cy="110" r="50" fill="#091447" />
-
-                    <!-- Curved Top & Bottom Text -->
                     <text fill="#ffffff" font-family="'Inter', sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">
                         <textPath href="#${uid}-topArc" startOffset="50%" text-anchor="middle">CLEARWATER</textPath>
                     </text>
                     <text fill="#ffffff" font-family="'Inter', sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.6">
                         <textPath href="#${uid}-botArc" startOffset="50%" text-anchor="middle">FASTPITCH</textPath>
                     </text>
-
-                    <!-- Accent Stars -->
                     <g fill="#ffffff">
                         <polygon points="64,84 66,90 72,90 67,93 69,99 64,95 59,99 61,93 56,90 62,90" />
                         <polygon points="196,120 198,126 204,126 199,129 201,135 196,131 191,135 193,129 188,126 194,126" />
@@ -1408,8 +1423,6 @@
                         <polygon points="187,73 189,79 195,79 190,82 192,88 187,84 182,88 184,82 179,79 185,79" />
                         <polygon points="188,136 190,142 196,142 191,145 193,151 188,147 183,151 185,145 180,142 186,142" />
                     </g>
-
-                    <!-- Optic-Yellow Stitched Softball Center -->
                     <g clip-path="url(#${uid}-ballClip)">
                         <circle cx="130" cy="110" r="46" fill="#f5ee1e" />
                         <path d="M 88,92 Q 130,112 172,76" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="4 4" stroke-linecap="round" />
@@ -1417,16 +1430,10 @@
                         <path d="M 86,96 Q 130,116 174,80" fill="none" stroke="#b91c1c" stroke-width="1.4" opacity="0.65" />
                         <path d="M 86,140 Q 130,104 174,124" fill="none" stroke="#b91c1c" stroke-width="1.4" opacity="0.65" />
                     </g>
-
-                    <!-- Tilted Swallowtail Ribbon Banner -->
                     <g transform="rotate(-14 130 110)">
-                        <!-- Red Outer Tails -->
                         <polygon points="10,88 250,88 235,110 250,132 10,132 25,110" fill="#ef233c" />
-                        <!-- Royal Blue Mid Layer -->
                         <polygon points="20,88 240,88 225,110 240,132 20,132 35,110" fill="#0d47a1" />
-                        <!-- Deep Navy Main Ribbon -->
                         <polygon points="30,88 230,88 215,110 230,132 30,132 45,110" fill="#091447" />
-                        <!-- Bold White LADY BOMBERS Text -->
                         <text x="130" y="118.5" text-anchor="middle" fill="#ffffff"
                             font-family="'Graduate', 'Barlow Condensed', serif" font-weight="900" font-size="21.5" letter-spacing="0.8">
                             LADY BOMBERS
@@ -1461,7 +1468,6 @@
             return `
                 <svg viewBox="0 0 400 300" class="w-full h-full block" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="400" height="300" fill="${grassOuter}" />
-                    <!-- Outfield Mower Stripes -->
                     <g opacity="0.26" fill="${grassStripe}">
                         <rect x="0" y="0" width="40" height="300" />
                         <rect x="80" y="0" width="40" height="300" />
@@ -1469,25 +1475,17 @@
                         <rect x="240" y="0" width="40" height="300" />
                         <rect x="320" y="0" width="40" height="300" />
                     </g>
-                    <!-- Warning Track Arc -->
                     <path d="M 12,115 Q 200,-22 388,115" fill="none" stroke="${dirtDark}" stroke-width="18" opacity="0.55" />
-                    <!-- Outfield Fence Line -->
                     <path d="M 10,108 Q 200,-30 390,108" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.85" />
-                    <!-- Infield Dirt Fan -->
                     <path d="M 200,262 L 82,148 Q 200,72 318,148 Z" fill="${dirt}" stroke="#ffffff" stroke-width="2" opacity="0.96" />
-                    <!-- Infield Grass Diamond -->
                     <polygon points="200,236 126,162 200,108 274,162" fill="${grassInner}" stroke="#ffffff" stroke-width="1.5" opacity="0.92" />
-                    <!-- Foul Lines -->
                     <line x1="200" y1="256" x2="20" y2="110" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
                     <line x1="200" y1="256" x2="380" y2="110" stroke="#ffffff" stroke-width="2.5" opacity="0.9" />
-                    <!-- Pitcher's Circle & Rubber -->
                     <circle cx="200" cy="174" r="19" fill="${dirt}" stroke="#ffffff" stroke-width="1.5" />
                     <rect x="193" y="172" width="14" height="3.5" rx="1" fill="#ffffff" />
-                    <!-- Bases -->
                     <rect x="194" y="102" width="12" height="12" transform="rotate(45 200 108)" fill="#ffffff" />
                     <rect x="118" y="156" width="12" height="12" transform="rotate(45 124 162)" fill="#ffffff" />
                     <rect x="270" y="156" width="12" height="12" transform="rotate(45 276 162)" fill="#ffffff" />
-                    <!-- Home Plate -->
                     <polygon points="200,262 193,255 193,249 207,249 207,255" fill="#ffffff" />
                 </svg>
             `;
@@ -1522,7 +1520,6 @@
 
             return `
                 <div class="w-[680px] rounded-2xl overflow-hidden border-2 border-white/30 shadow-2xl bg-slate-950">
-                    <!-- Top Header Strip -->
                     <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-gradient-to-r from-[#091447] via-[#0038A8] to-[#b91c1c] border-b-2 border-white/30">
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="w-14 h-12 shrink-0 flex items-center justify-center">
@@ -1541,7 +1538,6 @@
                             DEFENSE
                         </div>
                     </div>
-                    <!-- Field Canvas -->
                     <div class="relative w-full h-[380px] overflow-hidden">
                         ${buildCartoonFieldSVG(def.theme || "red")}
                         ${playersHTML}
@@ -1575,27 +1571,18 @@
 
             return `
                 <div class="w-[680px] rounded-xl overflow-hidden shadow-2xl border-2 bg-slate-950" style="border-color:${accentBorder};">
-                    <!-- Top Accent Strip -->
                     <div style="height:5px;background:${accentBar};"></div>
-
-                    <!-- Centered Nameplate Header -->
                     <div class="py-2 px-4 text-center bg-gradient-to-b from-slate-800 via-slate-950 to-black border-b-2" style="border-color:${accentBorder};">
                         <div class="font-broadcast text-4xl font-extrabold uppercase tracking-wider text-white leading-none">
                             ${escapeHTML(pc.name || "PLAYER NAME")}
                         </div>
                     </div>
-
-                    <!-- Main Split Body -->
                     <div class="grid grid-cols-12 min-h-[290px]">
-                        <!-- Left Portrait Panel -->
                         <div class="col-span-4 relative border-r-2 overflow-hidden"
                             style="border-color:${accentBorder}; background: linear-gradient(180deg, #111827 0%, #111827 52%, #020617 52%, #020617 100%);">
                             ${photoHTML}
                         </div>
-
-                        <!-- Right Stats & Bio Panel -->
                         <div class="col-span-8 flex flex-col bg-gradient-to-b from-slate-900 via-slate-950 to-black">
-                            <!-- 3 Stat Boxes -->
                             <div class="grid grid-cols-3 border-b-2" style="border-color:${accentBorder};">
                                 ${stats.map((st, i) => `
                                     <div class="${i < 2 ? "border-r border-black/50" : ""}">
@@ -1610,8 +1597,6 @@
                                     </div>
                                 `).join("")}
                             </div>
-
-                            <!-- Bio Bullet List -->
                             <div class="flex-1 p-5 flex flex-col justify-center space-y-2.5">
                                 ${bullets.map(line => `
                                     <div class="flex items-start gap-2.5 font-broadcast text-2xl font-bold uppercase tracking-wide text-white leading-tight">
@@ -1622,8 +1607,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Bottom Dropline Bar -->
                     <div class="py-1.5 px-4 text-center font-broadcast text-base font-extrabold uppercase tracking-[0.18em]"
                         style="background:${accentBar}; color:${droplineText};">
                         ${escapeHTML(pc.dropline || "LADY BOMBERS 14U")}
@@ -1728,21 +1711,16 @@
                         </div>
                     </div>
                     <div class="p-6 grid grid-cols-11 items-center gap-3">
-                        <!-- Away -->
                         <div class="col-span-5 rounded-2xl p-4 flex flex-col items-center gap-2 border border-white/20"
                             style="background:${state.away.color}; color:${awayText};">
                             ${awayLogo}
                             <div class="font-broadcast text-2xl font-extrabold uppercase tracking-wide text-center leading-tight">${escapeHTML(state.away.name)}</div>
                             <div class="font-broadcast text-7xl font-extrabold tabular-nums leading-none">${state.away.score}</div>
                         </div>
-
-                        <!-- Center Inning -->
                         <div class="col-span-1 flex flex-col items-center justify-center text-center">
                             <span class="font-broadcast text-xl font-extrabold text-slate-400">VS</span>
                             <span class="mt-2 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-broadcast text-sm font-bold text-white whitespace-nowrap">${inningLabel}</span>
                         </div>
-
-                        <!-- Home -->
                         <div class="col-span-5 rounded-2xl p-4 flex flex-col items-center gap-2 border border-white/20"
                             style="background:${state.home.color}; color:${homeText};">
                             ${homeLogo}
@@ -1775,7 +1753,6 @@
 
             return `
                 <div class="inline-flex items-stretch rounded-xl overflow-hidden border border-white/25 shadow-2xl bg-slate-950/95">
-                    <!-- Teams & Scores -->
                     <div class="flex flex-col min-w-[205px]">
                         <div class="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-black/25"
                             style="background:${state.away.color}; color:${awayText};">
@@ -1794,8 +1771,6 @@
                             <span class="font-broadcast text-2xl font-extrabold tabular-nums leading-none pl-2">${state.home.score}</span>
                         </div>
                     </div>
-
-                    <!-- Inning & Outs -->
                     <div class="px-3 flex flex-col items-center justify-center gap-1.5 bg-slate-900/95 border-l border-white/15 min-w-[54px]">
                         <div class="flex items-center gap-1 font-broadcast text-xl font-extrabold text-white leading-none">
                             <span class="text-red-400 text-xs">${arrow}</span>
@@ -1806,8 +1781,6 @@
                             <span class="w-2.5 h-2.5 rounded-full border ${out2}"></span>
                         </div>
                     </div>
-
-                    <!-- Base Runners Diamond -->
                     <div class="px-3 flex items-center justify-center bg-slate-950/95 border-l border-white/15">
                         <div class="relative w-12 h-10">
                             <span class="absolute top-0.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rotate-45 border ${b2}"></span>
@@ -1815,7 +1788,6 @@
                             <span class="absolute bottom-1 right-1 w-3.5 h-3.5 rotate-45 border ${b1}"></span>
                         </div>
                     </div>
-
                     ${clockHTML}
                 </div>
             `;
@@ -2002,126 +1974,59 @@
                 : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
         }
 
+        function renderColorSwatches() {
+            ["away", "home"].forEach(team => {
+                const container = document.getElementById(`swatches-${team}`);
+                if (!container) return;
+                const current = (gameState[team].color || "").toLowerCase();
+                container.innerHTML = TEAM_COLOR_SWATCHES.map(sw => {
+                    const active = current === sw.hex.toLowerCase();
+                    return `
+                        <button type="button" onclick="setTeamColor('${team}', '${sw.hex}')" title="${sw.name}"
+                            class="w-6 h-6 rounded-full border-2 transition active:scale-90 ${active ? "border-white scale-110 ring-2 ring-blue-400" : "border-slate-700"}"
+                            style="background:${sw.hex};"></button>
+                    `;
+                }).join("");
+            });
+        }
+
         function renderLogoPreviews() {
-            const setPrev = (id, src, fallback) => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.innerHTML = src
-                    ? `<img src="${src}" class="w-full h-full object-contain p-0.5" />`
-                    : `<span class="text-[9px] text-slate-400">${fallback}</span>`;
+            const setPrev = (id, src, fallbackText) => {
+                const box = document.getElementById(id);
+                if (!box) return;
+                if (src) {
+                    box.innerHTML = `<img src="${src}" class="w-full h-full object-contain p-0.5" />`;
+                } else {
+                    box.textContent = fallbackText;
+                }
             };
             setPrev("preview-away-logo", gameState.away.logo, "None");
             setPrev("preview-home-logo", gameState.home.logo, "None");
             setPrev("preview-corner-logo", gameState.cornerLogo, "Default");
         }
 
-        function renderRosterUI() {
-            const listEl = document.getElementById("roster-list-container");
-            const titleEl = document.getElementById("roster-list-title");
-            if (!listEl) return;
-
-            const isHome = rosterTabTeam === "home";
-            const btnHome = document.getElementById("btn-roster-home");
-            const btnAway = document.getElementById("btn-roster-away");
-            if (btnHome && btnAway) {
-                btnHome.className = isHome
-                    ? "px-3 py-1 rounded-md text-xs font-bold bg-[#0038A8] text-white transition"
-                    : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
-                btnAway.className = !isHome
-                    ? "px-3 py-1 rounded-md text-xs font-bold bg-red-600 text-white transition"
-                    : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
-            }
-
-            const editBtn = document.getElementById("btn-roster-edit-mode");
-            if (editBtn) {
-                editBtn.className = rosterEditMode
-                    ? "px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-[11px] font-bold text-amber-200 transition"
-                    : "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition";
-                editBtn.textContent = rosterEditMode ? "✓ Done" : "✏️ Edit";
-            }
-
-            const roster = gameState.rosters[rosterTabTeam] || [];
-            const activeCount = roster.filter(p => !p.skipped).length;
-            const teamName = isHome ? gameState.home.name : gameState.away.name;
-            if (titleEl) {
-                titleEl.textContent = `${teamName} (${activeCount} of ${roster.length} batting)`;
-            }
-
-            if (!roster.length) {
-                listEl.innerHTML = `<div class="text-center py-5 text-xs text-slate-500">No players yet. Expand <strong>Add Player / Bulk Paste</strong> below to build this lineup.</div>`;
-                return;
-            }
-
-            const currentIdx = gameState.batterIndex[rosterTabTeam];
-            let battingSpot = 0;
-
-            listEl.innerHTML = roster.map((p, idx) => {
-                const isSkipped = !!p.skipped;
-                if (!isSkipped) battingSpot++;
-                const isUp = gameState.batter.visible && gameState.batter.team === rosterTabTeam && currentIdx === idx;
-                const avatar = p.photo
-                    ? `<img src="${p.photo}" class="w-8 h-8 rounded-lg object-cover object-top border border-slate-700 shrink-0" />`
-                    : `<div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-sm font-extrabold text-slate-300 shrink-0">${escapeHTML(p.num || "-")}</div>`;
-
-                if (rosterEditMode) {
-                    return `
-                        <div class="p-2 rounded-xl bg-slate-950 border ${isSkipped ? "border-slate-800/60 opacity-60" : "border-slate-800"} space-y-1.5">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" onclick="triggerExistingPlayerPhoto(${idx})" title="Change Photo" class="shrink-0">${avatar}</button>
-                                <input type="text" value="${escapeHTML(p.num || "")}" maxlength="3" placeholder="#"
-                                    onchange="updateRosterField(${idx}, 'num', this.value)"
-                                    class="w-10 bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-bold text-center text-white" />
-                                <input type="text" value="${escapeHTML(p.name || "")}" maxlength="28" placeholder="Name"
-                                    onchange="updateRosterField(${idx}, 'name', this.value)"
-                                    class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-bold text-white uppercase" />
-                                <input type="text" value="${escapeHTML(p.pos || "")}" maxlength="6" placeholder="Pos"
-                                    onchange="updateRosterField(${idx}, 'pos', this.value)"
-                                    class="w-12 bg-slate-900 border border-slate-700 rounded px-1 py-1 text-xs font-bold text-center text-white uppercase" />
-                            </div>
-                            <div class="flex items-center justify-between gap-1">
-                                <div class="flex items-center gap-1">
-                                    <button type="button" onclick="moveRosterPlayer(${idx}, -1)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">▲</button>
-                                    <button type="button" onclick="moveRosterPlayer(${idx}, 1)" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-slate-300">▼</button>
-                                    <button type="button" onclick="triggerExistingPlayerPhoto(${idx})" class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-bold text-blue-300">📷 Photo</button>
-                                    <button type="button" onclick="toggleSkipBatter(${idx})" class="px-2 py-0.5 rounded ${isSkipped ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-slate-800 text-slate-300"} text-[10px] font-bold">
-                                        ${isSkipped ? "Show" : "Skip"}
-                                    </button>
-                                </div>
-                                <button type="button" onclick="deleteRosterPlayer(${idx})" class="px-2 py-0.5 rounded bg-red-950/60 border border-red-900/50 text-[10px] font-bold text-red-400">Delete</button>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div class="flex items-center gap-1.5 p-1.5 rounded-xl border transition ${isUp ? "bg-[#0038A8]/25 border-blue-400" : (isSkipped ? "bg-slate-950/40 border-slate-800/60 opacity-55" : "bg-slate-950 border-slate-800")}">
-                        <span class="w-5 text-center font-broadcast text-sm font-extrabold ${isSkipped ? "text-amber-400 text-[10px]" : "text-slate-400"} shrink-0">
-                            ${isSkipped ? "SKIP" : `${battingSpot}.`}
-                        </span>
-                        <button type="button" onclick="putRosterPlayerUp(${idx})" class="flex-1 min-w-0 flex items-center gap-2 text-left active:scale-[0.99]">
-                            ${avatar}
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5">
-                                    ${p.num ? `<span class="font-broadcast text-sm font-extrabold text-amber-300">#${escapeHTML(p.num)}</span>` : ""}
-                                    <span class="font-broadcast text-base font-extrabold uppercase text-white truncate">${escapeHTML(p.name)}</span>
-                                </div>
-                                ${p.pos ? `<span class="text-[10px] font-bold uppercase text-slate-400">${escapeHTML(p.pos)}</span>` : ""}
-                            </div>
-                        </button>
-                        <button type="button" onclick="openPlayerCardForRoster(${idx})" title="Show Player Profile Card"
-                            class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs flex items-center justify-center shrink-0">
-                            🪪
-                        </button>
-                        <button type="button" onclick="toggleSkipBatter(${idx})"
-                            class="px-2 py-1 rounded-lg text-[10px] font-bold border shrink-0 transition ${isSkipped ? "bg-amber-500/20 border-amber-400/50 text-amber-200" : "bg-slate-900 border-slate-700 text-slate-400 hover:text-white"}">
-                            ${isSkipped ? "Show" : "Skip"}
-                        </button>
-                    </div>
-                `;
-            }).join("");
+        function renderLayoutUI() {
+            const pos = gameState.layout?.[selectedLayoutKey] || defaultLayout()[selectedLayoutKey] || { x: 50, y: 50, scale: 1 };
+            document.querySelectorAll(".layout-key-btn").forEach(btn => {
+                const active = btn.dataset.layoutKey === selectedLayoutKey;
+                btn.className = "layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition " + (active
+                    ? "bg-[#0038A8] border-blue-400 text-white shadow"
+                    : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
+            });
+            const sx = document.getElementById("slider-layout-x");
+            const sy = document.getElementById("slider-layout-y");
+            const ss = document.getElementById("slider-layout-scale");
+            if (sx) sx.value = Math.round(pos.x);
+            if (sy) sy.value = Math.round(pos.y);
+            if (ss) ss.value = Math.round((pos.scale || 1) * 100);
+            const vx = document.getElementById("layout-val-x");
+            const vy = document.getElementById("layout-val-y");
+            const vs = document.getElementById("layout-val-scale");
+            if (vx) vx.textContent = `${Math.round(pos.x)}%`;
+            if (vy) vy.textContent = `${Math.round(pos.y)}%`;
+            if (vs) vs.textContent = `${Math.round((pos.scale || 1) * 100)}%`;
         }
 
-        // ==================== PLAYER PROFILE CARD EDITOR UI ====================
         function getAllUploadedPhotosForGallery() {
             const seen = new Set();
             const items = [];
@@ -2130,73 +2035,93 @@
                 seen.add(src);
                 items.push({ src, label });
             };
-            (gameState.rosters.home || []).forEach(p => add(p.photo, p.name || `#${p.num}`));
-            (gameState.rosters.away || []).forEach(p => add(p.photo, p.name || `#${p.num}`));
-            add(gameState.home.logo, "Home Logo");
-            add(gameState.away.logo, "Away Logo");
-            add(gameState.cornerLogo, "Corner Logo");
+            ["home", "away"].forEach(team => {
+                (gameState.rosters?.[team] || []).forEach(p => {
+                    if (p.photo) add(p.photo, p.name || `#${p.num}`);
+                });
+            });
             if (gameState.playerCard?.photo) add(gameState.playerCard.photo, "Current");
+            if (gameState.home?.logo) add(gameState.home.logo, "Home Logo");
+            if (gameState.away?.logo) add(gameState.away.logo, "Away Logo");
+            if (gameState.cornerLogo) add(gameState.cornerLogo, "Corner Logo");
             return items;
         }
 
-        function renderPlayerCardEditorUI() {
+        function renderPlayerCardUI() {
             const pc = gameState.playerCard || defaultState().playerCard;
-            const sel = document.getElementById("select-playercard-roster");
-            if (sel) {
-                const options = [`<option value="">-- Select Roster Player --</option>`];
-                (gameState.rosters.home || []).forEach((p, i) => {
-                    const val = `home:${i}`;
-                    options.push(`<option value="${val}" ${pc.rosterRef === val ? "selected" : ""}>[Home] #${escapeHTML(p.num || "-")} ${escapeHTML(p.name)}</option>`);
-                });
-                (gameState.rosters.away || []).forEach((p, i) => {
-                    const val = `away:${i}`;
-                    options.push(`<option value="${val}" ${pc.rosterRef === val ? "selected" : ""}>[Away] #${escapeHTML(p.num || "-")} ${escapeHTML(p.name)}</option>`);
-                });
-                sel.innerHTML = options.join("");
-            }
+            setToggleBtnStyle("btn-toggle-playercard", !!pc.visible, "● ON AIR", "OFF AIR");
 
-            const btnGold = document.getElementById("btn-pc-theme-gold");
-            const btnBombers = document.getElementById("btn-pc-theme-bombers");
-            if (btnGold && btnBombers) {
-                const isBombers = pc.theme === "bombers";
-                btnGold.className = !isBombers
-                    ? "px-2 py-1 rounded text-[10px] font-bold bg-amber-500 text-slate-950 transition"
+            const goldBtn = document.getElementById("btn-pc-theme-gold");
+            const bombBtn = document.getElementById("btn-pc-theme-bombers");
+            if (goldBtn) {
+                goldBtn.className = pc.theme !== "bombers"
+                    ? "px-2 py-1 rounded text-[10px] font-bold bg-amber-400 text-slate-950 transition"
                     : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
-                btnBombers.className = isBombers
+            }
+            if (bombBtn) {
+                bombBtn.className = pc.theme === "bombers"
                     ? "px-2 py-1 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
                     : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
             }
 
-            const setValIfIdle = (id, val) => {
-                const el = document.getElementById(id);
-                if (el && document.activeElement !== el) el.value = val ?? "";
-            };
-            setValIfIdle("input-pc-name", pc.name);
-            setValIfIdle("input-pc-dropline", pc.dropline);
-            const stats = pc.stats || [];
-            setValIfIdle("input-pc-s1-lbl", stats[0]?.label || "");
-            setValIfIdle("input-pc-s1-val", stats[0]?.value || "");
-            setValIfIdle("input-pc-s2-lbl", stats[1]?.label || "");
-            setValIfIdle("input-pc-s2-val", stats[1]?.value || "");
-            setValIfIdle("input-pc-s3-lbl", stats[2]?.label || "");
-            setValIfIdle("input-pc-s3-val", stats[2]?.value || "");
-            const bullets = pc.bullets || [];
-            setValIfIdle("input-pc-b1", bullets[0] || "");
-            setValIfIdle("input-pc-b2", bullets[1] || "");
-            setValIfIdle("input-pc-b3", bullets[2] || "");
-            setValIfIdle("input-pc-b4", bullets[3] || "");
+            // Populate Roster Select
+            const sel = document.getElementById("select-playercard-roster");
+            if (sel) {
+                const homeList = gameState.rosters?.home || [];
+                const awayList = gameState.rosters?.away || [];
+                let opts = `<option value="">-- Select Roster Player --</option>`;
+                if (homeList.length) {
+                    opts += `<optgroup label="${escapeHTML(gameState.home.name)}">`;
+                    homeList.forEach((p, i) => {
+                        const ref = `home:${i}`;
+                        opts += `<option value="${ref}" ${pc.rosterRef === ref ? "selected" : ""}>${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}${p.pos ? ` (${escapeHTML(p.pos)})` : ""}</option>`;
+                    });
+                    opts += `</optgroup>`;
+                }
+                if (awayList.length) {
+                    opts += `<optgroup label="${escapeHTML(gameState.away.name)}">`;
+                    awayList.forEach((p, i) => {
+                        const ref = `away:${i}`;
+                        opts += `<option value="${ref}" ${pc.rosterRef === ref ? "selected" : ""}>${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}${p.pos ? ` (${escapeHTML(p.pos)})` : ""}</option>`;
+                    });
+                    opts += `</optgroup>`;
+                }
+                if (sel.innerHTML !== opts) sel.innerHTML = opts;
+                sel.value = pc.rosterRef || "";
+            }
 
-            const gallery = document.getElementById("pc-photo-gallery");
-            if (gallery) {
+            // Populate inputs unless currently focused
+            const setInputIfIdle = (id, val) => {
+                const inp = document.getElementById(id);
+                if (inp && document.activeElement !== inp) inp.value = val || "";
+            };
+            setInputIfIdle("input-pc-name", pc.name);
+            setInputIfIdle("input-pc-dropline", pc.dropline);
+            const stats = pc.stats || [];
+            setInputIfIdle("input-pc-s1-lbl", stats[0]?.label);
+            setInputIfIdle("input-pc-s1-val", stats[0]?.value);
+            setInputIfIdle("input-pc-s2-lbl", stats[1]?.label);
+            setInputIfIdle("input-pc-s2-val", stats[1]?.value);
+            setInputIfIdle("input-pc-s3-lbl", stats[2]?.label);
+            setInputIfIdle("input-pc-s3-val", stats[2]?.value);
+            const bullets = pc.bullets || [];
+            setInputIfIdle("input-pc-b1", bullets[0]);
+            setInputIfIdle("input-pc-b2", bullets[1]);
+            setInputIfIdle("input-pc-b3", bullets[2]);
+            setInputIfIdle("input-pc-b4", bullets[3]);
+
+            // Render Reusable Photo Gallery
+            const gal = document.getElementById("pc-photo-gallery");
+            if (gal) {
                 const photos = getAllUploadedPhotosForGallery();
                 if (!photos.length) {
-                    gallery.innerHTML = `<span class="text-[10px] text-slate-500 italic">Upload photos in Roster or click Upload New above to reuse them here.</span>`;
+                    gal.innerHTML = `<span class="text-[10px] text-slate-500 py-1">No uploaded photos yet — upload one in Roster or tap Upload New.</span>`;
                 } else {
-                    gallery.innerHTML = photos.map((item, idx) => {
-                        const selected = pc.photo === item.src;
+                    gal.innerHTML = photos.map((item, idx) => {
+                        const isSel = pc.photo === item.src;
                         return `
-                            <button type="button" onclick="selectPlayerCardGalleryIndex(${idx})" title="${escapeHTML(item.label)}"
-                                class="w-11 h-11 rounded-lg overflow-hidden border-2 shrink-0 bg-slate-900 ${selected ? "border-amber-400 ring-2 ring-amber-400/40" : "border-slate-700 hover:border-slate-500"}">
+                            <button type="button" onclick="selectGalleryPhotoByIndex(${idx})" title="${escapeHTML(item.label)}"
+                                class="shrink-0 w-11 h-11 rounded-lg overflow-hidden border-2 transition ${isSel ? "border-amber-400 ring-2 ring-amber-400/40" : "border-slate-700 hover:border-slate-400"} bg-slate-900">
                                 <img src="${item.src}" class="w-full h-full object-cover object-top" />
                             </button>
                         `;
@@ -2205,149 +2130,235 @@
             }
         }
 
-        // ==================== DRAGGABLE FIELD EDITOR UI ====================
+        function renderRosterUI() {
+            const btnHome = document.getElementById("btn-roster-home");
+            const btnAway = document.getElementById("btn-roster-away");
+            if (btnHome) {
+                btnHome.textContent = gameState.home.name || "Home";
+                btnHome.className = rosterTabTeam === "home"
+                    ? "px-3 py-1 rounded-md text-xs font-bold bg-[#0038A8] text-white transition"
+                    : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
+            }
+            if (btnAway) {
+                btnAway.textContent = gameState.away.name || "Away";
+                btnAway.className = rosterTabTeam === "away"
+                    ? "px-3 py-1 rounded-md text-xs font-bold bg-red-600 text-white transition"
+                    : "px-3 py-1 rounded-md text-xs font-bold text-slate-400 hover:text-white transition";
+            }
+
+            const editBtn = document.getElementById("btn-roster-edit-mode");
+            if (editBtn) {
+                editBtn.textContent = rosterEditMode ? "✓ Done" : "✏️ Edit";
+                editBtn.className = rosterEditMode
+                    ? "px-2.5 py-1 rounded-lg bg-emerald-600/25 border border-emerald-400 text-[11px] font-bold text-emerald-300 transition"
+                    : "px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 transition";
+            }
+
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            const activeCount = list.filter(p => !p.skipped).length;
+            const titleEl = document.getElementById("roster-list-title");
+            if (titleEl) {
+                const teamLabel = rosterTabTeam === "home" ? gameState.home.name : gameState.away.name;
+                titleEl.textContent = `${teamLabel} (${activeCount} of ${list.length} batting)`;
+            }
+
+            const container = document.getElementById("roster-list-container");
+            if (!container) return;
+
+            if (!list.length) {
+                container.innerHTML = `<div class="text-center py-5 text-xs text-slate-500">No players yet — expand <strong>Add Player / Bulk Paste</strong> below.</div>`;
+                return;
+            }
+
+            let activeSpot = 0;
+            const currentIdx = gameState.batterIndex?.[rosterTabTeam] ?? -1;
+
+            container.innerHTML = list.map((p, i) => {
+                const isSkipped = !!p.skipped;
+                const spotLabel = isSkipped ? "SKIP" : `${++activeSpot}.`;
+                const isUpNow = !isSkipped && gameState.batter?.visible && gameState.batter?.team === rosterTabTeam && currentIdx === i;
+                const avatar = p.photo
+                    ? `<img src="${p.photo}" class="w-8 h-8 rounded-lg object-cover object-top border border-slate-700 shrink-0" />`
+                    : `<div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-sm font-extrabold text-slate-300 shrink-0">${p.num ? `#${escapeHTML(p.num)}` : "🥎"}</div>`;
+
+                if (rosterEditMode) {
+                    return `
+                        <div class="p-1.5 rounded-xl bg-slate-950 border ${isSkipped ? "border-slate-800/60 opacity-60" : "border-slate-800"} flex items-center gap-1.5">
+                            <span class="w-7 text-center text-[10px] font-extrabold ${isSkipped ? "text-amber-400" : "text-slate-500"} shrink-0">${spotLabel}</span>
+                            <button type="button" onclick="triggerExistingPlayerPhoto(${i})" title="Change Photo" class="relative shrink-0">
+                                ${avatar}
+                                <span class="absolute -bottom-1 -right-1 text-[9px] bg-slate-900 rounded-full px-0.5">📷</span>
+                            </button>
+                            <input type="text" value="${escapeHTML(p.num || "")}" maxlength="3" onchange="updateRosterPlayerField(${i}, 'num', this.value)" placeholder="#"
+                                class="w-9 bg-slate-900 border border-slate-700 rounded px-1 py-1 text-[11px] font-bold text-center text-amber-300" />
+                            <input type="text" value="${escapeHTML(p.name || "")}" maxlength="28" onchange="updateRosterPlayerField(${i}, 'name', this.value)" placeholder="Name"
+                                class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[11px] font-bold text-white uppercase" />
+                            <input type="text" value="${escapeHTML(p.pos || "")}" maxlength="6" onchange="updateRosterPlayerField(${i}, 'pos', this.value)" placeholder="Pos"
+                                class="w-10 bg-slate-900 border border-slate-700 rounded px-1 py-1 text-[11px] font-bold text-center text-blue-200 uppercase" />
+                            <div class="flex items-center gap-0.5 shrink-0">
+                                <button type="button" onclick="moveRosterPlayer(${i}, -1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">▲</button>
+                                <button type="button" onclick="moveRosterPlayer(${i}, 1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold">▼</button>
+                                <button type="button" onclick="toggleSkipRosterPlayer(${i})" class="px-1.5 h-6 rounded text-[9px] font-extrabold border ${isSkipped ? "bg-amber-500/20 border-amber-400 text-amber-300" : "bg-slate-800 border-slate-700 text-slate-300"}">${isSkipped ? "Show" : "Skip"}</button>
+                                <button type="button" onclick="deleteRosterPlayer(${i})" class="w-6 h-6 rounded bg-red-950/60 hover:bg-red-900 text-red-400 text-[10px] font-bold">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-1.5 rounded-xl border transition flex items-center gap-2 ${isUpNow ? "bg-[#0038A8]/30 border-blue-400 shadow" : (isSkipped ? "bg-slate-950/50 border-slate-800/60 opacity-55" : "bg-slate-950 border-slate-800 hover:border-slate-700")}">
+                        <button type="button" onclick="putRosterPlayerOnAir(${i})" class="flex-1 min-w-0 flex items-center gap-2 text-left">
+                            <span class="w-8 text-center text-[10px] font-extrabold ${isSkipped ? "px-1 py-0.5 rounded bg-amber-500/20 text-amber-300" : "text-slate-400"} shrink-0">${spotLabel}</span>
+                            ${avatar}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    ${p.num ? `<span class="font-broadcast text-base font-extrabold text-amber-300 leading-none">#${escapeHTML(p.num)}</span>` : ""}
+                                    <span class="font-broadcast text-lg font-extrabold uppercase tracking-wide text-white truncate leading-none">${escapeHTML(p.name)}</span>
+                                </div>
+                                <div class="text-[10px] font-bold text-slate-400 uppercase">${escapeHTML(p.pos || "PLAYER")}${isUpNow ? " • ON AIR" : ""}</div>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="openPlayerCardForRoster('${rosterTabTeam}', ${i})" title="Show Player Profile Card"
+                                class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs flex items-center justify-center active:scale-95">
+                                🪪
+                            </button>
+                            <button type="button" onclick="toggleSkipRosterPlayer(${i})"
+                                class="px-2 py-1.5 rounded-lg text-[10px] font-extrabold border transition active:scale-95 ${isSkipped ? "bg-amber-500/20 border-amber-400 text-amber-300" : "bg-slate-900 border-slate-700 text-slate-400 hover:text-white"}">
+                                ${isSkipped ? "Show" : "Skip"}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==================== DRAGGABLE FIELD EDITOR ====================
         let activeDragPlayerId = null;
 
         function renderDefenseControllerUI() {
             const def = gameState.defense || defaultDefense();
             setToggleBtnStyle("btn-toggle-defense", !!def.visible, "● ON AIR", "OFF AIR");
 
-            const titleEl = document.getElementById("input-defense-title");
-            const subEl = document.getElementById("input-defense-subtitle");
-            if (titleEl && document.activeElement !== titleEl) titleEl.value = def.title || "";
-            if (subEl && document.activeElement !== subEl) subEl.value = def.subtitle || "";
+            const tInp = document.getElementById("input-defense-title");
+            const sInp = document.getElementById("input-defense-subtitle");
+            if (tInp && document.activeElement !== tInp) tInp.value = def.title || "";
+            if (sInp && document.activeElement !== sInp) sInp.value = def.subtitle || "";
 
-            const isRed = (def.theme || "red") === "red";
-            const btnRed = document.getElementById("btn-field-theme-red");
-            const btnGreen = document.getElementById("btn-field-theme-green");
-            if (btnRed && btnGreen) {
-                btnRed.className = isRed
+            const redBtn = document.getElementById("btn-field-theme-red");
+            const grnBtn = document.getElementById("btn-field-theme-green");
+            if (redBtn) {
+                redBtn.className = def.theme !== "green"
                     ? "px-2 py-1 rounded text-[10px] font-bold bg-red-600 text-white transition"
                     : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
-                btnGreen.className = !isRed
+            }
+            if (grnBtn) {
+                grnBtn.className = def.theme === "green"
                     ? "px-2 py-1 rounded text-[10px] font-bold bg-emerald-600 text-white transition"
                     : "px-2 py-1 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
             }
 
-            const isHome = (def.team || "home") === "home";
-            const btnDefHome = document.getElementById("btn-defense-team-home");
-            const btnDefAway = document.getElementById("btn-defense-team-away");
-            if (btnDefHome && btnDefAway) {
-                btnDefHome.className = isHome
+            const thBtn = document.getElementById("btn-defense-team-home");
+            const taBtn = document.getElementById("btn-defense-team-away");
+            if (thBtn) {
+                thBtn.className = (def.team || "home") === "home"
                     ? "px-2 py-0.5 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
                     : "px-2 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
-                btnDefAway.className = !isHome
+            }
+            if (taBtn) {
+                taBtn.className = def.team === "away"
                     ? "px-2 py-0.5 rounded text-[10px] font-bold bg-red-600 text-white transition"
                     : "px-2 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
             }
 
-            // Draggable Field Canvas
+            // Interactive Draggable Field
             const wrapper = document.getElementById("defense-editor-wrapper");
             if (wrapper) {
-                const badges = (def.players || []).map(p => `
-                    <div data-field-player-id="${escapeHTML(p.id)}"
-                        class="absolute -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing touch-none select-none z-10"
+                const badgesHTML = (def.players || []).map(p => `
+                    <div data-def-pid="${escapeHTML(p.id)}"
+                        class="def-drag-badge absolute -translate-x-1/2 -translate-y-1/2 cursor-grab active:cursor-grabbing select-none touch-none z-20 flex flex-col items-center"
                         style="left:${Number(p.x) || 50}%; top:${Number(p.y) || 50}%;">
-                        <div class="relative flex flex-col items-center">
-                            <button type="button" onclick="event.stopPropagation(); removeDefensePlayer('${escapeHTML(p.id)}')"
-                                class="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-extrabold flex items-center justify-center shadow">✕</button>
-                            <div class="px-1.5 py-0.5 rounded-t bg-[#0038A8] border border-white/40 text-[9px] font-extrabold text-white leading-none">
-                                ${escapeHTML(p.pos || "")}${p.num ? ` #${escapeHTML(p.num)}` : ""}
-                            </div>
-                            <div class="px-1.5 py-0.5 rounded-b bg-slate-950/90 border border-white/25 font-broadcast text-xs font-extrabold text-white uppercase whitespace-nowrap leading-none">
-                                ${escapeHTML(p.name || "PLAYER")}
-                            </div>
+                        <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-t bg-[#0038A8] border border-white/50 text-[9px] font-extrabold text-white leading-none shadow">
+                            <span>${escapeHTML(p.pos || "")}${p.num ? ` #${escapeHTML(p.num)}` : ""}</span>
+                            <button type="button" data-remove-pid="${escapeHTML(p.id)}" class="ml-0.5 text-red-200 hover:text-white font-black">✕</button>
+                        </div>
+                        <div class="px-1.5 py-0.5 rounded-b bg-slate-950/95 border border-white/30 font-broadcast text-xs font-extrabold text-white uppercase whitespace-nowrap leading-none shadow">
+                            ${escapeHTML(p.name || "PLAYER")}
                         </div>
                     </div>
                 `).join("");
 
                 wrapper.innerHTML = `
-                    <div id="defense-field-canvas" class="relative w-full h-full rounded-xl overflow-hidden border border-slate-700 select-none touch-none">
+                    <div id="defense-drag-canvas" class="relative w-full h-full rounded-xl overflow-hidden border border-slate-700 select-none touch-none">
                         ${buildCartoonFieldSVG(def.theme || "red")}
-                        ${badges}
+                        ${badgesHTML}
                     </div>
                 `;
-                bindDefenseFieldDrag();
+
+                const canvas = document.getElementById("defense-drag-canvas");
+                if (canvas) {
+                    canvas.querySelectorAll("[data-remove-pid]").forEach(btn => {
+                        btn.addEventListener("pointerdown", e => e.stopPropagation());
+                        btn.addEventListener("click", e => {
+                            e.stopPropagation();
+                            removePlayerFromDefense(btn.dataset.removePid);
+                        });
+                    });
+
+                    canvas.querySelectorAll(".def-drag-badge").forEach(badge => {
+                        badge.addEventListener("pointerdown", e => {
+                            if (e.target.closest("[data-remove-pid]")) return;
+                            e.preventDefault();
+                            activeDragPlayerId = badge.dataset.defPid;
+                            badge.setPointerCapture(e.pointerId);
+                        });
+
+                        badge.addEventListener("pointermove", e => {
+                            if (activeDragPlayerId !== badge.dataset.defPid) return;
+                            const rect = canvas.getBoundingClientRect();
+                            const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+                            const ny = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+                            badge.style.left = `${nx.toFixed(1)}%`;
+                            badge.style.top = `${ny.toFixed(1)}%`;
+                            const target = (gameState.defense.players || []).find(pl => pl.id === activeDragPlayerId);
+                            if (target) {
+                                target.x = Math.round(nx * 10) / 10;
+                                target.y = Math.round(ny * 10) / 10;
+                            }
+                        });
+
+                        const finishDrag = () => {
+                            if (activeDragPlayerId !== badge.dataset.defPid) return;
+                            activeDragPlayerId = null;
+                            saveState();
+                        };
+                        badge.addEventListener("pointerup", finishDrag);
+                        badge.addEventListener("pointercancel", finishDrag);
+                    });
+                }
             }
 
-            // Bench List
+            // Roster Bench
             const bench = document.getElementById("defense-bench-list");
             if (bench) {
-                const roster = gameState.rosters[def.team || "home"] || [];
-                const onFieldIds = new Set((def.players || []).map(p => p.id));
+                const teamKey = def.team || "home";
+                const roster = gameState.rosters?.[teamKey] || [];
+                const placedNames = new Set((def.players || []).map(p => `${p.num}|${p.name}`));
                 if (!roster.length) {
-                    bench.innerHTML = `<div class="col-span-2 text-center text-[11px] text-slate-500 py-2">Add players in the Roster tab first.</div>`;
+                    bench.innerHTML = `<div class="col-span-2 text-center py-3 text-xs text-slate-500">Add players in the Roster tab first.</div>`;
                 } else {
                     bench.innerHTML = roster.map((p, idx) => {
-                        const placed = onFieldIds.has(p.id);
+                        const onField = placedNames.has(`${p.num}|${p.name}`);
                         return `
-                            <button type="button" onclick="toggleBenchPlayerOnField(${idx})"
-                                class="flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg border text-left transition active:scale-95 ${placed ? "bg-[#0038A8]/25 border-blue-400 text-white" : "bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600"}">
-                                <span class="font-broadcast text-sm font-bold uppercase truncate">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</span>
-                                <span class="text-[10px] font-extrabold text-blue-300 shrink-0">${escapeHTML(p.pos || "")}</span>
+                            <button type="button" onclick="addPlayerToDefense('${teamKey}', ${idx})"
+                                class="p-1.5 rounded-lg border text-left flex items-center justify-between gap-1 transition active:scale-95 ${onField ? "bg-emerald-600/20 border-emerald-500/50 text-emerald-200" : "bg-slate-950 border-slate-800 text-white hover:border-slate-600"}">
+                                <span class="font-broadcast text-sm font-extrabold uppercase truncate">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</span>
+                                <span class="text-[10px] font-bold text-slate-400 shrink-0">${escapeHTML(p.pos || "")}${onField ? " ✓" : " +"}</span>
                             </button>
                         `;
                     }).join("");
                 }
             }
-        }
-
-        function bindDefenseFieldDrag() {
-            const canvas = document.getElementById("defense-field-canvas");
-            if (!canvas) return;
-            canvas.querySelectorAll("[data-field-player-id]").forEach(node => {
-                node.addEventListener("pointerdown", (e) => {
-                    if (e.target.closest("button")) return;
-                    e.preventDefault();
-                    activeDragPlayerId = node.getAttribute("data-field-player-id");
-                    node.setPointerCapture(e.pointerId);
-                });
-                node.addEventListener("pointermove", (e) => {
-                    if (!activeDragPlayerId || activeDragPlayerId !== node.getAttribute("data-field-player-id")) return;
-                    const rect = canvas.getBoundingClientRect();
-                    const x = Math.max(6, Math.min(94, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
-                    const y = Math.max(8, Math.min(92, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
-                    node.style.left = `${x}%`;
-                    node.style.top = `${y}%`;
-                    const pl = (gameState.defense.players || []).find(p => p.id === activeDragPlayerId);
-                    if (pl) {
-                        pl.x = x;
-                        pl.y = y;
-                    }
-                });
-                const finishDrag = () => {
-                    if (!activeDragPlayerId) return;
-                    activeDragPlayerId = null;
-                    pushStateToCloud();
-                };
-                node.addEventListener("pointerup", finishDrag);
-                node.addEventListener("pointercancel", finishDrag);
-            });
-        }
-
-        // ==================== LAYOUT CONTROLS UI ====================
-        function renderLayoutControlsUI() {
-            document.querySelectorAll(".layout-key-btn").forEach(btn => {
-                const key = btn.getAttribute("data-layout-key");
-                const active = key === selectedLayoutKey;
-                btn.className = "layout-key-btn py-1.5 px-1.5 rounded-lg text-[11px] font-bold border transition " + (active
-                    ? "bg-[#0038A8] border-blue-400 text-white"
-                    : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
-            });
-
-            const cur = gameState.layout?.[selectedLayoutKey] || defaultLayout()[selectedLayoutKey] || { x: 50, y: 50, scale: 1 };
-            const sx = document.getElementById("slider-layout-x");
-            const sy = document.getElementById("slider-layout-y");
-            const ss = document.getElementById("slider-layout-scale");
-            const vx = document.getElementById("layout-val-x");
-            const vy = document.getElementById("layout-val-y");
-            const vs = document.getElementById("layout-val-scale");
-            if (sx) sx.value = Math.round(cur.x);
-            if (sy) sy.value = Math.round(cur.y);
-            if (ss) ss.value = Math.round((cur.scale || 1) * 100);
-            if (vx) vx.textContent = `${Math.round(cur.x)}%`;
-            if (vy) vy.textContent = `${Math.round(cur.y)}%`;
-            if (vs) vs.textContent = `${Math.round((cur.scale || 1) * 100)}%`;
         }
 
         // ==================== MASTER RENDER ====================
@@ -2363,14 +2374,16 @@
                 updateStageNoFlicker(document.getElementById("mini-preview-stage"), gameState, true);
             }
 
-            // Tab 1: Score
-            const el = (id) => document.getElementById(id);
+            const el = id => document.getElementById(id);
+
+            // Score Tab: Team Names, Swatches & Scores
             if (el("ctrl-away-name")) el("ctrl-away-name").textContent = gameState.away.name;
             if (el("ctrl-home-name")) el("ctrl-home-name").textContent = gameState.home.name;
             if (el("ctrl-away-score")) el("ctrl-away-score").textContent = gameState.away.score;
             if (el("ctrl-home-score")) el("ctrl-home-score").textContent = gameState.home.score;
-            if (el("ctrl-away-swatch")) el("ctrl-away-swatch").style.background = gameState.away.color;
-            if (el("ctrl-home-swatch")) el("ctrl-home-swatch").style.background = gameState.home.color;
+            if (el("ctrl-away-swatch")) el("ctrl-away-swatch").style.backgroundColor = gameState.away.color;
+            if (el("ctrl-home-swatch")) el("ctrl-home-swatch").style.backgroundColor = gameState.home.color;
+
             if (el("ctrl-inning-display")) {
                 el("ctrl-inning-display").textContent = `${gameState.half === "top" ? "▲ TOP" : "▼ BOT"} ${gameState.inning}`;
             }
@@ -2380,8 +2393,8 @@
                 if (!b) return;
                 const active = gameState.outs === n;
                 b.className = active
-                    ? "py-2 rounded-lg font-bold text-xs border transition active:scale-95 bg-red-600 border-red-400 text-white shadow"
-                    : "py-2 rounded-lg font-bold text-xs border transition active:scale-95 bg-slate-950 border-slate-700 text-slate-300";
+                    ? "py-1 rounded-lg font-bold text-xs border transition active:scale-95 bg-red-600 border-red-400 text-white shadow"
+                    : "py-1 rounded-lg font-bold text-xs border transition active:scale-95 bg-slate-950 border-slate-700 text-slate-300";
             });
 
             ["first", "second", "third"].forEach(base => {
@@ -2391,7 +2404,7 @@
                 const posClass = base === "second"
                     ? "top-1 left-1/2 -translate-x-1/2"
                     : (base === "third" ? "bottom-1 left-[22%] -translate-x-1/2" : "bottom-1 left-[78%] -translate-x-1/2");
-                b.className = `absolute ${posClass} w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (on
+                b.className = `absolute ${posClass} w-8 h-8 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (on
                     ? "bg-amber-400 border-amber-200 text-slate-950 shadow-lg shadow-amber-500/30"
                     : "bg-slate-950 border-slate-700 text-slate-400");
             });
@@ -2401,46 +2414,46 @@
             if (btnClockStart) {
                 btnClockStart.textContent = gameState.clock.running ? "⏸ Pause" : "▶ Start";
                 btnClockStart.className = gameState.clock.running
-                    ? "px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-extrabold uppercase transition"
-                    : "px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition";
+                    ? "px-2 py-1 rounded-md bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[10px] font-extrabold uppercase whitespace-nowrap transition"
+                    : "px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[10px] font-extrabold uppercase whitespace-nowrap transition";
             }
             const btnClockVis = el("btn-clock-visible");
             if (btnClockVis) {
                 btnClockVis.textContent = gameState.clock.visible ? "Show: ON" : "Show: OFF";
                 btnClockVis.className = gameState.clock.visible
-                    ? "px-2 py-1.5 rounded-lg text-[10px] font-bold border bg-emerald-600/20 border-emerald-500/50 text-emerald-300 transition"
-                    : "px-2 py-1.5 rounded-lg text-[10px] font-bold border bg-slate-800 border-slate-700 text-slate-400 transition";
+                    ? "px-2 py-1 rounded-md text-[10px] font-bold border bg-emerald-600/20 border-emerald-500/50 text-emerald-300 whitespace-nowrap transition"
+                    : "px-2 py-1 rounded-md text-[10px] font-bold border bg-slate-800 border-slate-700 text-slate-400 whitespace-nowrap transition";
             }
 
-            // Score Tab: Next Batter H/A Switcher & Current Batter Preview
-            const isRosterHome = rosterTabTeam === "home";
-            const btnScoreHome = el("btn-score-roster-home");
-            const btnScoreAway = el("btn-score-roster-away");
-            if (btnScoreHome && btnScoreAway) {
-                btnScoreHome.className = isRosterHome
+            // Score Tab: Next Batter H/A Switcher & Preview
+            const srh = el("btn-score-roster-home");
+            const sra = el("btn-score-roster-away");
+            if (srh) {
+                srh.className = rosterTabTeam === "home"
                     ? "px-2 py-1 rounded text-[10px] font-extrabold bg-[#0038A8] text-white transition"
                     : "px-2 py-1 rounded text-[10px] font-extrabold text-slate-400 hover:text-white transition";
-                btnScoreAway.className = !isRosterHome
+            }
+            if (sra) {
+                sra.className = rosterTabTeam === "away"
                     ? "px-2 py-1 rounded text-[10px] font-extrabold bg-red-600 text-white transition"
                     : "px-2 py-1 rounded text-[10px] font-extrabold text-slate-400 hover:text-white transition";
             }
-            const nextBatterSub = el("score-next-batter-sub");
-            if (nextBatterSub) {
-                nextBatterSub.textContent = gameState.batter?.visible && gameState.batter?.name
-                    ? `(${gameState.batter.num ? "#" + gameState.batter.num + " " : ""}${gameState.batter.name})`
-                    : "";
+            const subEl = el("score-next-batter-sub");
+            if (subEl) {
+                const list = gameState.rosters?.[rosterTabTeam] || [];
+                const activeIndices = list.map((p, idx) => (!p.skipped ? idx : -1)).filter(idx => idx !== -1);
+                if (activeIndices.length) {
+                    const curr = gameState.batterIndex?.[rosterTabTeam] ?? -1;
+                    let nextIdx = activeIndices.find(idx => idx > curr);
+                    if (nextIdx === undefined) nextIdx = activeIndices[0];
+                    const nextP = list[nextIdx];
+                    subEl.textContent = `(${nextP.num ? `#${nextP.num} ` : ""}${nextP.name})`;
+                } else {
+                    subEl.textContent = "";
+                }
             }
 
-            // Score Tab: Compact Quick Graphics Toggles
-            setQuickToggleStyle("btn-score-toggle-batter", !!gameState.batter?.visible, "Batter", "px-2.5 py-1.5 shrink-0");
-            setQuickToggleStyle("btn-toggle-bigboard", !!gameState.bigScoreboardVisible, "Break", "px-2 py-1.5 shrink-0");
-            setQuickToggleStyle("btn-toggle-scorebug", !!gameState.scorebugVisible, "Scorebug", "py-1.5 px-1");
-            setQuickToggleStyle("btn-score-toggle-ticker", !!gameState.tickerVisible, "Top Pill", "py-1.5 px-1");
-            setQuickToggleStyle("btn-score-toggle-socials", !!(gameState.socials && gameState.socials.visible), "Socials", "py-1.5 px-1");
-            setQuickToggleStyle("btn-score-toggle-playercard", !!(gameState.playerCard && gameState.playerCard.visible), "🪪 Profile", "py-1.5 px-1");
-            setQuickToggleStyle("btn-score-toggle-defense", !!(gameState.defense && gameState.defense.visible), "⚾ Field", "py-1.5 px-1");
-
-            // Impact Logo Switcher (now on Score tab)
+            // Score Tab: Impact Logo Switcher
             ["home", "away", "none"].forEach(choice => {
                 const b = el(`btn-impact-logo-${choice}`);
                 if (!b) return;
@@ -2450,89 +2463,148 @@
                     : "px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-400 hover:text-white transition";
             });
 
-            // Tab 2: Graphics Inputs & Editors Status Badges
+            // Score Tab: Compact Quick Graphics Toggles
+            setQuickToggleStyle("btn-score-toggle-batter", !!gameState.batter?.visible, "Batter", "px-2 py-1.5 shrink-0");
+            setQuickToggleStyle("btn-toggle-bigboard", !!gameState.bigScoreboardVisible, "Break", "px-2 py-1 shrink-0");
+            setQuickToggleStyle("btn-toggle-scorebug", !!gameState.scorebugVisible, "Scorebug", "py-1 px-1");
+            setQuickToggleStyle("btn-score-toggle-ticker", !!gameState.tickerVisible, "Top Pill", "py-1 px-1");
+            setQuickToggleStyle("btn-score-toggle-socials", !!(gameState.socials && gameState.socials.visible), "Socials", "py-1 px-1");
+            setQuickToggleStyle("btn-score-toggle-playercard", !!(gameState.playerCard && gameState.playerCard.visible), "🪪 Profile", "py-1 px-1");
+            setQuickToggleStyle("btn-score-toggle-defense", !!(gameState.defense && gameState.defense.visible), "⚾ Field", "py-1 px-1");
+
+            // Graphics Tab Toggles & Inputs
             setToggleBtnStyle("btn-toggle-batter", !!gameState.batter?.visible, "● ON AIR", "OFF AIR");
             setToggleBtnStyle("btn-toggle-ticker", !!gameState.tickerVisible, "● ON AIR", "OFF AIR");
-            setToggleBtnStyle("btn-toggle-socials", !!(gameState.socials && gameState.socials.visible), "● ON AIR", "OFF AIR");
-            setToggleBtnStyle("btn-toggle-playercard", !!(gameState.playerCard && gameState.playerCard.visible), "● ON AIR", "OFF AIR");
-
-            const tickerInput = el("input-ticker-text");
-            if (tickerInput && document.activeElement !== tickerInput) tickerInput.value = gameState.tickerText || "";
-
             const soc = gameState.socials || defaultState().socials;
-            const ytInput = el("input-socials-yt");
-            const igInput = el("input-socials-ig");
-            if (ytInput && document.activeElement !== ytInput) ytInput.value = soc.youtube || "";
-            if (igInput && document.activeElement !== igInput) igInput.value = soc.instagram || "";
-            const btnYT = el("btn-socials-yt");
-            const btnIG = el("btn-socials-ig");
-            if (btnYT) {
-                btnYT.className = soc.showYoutube
+            setToggleBtnStyle("btn-toggle-socials", !!soc.visible, "● ON AIR", "OFF AIR");
+
+            const ytBtn = el("btn-socials-yt");
+            if (ytBtn) {
+                ytBtn.className = soc.showYoutube
                     ? "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-red-600 border-red-400 text-white transition shrink-0"
-                    : "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-slate-900 border-slate-700 text-slate-500 transition shrink-0";
+                    : "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-slate-950 border-slate-700 text-slate-500 transition shrink-0";
             }
-            if (btnIG) {
-                btnIG.className = soc.showInstagram
+            const igBtn = el("btn-socials-ig");
+            if (igBtn) {
+                igBtn.className = soc.showInstagram
                     ? "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-pink-600 border-pink-400 text-white transition shrink-0"
-                    : "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-slate-900 border-slate-700 text-slate-500 transition shrink-0";
+                    : "w-9 py-1.5 rounded-lg text-[10px] font-extrabold border bg-slate-950 border-slate-700 text-slate-500 transition shrink-0";
             }
 
-            renderPlayerCardEditorUI();
+            const setIdle = (id, val) => {
+                const inp = el(id);
+                if (inp && document.activeElement !== inp) inp.value = val || "";
+            };
+            setIdle("input-ticker-text", gameState.tickerText);
+            setIdle("input-socials-yt", soc.youtube);
+            setIdle("input-socials-ig", soc.instagram);
+            setIdle("input-away-name", gameState.away.name);
+            setIdle("input-home-name", gameState.home.name);
+            if (el("input-away-color") && document.activeElement !== el("input-away-color")) el("input-away-color").value = gameState.away.color;
+            if (el("input-home-color") && document.activeElement !== el("input-home-color")) el("input-home-color").value = gameState.home.color;
 
-            // Tab 3: Roster
+            renderPlayerCardUI();
             renderRosterUI();
-
-            // Tab 4: Field
             renderDefenseControllerUI();
-
-            // Tab 5: Setup
-            const awayNameEl = el("input-away-name");
-            const homeNameEl = el("input-home-name");
-            const awayColEl = el("input-away-color");
-            const homeColEl = el("input-home-color");
-            if (awayNameEl && document.activeElement !== awayNameEl) awayNameEl.value = gameState.away.name || "";
-            if (homeNameEl && document.activeElement !== homeNameEl) homeNameEl.value = gameState.home.name || "";
-            if (awayColEl) awayColEl.value = gameState.away.color || "#dc2626";
-            if (homeColEl) homeColEl.value = gameState.home.color || "#0038A8";
             renderColorSwatches();
             renderLogoPreviews();
-            renderLayoutControlsUI();
+            renderLayoutUI();
         }
 
-        // Live Stopwatch Ticker (updates clock smoothly without flickering scoreboard)
-        setInterval(() => {
-            if (gameState.clock && gameState.clock.running) {
-                if (currentMode === "controller") {
-                    const disp = document.getElementById("ctrl-clock-display");
-                    if (disp) disp.textContent = formatElapsedClock(gameState.clock);
-                    if (miniPreviewVisible) {
-                        const mini = document.getElementById("mini-preview-stage");
-                        if (mini) updateStageNoFlicker(mini, gameState, true);
-                    }
-                } else if (currentMode === "overlay") {
-                    const ov = document.getElementById("overlay-stage");
-                    if (ov) updateStageNoFlicker(ov, gameState, false);
-                }
-            }
-        }, 250);
+        // ==================== CLOUD SYNC & STORAGE ====================
+        function getRoomDocRef(roomCode) {
+            return fsMod.doc(db, "artifacts", appId, "public", "data", "softball_rooms", roomCode);
+        }
 
-        // ==================== CLOUD SYNC (FIREBASE + LOCAL FALLBACK) ====================
-        function setSyncBadge(ready, text) {
-            const dot = document.getElementById("sync-status-dot");
-            const txt = document.getElementById("sync-status-text");
-            if (dot) {
-                dot.className = ready
-                    ? "w-2.5 h-2.5 rounded-full bg-emerald-400"
-                    : "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+        function saveState() {
+            gameState.updatedAt = Date.now();
+            renderAll();
+
+            // Local persistence & same-browser sync
+            try {
+                localStorage.setItem(`bombercast_room_${currentRoom}`, JSON.stringify(gameState));
+            } catch (e) {
+                console.warn("Local storage quota reached:", e);
             }
-            if (txt) txt.textContent = text;
+            if (localChannel) {
+                try {
+                    localChannel.postMessage({ room: currentRoom, state: gameState });
+                } catch (e) {}
+            }
+
+            // Firebase Cloud Firestore sync
+            if (cloudReady && db && fsMod && !isApplyingRemote) {
+                fsMod.setDoc(getRoomDocRef(currentRoom), gameState).catch(err => {
+                    console.error("Firestore write error:", err);
+                });
+            }
+        }
+
+        function connectRoom(roomCode) {
+            currentRoom = sanitizeRoomCode(roomCode);
+            const badge = document.getElementById("ctrl-room-badge");
+            if (badge) badge.textContent = currentRoom;
+            const ovLabel = document.getElementById("overlay-room-label");
+            if (ovLabel) ovLabel.textContent = currentRoom;
+
+            // Load cached local state immediately for snappy startup
+            try {
+                const cached = localStorage.getItem(`bombercast_room_${currentRoom}`);
+                if (cached) {
+                    gameState = mergeIncomingState(JSON.parse(cached));
+                }
+            } catch (e) {}
+
+            // BroadcastChannel for instant local tab sync
+            if (localChannel) {
+                try { localChannel.close(); } catch (e) {}
+            }
+            if (typeof BroadcastChannel !== "undefined") {
+                localChannel = new BroadcastChannel(`bombercast_${currentRoom}`);
+                localChannel.onmessage = ev => {
+                    if (ev.data?.room === currentRoom && ev.data.state) {
+                        isApplyingRemote = true;
+                        gameState = mergeIncomingState(ev.data.state);
+                        renderAll();
+                        isApplyingRemote = false;
+                    }
+                };
+            }
+
+            // Subscribe to Cloud Firestore room
+            if (unsubscribeRoom) {
+                try { unsubscribeRoom(); } catch (e) {}
+                unsubscribeRoom = null;
+            }
+            if (cloudReady && db && fsMod) {
+                const ref = getRoomDocRef(currentRoom);
+                unsubscribeRoom = fsMod.onSnapshot(ref, snap => {
+                    if (snap.exists()) {
+                        isApplyingRemote = true;
+                        gameState = mergeIncomingState(snap.data());
+                        renderAll();
+                        isApplyingRemote = false;
+                    } else if (currentMode === "controller") {
+                        saveState();
+                    }
+                }, err => {
+                    console.error("Firestore listener error:", err);
+                });
+            }
+
+            renderAll();
         }
 
         async function initCloudSync() {
+            const dot = document.getElementById("sync-status-dot");
+            const txt = document.getElementById("sync-status-text");
+
             if (!activeFirebaseConfig) {
-                setSyncBadge(true, "Local Preview Sync Active");
+                if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-blue-400";
+                if (txt) txt.textContent = "Local Preview Sync Active";
                 return;
             }
+
             try {
                 const [appMod, authMod, firestoreMod] = await Promise.all([
                     import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
@@ -2551,132 +2623,59 @@
                 }
 
                 cloudReady = true;
-                setSyncBadge(true, "Cloud Sync Ready (Phone ↔ iPad)");
+                if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+                if (txt) txt.textContent = "Cloud Sync Ready (Phone ↔ iPad)";
+
                 if (currentMode !== "landing") {
-                    subscribeToRoom(currentRoom);
+                    connectRoom(currentRoom);
                 }
             } catch (err) {
-                console.warn("Firebase sync unavailable, using local preview sync:", err);
-                cloudReady = false;
-                setSyncBadge(true, "Local Preview Sync Active");
+                console.warn("Firebase init fallback to local sync:", err);
+                if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+                if (txt) txt.textContent = "Local Sync Active (Offline Mode)";
             }
         }
 
-        function localStorageKey(room) {
-            return `bombercast_state_${room}`;
-        }
-
-        function subscribeToRoom(room) {
-            if (unsubscribeRoom) {
-                unsubscribeRoom();
-                unsubscribeRoom = null;
-            }
-            if (localChannel) {
-                localChannel.close();
-                localChannel = null;
-            }
-
-            // Load cached local state immediately for instant startup
-            try {
-                const cached = localStorage.getItem(localStorageKey(room));
-                if (cached) {
-                    gameState = mergeIncomingState(JSON.parse(cached));
-                    renderAll();
-                }
-            } catch (e) {}
-
-            // Local BroadcastChannel for same-device tabs
-            if (typeof BroadcastChannel !== "undefined") {
-                localChannel = new BroadcastChannel(`bombercast_room_${room}`);
-                localChannel.onmessage = (ev) => {
-                    if (ev.data && typeof ev.data === "object") {
-                        isApplyingRemote = true;
-                        gameState = mergeIncomingState(ev.data);
-                        renderAll();
-                        isApplyingRemote = false;
-                    }
-                };
-            }
-
-            // Live Firestore listener
-            if (cloudReady && db && fsMod) {
-                const docRef = fsMod.doc(db, "artifacts", appId, "public", "data", "softball_rooms", room);
-                unsubscribeRoom = fsMod.onSnapshot(docRef, (snap) => {
-                    if (snap.exists()) {
-                        isApplyingRemote = true;
-                        gameState = mergeIncomingState(snap.data());
-                        try {
-                            localStorage.setItem(localStorageKey(room), JSON.stringify(gameState));
-                        } catch (e) {}
-                        renderAll();
-                        isApplyingRemote = false;
-                    } else if (currentMode === "controller") {
-                        pushStateToCloud();
-                    }
-                }, (err) => {
-                    console.warn("Firestore snapshot error:", err);
-                });
-            }
-        }
-
-        async function pushStateToCloud() {
-            if (isApplyingRemote) return;
-            gameState.updatedAt = Date.now();
-            renderAll();
-
-            try {
-                localStorage.setItem(localStorageKey(currentRoom), JSON.stringify(gameState));
-            } catch (e) {}
-
-            if (localChannel) {
-                try {
-                    localChannel.postMessage(gameState);
-                } catch (e) {}
-            }
-
-            if (cloudReady && db && fsMod) {
-                try {
-                    const docRef = fsMod.doc(db, "artifacts", appId, "public", "data", "softball_rooms", currentRoom);
-                    await fsMod.setDoc(docRef, gameState);
-                } catch (err) {
-                    console.warn("Firestore write error:", err);
-                }
-            }
-        }
-
-        // ==================== NAVIGATION & MODES ====================
-        function enterMode(mode, roomCode) {
-            currentRoom = sanitizeRoomCode(roomCode || document.getElementById("input-room-code")?.value);
+        // ==================== VIEW & TAB SWITCHING ====================
+        function launchMode(mode, roomInput) {
             currentMode = mode;
-
+            const room = sanitizeRoomCode(roomInput || document.getElementById("input-room-code")?.value || "BOMBERS");
             document.getElementById("view-landing")?.classList.add("hidden");
             document.getElementById("view-overlay")?.classList.add("hidden");
             document.getElementById("view-controller")?.classList.add("hidden");
+
             document.body.classList.remove("overlay-transparent", "overlay-chroma");
 
             if (mode === "overlay") {
-                document.getElementById("view-overlay")?.classList.remove("hidden");
                 document.body.classList.add("overlay-transparent");
-                const lbl = document.getElementById("overlay-room-label");
-                if (lbl) lbl.textContent = currentRoom;
+                document.getElementById("view-overlay")?.classList.remove("hidden");
             } else if (mode === "controller") {
                 document.getElementById("view-controller")?.classList.remove("hidden");
-                const badge = document.getElementById("ctrl-room-badge");
-                if (badge) badge.textContent = currentRoom;
             } else {
                 document.getElementById("view-landing")?.classList.remove("hidden");
                 return;
             }
 
-            subscribeToRoom(currentRoom);
+            connectRoom(room);
+        }
+
+        function switchTab(tabName) {
+            activeTab = tabName;
+            ["game", "graphics", "roster", "field", "setup"].forEach(t => {
+                const panel = document.getElementById(`tab-${t}`);
+                if (panel) panel.classList.toggle("hidden", t !== tabName);
+            });
+            document.querySelectorAll(".ctrl-tab").forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.className = active
+                    ? "ctrl-tab py-1.5 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
+                    : "ctrl-tab py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
+            });
             renderAll();
         }
 
+        // ==================== WINDOW ACTION HANDLERS ====================
         window.returnToLanding = () => {
-            if (unsubscribeRoom) {
-                unsubscribeRoom();
-                unsubscribeRoom = null;
-            }
             currentMode = "landing";
             document.body.classList.remove("overlay-transparent", "overlay-chroma");
             document.getElementById("view-overlay")?.classList.add("hidden");
@@ -2689,9 +2688,9 @@
             document.getElementById("overlay-gear-menu")?.classList.toggle("hidden");
         };
 
-        window.setOverlayBg = (bg) => {
+        window.setOverlayBg = mode => {
             document.body.classList.remove("overlay-transparent", "overlay-chroma");
-            document.body.classList.add(bg === "chroma" ? "overlay-chroma" : "overlay-transparent");
+            document.body.classList.add(mode === "chroma" ? "overlay-chroma" : "overlay-transparent");
             document.getElementById("overlay-gear-menu")?.classList.add("hidden");
         };
 
@@ -2704,52 +2703,43 @@
             if (miniPreviewVisible) renderAll();
         };
 
-        // Modals
-        window.openModal = (id) => {
+        window.openModal = id => {
             if (id === "modal-ipad-info") {
-                const base = window.location.href.split("?")[0];
-                const url = `${base}?mode=overlay&room=${encodeURIComponent(currentRoom)}`;
+                const base = window.location.origin + window.location.pathname;
+                const fullUrl = `${base}?mode=overlay&room=${encodeURIComponent(currentRoom)}`;
                 const codeEl = document.getElementById("modal-room-code");
                 const urlEl = document.getElementById("modal-mevo-url");
                 if (codeEl) codeEl.textContent = currentRoom;
-                if (urlEl) urlEl.textContent = url;
+                if (urlEl) urlEl.textContent = fullUrl;
             }
             document.getElementById(id)?.classList.remove("hidden");
         };
 
-        window.closeModal = (id) => {
+        window.closeModal = id => {
             document.getElementById(id)?.classList.add("hidden");
         };
 
-        window.copyMevoUrl = async () => {
-            const text = document.getElementById("modal-mevo-url")?.textContent || "";
+        window.copyMevoUrl = () => {
+            const urlText = document.getElementById("modal-mevo-url")?.textContent || "";
+            const ta = document.createElement("textarea");
+            ta.value = urlText;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
             try {
-                await navigator.clipboard.writeText(text);
-                showToast("Copied Mevo Studio iPad URL!");
+                document.execCommand("copy");
+                showToast("Mevo Studio URL copied!");
             } catch (e) {
-                showToast("Select & copy the green link above");
+                showToast("Copy failed — tap URL to select");
             }
+            document.body.removeChild(ta);
         };
 
-        // Controller Tab Switching
-        function switchTab(tab) {
-            activeTab = tab;
-            ["game", "graphics", "roster", "field", "setup"].forEach(t => {
-                document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab);
-            });
-            document.querySelectorAll(".ctrl-tab").forEach(btn => {
-                const isActive = btn.getAttribute("data-tab") === tab;
-                btn.className = isActive
-                    ? "ctrl-tab py-2 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition"
-                    : "ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition";
-            });
-            renderAll();
-        }
-
-        // ==================== SCORE, INNING, BASES & CLOCK ACTIONS ====================
+        // Score, Inning, Outs, Bases
         window.adjustScore = (team, delta) => {
             gameState[team].score = Math.max(0, (Number(gameState[team].score) || 0) + delta);
-            pushStateToCloud();
+            saveState();
         };
 
         window.nextHalfInning = () => {
@@ -2761,62 +2751,58 @@
             }
             gameState.outs = 0;
             gameState.bases = { first: false, second: false, third: false };
-            pushStateToCloud();
+            saveState();
         };
 
         window.prevHalfInning = () => {
             if (gameState.half === "bot") {
                 gameState.half = "top";
-            } else if (gameState.inning > 1) {
+            } else if ((Number(gameState.inning) || 1) > 1) {
                 gameState.inning -= 1;
                 gameState.half = "bot";
             }
-            pushStateToCloud();
+            saveState();
         };
 
-        window.setOuts = (n) => {
+        window.setOuts = n => {
             gameState.outs = n;
-            pushStateToCloud();
+            saveState();
         };
 
-        window.toggleBase = (base) => {
+        window.toggleBase = base => {
             gameState.bases[base] = !gameState.bases[base];
-            pushStateToCloud();
+            saveState();
         };
 
         window.clearBases = () => {
             gameState.bases = { first: false, second: false, third: false };
-            pushStateToCloud();
+            saveState();
         };
 
+        // Game Stopwatch
         window.toggleClockRunning = () => {
-            if (gameState.clock.running) {
-                const now = Date.now();
-                gameState.clock.elapsedMs = (Number(gameState.clock.elapsedMs) || 0) + Math.max(0, now - (Number(gameState.clock.startedAt) || now));
-                gameState.clock.running = false;
-                gameState.clock.startedAt = 0;
+            const c = gameState.clock;
+            if (c.running) {
+                c.elapsedMs = (Number(c.elapsedMs) || 0) + Math.max(0, Date.now() - (Number(c.startedAt) || Date.now()));
+                c.running = false;
+                c.startedAt = 0;
             } else {
-                gameState.clock.running = true;
-                gameState.clock.startedAt = Date.now();
+                c.running = true;
+                c.startedAt = Date.now();
             }
-            pushStateToCloud();
+            saveState();
         };
 
         window.resetClock = () => {
             gameState.clock.running = false;
             gameState.clock.startedAt = 0;
             gameState.clock.elapsedMs = 0;
-            pushStateToCloud();
+            saveState();
         };
 
         window.toggleClockVisible = () => {
             gameState.clock.visible = !gameState.clock.visible;
-            pushStateToCloud();
-        };
-
-        window.toggleScorebug = () => {
-            gameState.scorebugVisible = !gameState.scorebugVisible;
-            pushStateToCloud();
+            saveState();
         };
 
         window.confirmGameReset = () => {
@@ -2831,36 +2817,53 @@
             gameState.clock.elapsedMs = 0;
             gameState.bigScoreboardVisible = false;
             gameState.activeGraphic = null;
-            if (gameState.playerCard) gameState.playerCard.visible = false;
-            if (gameState.socials) gameState.socials.visible = false;
+            gameState.batter.visible = false;
             closeModal("modal-reset-confirm");
-            pushStateToCloud();
+            saveState();
             showToast("Game reset to 0–0 Top 1st");
         };
 
-        // ==================== GRAPHICS TAB ACTIONS ====================
-        window.setImpactLogoTeam = (choice) => {
+        // Graphics Toggles
+        window.toggleScorebug = () => {
+            gameState.scorebugVisible = !gameState.scorebugVisible;
+            if (gameState.scorebugVisible) {
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+                if (gameState.playerCard) gameState.playerCard.visible = false;
+            }
+            saveState();
+        };
+
+        window.setImpactLogoTeam = choice => {
             gameState.impactLogoTeam = choice;
-            pushStateToCloud();
+            saveState();
         };
 
         window.triggerGraphic = (type, title, subtitle) => {
             const id = Date.now();
             gameState.activeGraphic = { id, type, title, subtitle };
+            saveState();
             clearTimeout(impactClearTimer);
             impactClearTimer = setTimeout(() => {
                 if (gameState.activeGraphic && gameState.activeGraphic.id === id) {
                     gameState.activeGraphic = null;
-                    pushStateToCloud();
+                    saveState();
                 }
-            }, 6050);
-            pushStateToCloud();
+            }, 6000);
         };
 
         window.hideActiveGraphic = () => {
             clearTimeout(impactClearTimer);
             gameState.activeGraphic = null;
-            pushStateToCloud();
+            saveState();
+        };
+
+        window.showBigScoreboardWithTitle = title => {
+            gameState.bigScoreboardTitle = title;
+            gameState.bigScoreboardVisible = true;
+            if (gameState.defense) gameState.defense.visible = false;
+            if (gameState.playerCard) gameState.playerCard.visible = false;
+            saveState();
         };
 
         window.toggleBigScoreboard = () => {
@@ -2869,205 +2872,94 @@
                 if (gameState.defense) gameState.defense.visible = false;
                 if (gameState.playerCard) gameState.playerCard.visible = false;
             }
-            pushStateToCloud();
-        };
-
-        window.showBigScoreboardWithTitle = (title) => {
-            gameState.bigScoreboardTitle = title;
-            gameState.bigScoreboardVisible = true;
-            if (gameState.defense) gameState.defense.visible = false;
-            if (gameState.playerCard) gameState.playerCard.visible = false;
-            pushStateToCloud();
-        };
-
-        window.toggleBatterCard = () => {
-            gameState.batter.visible = !gameState.batter.visible;
-            pushStateToCloud();
-        };
-
-        window.hideBatterCard = () => {
-            gameState.batter.visible = false;
-            pushStateToCloud();
-        };
-
-        window.pushManualBatter = () => {
-            const num = document.getElementById("input-batter-num")?.value.trim() || "";
-            const name = document.getElementById("input-batter-name")?.value.trim().toUpperCase() || "";
-            const pos = document.getElementById("input-batter-pos")?.value.trim().toUpperCase() || "";
-            if (!name) {
-                showToast("Enter a batter name first");
-                return;
-            }
-            gameState.batter = { visible: true, team: rosterTabTeam, num, name, pos, photo: "" };
-            pushStateToCloud();
+            saveState();
         };
 
         window.toggleTicker = () => {
             gameState.tickerVisible = !gameState.tickerVisible;
-            pushStateToCloud();
+            saveState();
         };
 
         window.updateTickerText = () => {
-            const val = document.getElementById("input-ticker-text")?.value.trim() || "";
+            const val = document.getElementById("input-ticker-text")?.value?.trim() || "";
             gameState.tickerText = val;
             gameState.tickerVisible = !!val;
-            pushStateToCloud();
+            saveState();
+            showToast("Top pill updated");
         };
 
         // Socials Lower Pill
         window.toggleSocials = () => {
             if (!gameState.socials) gameState.socials = defaultState().socials;
             gameState.socials.visible = !gameState.socials.visible;
-            pushStateToCloud();
+            if (gameState.socials.visible) {
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+                if (gameState.playerCard) gameState.playerCard.visible = false;
+            }
+            saveState();
         };
 
-        window.toggleSocialsPlatform = (platform) => {
+        window.toggleSocialsPlatform = platform => {
             if (!gameState.socials) gameState.socials = defaultState().socials;
             if (platform === "youtube") gameState.socials.showYoutube = !gameState.socials.showYoutube;
             if (platform === "instagram") gameState.socials.showInstagram = !gameState.socials.showInstagram;
-            pushStateToCloud();
+            saveState();
         };
 
-        window.saveSocials = (showOnAir) => {
+        window.saveSocials = showNow => {
             if (!gameState.socials) gameState.socials = defaultState().socials;
-            gameState.socials.youtube = document.getElementById("input-socials-yt")?.value.trim() || "";
-            gameState.socials.instagram = document.getElementById("input-socials-ig")?.value.trim() || "";
-            if (showOnAir) gameState.socials.visible = true;
-            pushStateToCloud();
-            showToast(showOnAir ? "Socials pill live!" : "Socials handles saved");
-        };
-
-        // Player Profile Card
-        window.togglePlayerCard = () => {
-            if (!gameState.playerCard) gameState.playerCard = defaultState().playerCard;
-            gameState.playerCard.visible = !gameState.playerCard.visible;
-            if (gameState.playerCard.visible) {
+            gameState.socials.youtube = document.getElementById("input-socials-yt")?.value?.trim() || "";
+            gameState.socials.instagram = document.getElementById("input-socials-ig")?.value?.trim() || "";
+            if (showNow) {
+                gameState.socials.visible = true;
                 gameState.bigScoreboardVisible = false;
                 if (gameState.defense) gameState.defense.visible = false;
+                if (gameState.playerCard) gameState.playerCard.visible = false;
             }
-            pushStateToCloud();
+            saveState();
+            showToast(showNow ? "Socials pill live!" : "Social handles saved");
         };
 
-        window.setPlayerCardTheme = (theme) => {
-            if (!gameState.playerCard) gameState.playerCard = defaultState().playerCard;
-            gameState.playerCard.theme = theme;
-            pushStateToCloud();
+        // Now Batting & Roster
+        window.toggleBatterCard = () => {
+            gameState.batter.visible = !gameState.batter.visible;
+            if (gameState.batter.visible) {
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+                if (gameState.playerCard) gameState.playerCard.visible = false;
+            }
+            saveState();
         };
 
-        window.loadRosterIntoPlayerCard = (ref) => {
-            if (!ref) return;
-            const [team, idxStr] = ref.split(":");
-            const p = gameState.rosters[team]?.[Number(idxStr)];
-            if (!p) return;
-            const saved = p.profile || {};
-            const teamName = team === "away" ? gameState.away.name : gameState.home.name;
-            gameState.playerCard = {
-                ...gameState.playerCard,
-                rosterRef: ref,
-                name: saved.name || p.name || "PLAYER",
-                photo: saved.photo !== undefined ? saved.photo : (p.photo || ""),
-                dropline: saved.dropline || `${teamName} 14U`,
-                stats: saved.stats || [
-                    { label: "AVG", value: ".000" },
-                    { label: "HR", value: "0" },
-                    { label: "RBI", value: "0" }
-                ],
-                bullets: saved.bullets || [
-                    `NUMBER: #${p.num || "-"}`,
-                    `POSITION: ${p.pos || "UTL"}`,
-                    "BATS / THROWS: R / R",
-                    ""
-                ]
+        window.hideBatterCard = () => {
+            gameState.batter.visible = false;
+            saveState();
+        };
+
+        window.pushManualBatter = () => {
+            const num = document.getElementById("input-batter-num")?.value?.trim() || "";
+            const name = document.getElementById("input-batter-name")?.value?.trim() || "";
+            const pos = document.getElementById("input-batter-pos")?.value?.trim() || "";
+            if (!name) {
+                showToast("Enter a batter name first");
+                return;
+            }
+            gameState.batter = {
+                visible: true,
+                team: rosterTabTeam,
+                num,
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
+                photo: ""
             };
-            pushStateToCloud();
-        };
-
-        window.openPlayerCardForRoster = (idx) => {
-            window.loadRosterIntoPlayerCard(`${rosterTabTeam}:${idx}`);
-            gameState.playerCard.visible = true;
             gameState.bigScoreboardVisible = false;
             if (gameState.defense) gameState.defense.visible = false;
-            pushStateToCloud();
+            if (gameState.playerCard) gameState.playerCard.visible = false;
+            saveState();
         };
 
-        window.selectPlayerCardGalleryIndex = (idx) => {
-            const photos = getAllUploadedPhotosForGallery();
-            if (photos[idx]) {
-                gameState.playerCard.photo = photos[idx].src;
-                pushStateToCloud();
-            }
-        };
-
-        window.selectPlayerCardPhoto = (src) => {
-            gameState.playerCard.photo = src;
-            pushStateToCloud();
-        };
-
-        window.handlePlayerCardPhotoUpload = async (ev) => {
-            const file = ev.target.files?.[0];
-            if (!file) return;
-            try {
-                const dataUrl = await compressImageFile(file, 320, 0.84, false);
-                gameState.playerCard.photo = dataUrl;
-                pushStateToCloud();
-                showToast("Profile photo updated!");
-            } catch (e) {
-                showToast("Could not load photo");
-            }
-            ev.target.value = "";
-        };
-
-        window.savePlayerCardEdits = (showOnAir) => {
-            const pc = gameState.playerCard || defaultState().playerCard;
-            pc.name = (document.getElementById("input-pc-name")?.value.trim() || "PLAYER").toUpperCase();
-            pc.dropline = (document.getElementById("input-pc-dropline")?.value.trim() || "LADY BOMBERS 14U").toUpperCase();
-            pc.stats = [
-                {
-                    label: (document.getElementById("input-pc-s1-lbl")?.value.trim() || "AVG").toUpperCase(),
-                    value: document.getElementById("input-pc-s1-val")?.value.trim() || "-"
-                },
-                {
-                    label: (document.getElementById("input-pc-s2-lbl")?.value.trim() || "HR").toUpperCase(),
-                    value: document.getElementById("input-pc-s2-val")?.value.trim() || "-"
-                },
-                {
-                    label: (document.getElementById("input-pc-s3-lbl")?.value.trim() || "RBI").toUpperCase(),
-                    value: document.getElementById("input-pc-s3-val")?.value.trim() || "-"
-                }
-            ];
-            pc.bullets = [
-                (document.getElementById("input-pc-b1")?.value.trim() || "").toUpperCase(),
-                (document.getElementById("input-pc-b2")?.value.trim() || "").toUpperCase(),
-                (document.getElementById("input-pc-b3")?.value.trim() || "").toUpperCase(),
-                (document.getElementById("input-pc-b4")?.value.trim() || "").toUpperCase()
-            ];
-
-            // Save custom profile back onto the linked roster player
-            if (pc.rosterRef) {
-                const [team, idxStr] = pc.rosterRef.split(":");
-                const p = gameState.rosters[team]?.[Number(idxStr)];
-                if (p) {
-                    p.profile = {
-                        name: pc.name,
-                        photo: pc.photo,
-                        dropline: pc.dropline,
-                        stats: pc.stats,
-                        bullets: pc.bullets
-                    };
-                }
-            }
-
-            if (showOnAir) {
-                pc.visible = true;
-                gameState.bigScoreboardVisible = false;
-                if (gameState.defense) gameState.defense.visible = false;
-            }
-            pushStateToCloud();
-            showToast(showOnAir ? "Profile Card On Air!" : "Profile Info Saved!");
-        };
-
-        // ==================== ROSTER TAB ACTIONS ====================
-        window.setRosterTabTeam = (team) => {
+        window.setRosterTabTeam = team => {
             rosterTabTeam = team;
             renderAll();
         };
@@ -3077,8 +2969,9 @@
             renderRosterUI();
         };
 
-        window.putRosterPlayerUp = (idx) => {
-            const p = gameState.rosters[rosterTabTeam]?.[idx];
+        window.putRosterPlayerOnAir = idx => {
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            const p = list[idx];
             if (!p) return;
             gameState.batterIndex[rosterTabTeam] = idx;
             gameState.batter = {
@@ -3089,58 +2982,54 @@
                 pos: p.pos || "",
                 photo: p.photo || ""
             };
-            pushStateToCloud();
+            gameState.bigScoreboardVisible = false;
+            if (gameState.defense) gameState.defense.visible = false;
+            if (gameState.playerCard) gameState.playerCard.visible = false;
+            saveState();
         };
 
         window.advanceNextBatter = () => {
-            const roster = gameState.rosters[rosterTabTeam] || [];
-            if (!roster.length) {
-                showToast("Add players to the roster first");
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            const activeIndices = list.map((p, idx) => (!p.skipped ? idx : -1)).filter(idx => idx !== -1);
+            if (!activeIndices.length) {
+                showToast("No active batters in lineup");
                 return;
             }
-            const total = roster.length;
-            let start = Number(gameState.batterIndex[rosterTabTeam]);
-            if (isNaN(start)) start = -1;
-
-            for (let step = 1; step <= total; step++) {
-                const candidateIdx = (start + step) % total;
-                if (!roster[candidateIdx].skipped) {
-                    window.putRosterPlayerUp(candidateIdx);
-                    return;
-                }
-            }
-            showToast("All batters are currently skipped");
+            const curr = gameState.batterIndex?.[rosterTabTeam] ?? -1;
+            let nextIdx = activeIndices.find(idx => idx > curr);
+            if (nextIdx === undefined) nextIdx = activeIndices[0];
+            window.putRosterPlayerOnAir(nextIdx);
         };
 
-        window.toggleSkipBatter = (idx) => {
-            const p = gameState.rosters[rosterTabTeam]?.[idx];
-            if (!p) return;
-            p.skipped = !p.skipped;
-            pushStateToCloud();
+        window.toggleSkipRosterPlayer = idx => {
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            if (!list[idx]) return;
+            list[idx].skipped = !list[idx].skipped;
+            saveState();
         };
 
-        window.updateRosterField = (idx, field, val) => {
-            const p = gameState.rosters[rosterTabTeam]?.[idx];
-            if (!p) return;
-            p[field] = field === "num" ? val.trim() : val.trim().toUpperCase();
-            pushStateToCloud();
+        window.updateRosterPlayerField = (idx, field, val) => {
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            if (!list[idx]) return;
+            list[idx][field] = field === "num" ? val.trim() : val.trim().toUpperCase();
+            saveState();
         };
 
         window.moveRosterPlayer = (idx, dir) => {
-            const list = gameState.rosters[rosterTabTeam];
+            const list = gameState.rosters?.[rosterTabTeam] || [];
             const target = idx + dir;
-            if (!list || target < 0 || target >= list.length) return;
-            const [item] = list.splice(idx, 1);
-            list.splice(target, 0, item);
-            pushStateToCloud();
+            if (target < 0 || target >= list.length) return;
+            [list[idx], list[target]] = [list[target], list[idx]];
+            saveState();
         };
 
-        window.deleteRosterPlayer = (idx) => {
-            gameState.rosters[rosterTabTeam].splice(idx, 1);
-            pushStateToCloud();
+        window.deleteRosterPlayer = idx => {
+            const list = gameState.rosters?.[rosterTabTeam] || [];
+            list.splice(idx, 1);
+            saveState();
         };
 
-        window.handleNewPlayerPhotoSelect = async (ev) => {
+        window.handleNewPlayerPhotoSelect = async ev => {
             const file = ev.target.files?.[0];
             if (!file) return;
             try {
@@ -3153,262 +3042,373 @@
         };
 
         window.addRosterPlayer = () => {
-            const numEl = document.getElementById("input-new-num");
-            const nameEl = document.getElementById("input-new-name");
-            const posEl = document.getElementById("input-new-pos");
-            const name = nameEl?.value.trim().toUpperCase() || "";
+            const num = document.getElementById("input-new-num")?.value?.trim() || "";
+            const name = document.getElementById("input-new-name")?.value?.trim() || "";
+            const pos = document.getElementById("input-new-pos")?.value?.trim() || "";
             if (!name) {
                 showToast("Enter a player name");
                 return;
             }
             gameState.rosters[rosterTabTeam].push({
-                id: `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-                num: numEl?.value.trim() || "",
-                name,
-                pos: posEl?.value.trim().toUpperCase() || "",
+                id: `p_${Date.now()}`,
+                num,
+                name: name.toUpperCase(),
+                pos: pos.toUpperCase(),
                 photo: pendingNewPlayerPhoto || "",
                 skipped: false
             });
-            if (numEl) numEl.value = "";
-            if (nameEl) nameEl.value = "";
-            if (posEl) posEl.value = "";
             pendingNewPlayerPhoto = "";
-            const lbl = document.getElementById("new-player-photo-label");
-            if (lbl) lbl.textContent = "📷 Choose Photo";
-            const fileInput = document.getElementById("input-new-photo");
-            if (fileInput) fileInput.value = "";
-            pushStateToCloud();
-            showToast(`Added ${name}`);
+            if (document.getElementById("input-new-num")) document.getElementById("input-new-num").value = "";
+            if (document.getElementById("input-new-name")) document.getElementById("input-new-name").value = "";
+            if (document.getElementById("input-new-pos")) document.getElementById("input-new-pos").value = "";
+            if (document.getElementById("input-new-photo")) document.getElementById("input-new-photo").value = "";
+            if (document.getElementById("new-player-photo-label")) document.getElementById("new-player-photo-label").textContent = "📷 Choose Photo";
+            saveState();
+            showToast("Player added to lineup");
         };
 
-        window.triggerExistingPlayerPhoto = (idx) => {
+        window.importBulkRoster = replace => {
+            const raw = document.getElementById("input-bulk-roster")?.value || "";
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (!lines.length) {
+                showToast("Paste players first");
+                return;
+            }
+            const parsed = lines.map((line, idx) => {
+                const parts = line.split(/[,\t]+/).map(s => s.trim());
+                if (parts.length >= 2) {
+                    return {
+                        id: `bp_${Date.now()}_${idx}`,
+                        num: parts[0].replace(/^#/, ""),
+                        name: (parts[1] || "").toUpperCase(),
+                        pos: (parts[2] || "").toUpperCase(),
+                        photo: "",
+                        skipped: false
+                    };
+                }
+                return {
+                    id: `bp_${Date.now()}_${idx}`,
+                    num: "",
+                    name: line.toUpperCase(),
+                    pos: "",
+                    photo: "",
+                    skipped: false
+                };
+            });
+            gameState.rosters[rosterTabTeam] = replace ? parsed : [...gameState.rosters[rosterTabTeam], ...parsed];
+            if (document.getElementById("input-bulk-roster")) document.getElementById("input-bulk-roster").value = "";
+            saveState();
+            showToast(`Imported ${parsed.length} players`);
+        };
+
+        window.triggerExistingPlayerPhoto = idx => {
             photoUploadTargetIndex = idx;
             document.getElementById("input-existing-player-photo")?.click();
         };
 
-        window.handleExistingPlayerPhotoSelect = async (ev) => {
+        window.handleExistingPlayerPhotoSelect = async ev => {
             const file = ev.target.files?.[0];
+            ev.target.value = "";
             if (!file || photoUploadTargetIndex < 0) return;
             try {
                 const dataUrl = await compressImageFile(file, 240, 0.82, false);
-                const p = gameState.rosters[rosterTabTeam]?.[photoUploadTargetIndex];
-                if (p) {
-                    p.photo = dataUrl;
-                    pushStateToCloud();
-                    showToast(`Updated photo for ${p.name}`);
+                const list = gameState.rosters?.[rosterTabTeam] || [];
+                if (list[photoUploadTargetIndex]) {
+                    list[photoUploadTargetIndex].photo = dataUrl;
+                    saveState();
+                    showToast("Player photo updated");
                 }
             } catch (e) {
-                showToast("Could not load photo");
+                showToast("Could not process photo");
             }
-            ev.target.value = "";
             photoUploadTargetIndex = -1;
         };
 
-        window.importBulkRoster = (replace) => {
-            const box = document.getElementById("input-bulk-roster");
-            const raw = box?.value.trim() || "";
-            if (!raw) return;
-            const parsed = raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map((line, i) => {
-                const parts = line.split(",").map(s => s.trim());
-                let num = "", name = "", pos = "";
-                if (parts.length >= 2) {
-                    num = parts[0].replace(/^#/, "");
-                    name = parts[1].toUpperCase();
-                    pos = (parts[2] || "").toUpperCase();
-                } else {
-                    name = parts[0].toUpperCase();
-                }
-                return {
-                    id: `p_${Date.now()}_${i}`,
-                    num,
-                    name,
-                    pos,
-                    photo: "",
-                    skipped: false
-                };
-            }).filter(p => p.name);
-
-            if (replace) {
-                gameState.rosters[rosterTabTeam] = parsed;
-                gameState.batterIndex[rosterTabTeam] = -1;
-            } else {
-                gameState.rosters[rosterTabTeam].push(...parsed);
+        // Player Profile Card
+        window.togglePlayerCard = () => {
+            if (!gameState.playerCard) gameState.playerCard = defaultState().playerCard;
+            gameState.playerCard.visible = !gameState.playerCard.visible;
+            if (gameState.playerCard.visible) {
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
             }
-            if (box) box.value = "";
-            pushStateToCloud();
-            showToast(`Imported ${parsed.length} players`);
+            saveState();
         };
 
-        // ==================== STARTING FIELD TAB ACTIONS ====================
+        window.setPlayerCardTheme = theme => {
+            gameState.playerCard.theme = theme;
+            saveState();
+        };
+
+        window.loadRosterIntoPlayerCard = ref => {
+            if (!ref || !ref.includes(":")) return;
+            const [team, idxStr] = ref.split(":");
+            const p = (gameState.rosters?.[team] || [])[Number(idxStr)];
+            if (!p) return;
+            const teamName = team === "away" ? gameState.away.name : gameState.home.name;
+            const saved = p.profile || {};
+            gameState.playerCard = {
+                ...gameState.playerCard,
+                rosterRef: ref,
+                name: saved.name || p.name || "PLAYER",
+                photo: saved.photo !== undefined ? saved.photo : (p.photo || ""),
+                dropline: saved.dropline || `${teamName}${p.num ? ` • #${p.num}` : ""}`,
+                stats: Array.isArray(saved.stats) && saved.stats.length === 3
+                    ? saved.stats
+                    : [
+                        { label: "AVG", value: ".000" },
+                        { label: "HR", value: "0" },
+                        { label: "RBI", value: "0" }
+                    ],
+                bullets: Array.isArray(saved.bullets)
+                    ? saved.bullets
+                    : [
+                        p.pos ? `POSITION: ${p.pos}` : "",
+                        p.num ? `JERSEY NUMBER: #${p.num}` : "",
+                        "",
+                        ""
+                    ]
+            };
+            saveState();
+        };
+
+        window.openPlayerCardForRoster = (team, idx) => {
+            window.loadRosterIntoPlayerCard(`${team}:${idx}`);
+            gameState.playerCard.visible = true;
+            gameState.bigScoreboardVisible = false;
+            if (gameState.defense) gameState.defense.visible = false;
+            saveState();
+            showToast("Player profile live!");
+        };
+
+        window.selectPlayerCardPhoto = src => {
+            gameState.playerCard.photo = src || "";
+            saveState();
+        };
+
+        window.selectGalleryPhotoByIndex = idx => {
+            const photos = getAllUploadedPhotosForGallery();
+            if (photos[idx]) {
+                gameState.playerCard.photo = photos[idx].src;
+                saveState();
+            }
+        };
+
+        window.handlePlayerCardPhotoUpload = async ev => {
+            const file = ev.target.files?.[0];
+            ev.target.value = "";
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 300, 0.84, false);
+                gameState.playerCard.photo = dataUrl;
+                saveState();
+                showToast("Profile photo updated");
+            } catch (e) {
+                showToast("Could not upload photo");
+            }
+        };
+
+        window.savePlayerCardEdits = showNow => {
+            const val = id => document.getElementById(id)?.value?.trim() || "";
+            const updated = {
+                ...gameState.playerCard,
+                name: (val("input-pc-name") || "PLAYER").toUpperCase(),
+                dropline: (val("input-pc-dropline") || "LADY BOMBERS 14U").toUpperCase(),
+                stats: [
+                    { label: val("input-pc-s1-lbl").toUpperCase(), value: val("input-pc-s1-val") },
+                    { label: val("input-pc-s2-lbl").toUpperCase(), value: val("input-pc-s2-val") },
+                    { label: val("input-pc-s3-lbl").toUpperCase(), value: val("input-pc-s3-val") }
+                ],
+                bullets: [
+                    val("input-pc-b1").toUpperCase(),
+                    val("input-pc-b2").toUpperCase(),
+                    val("input-pc-b3").toUpperCase(),
+                    val("input-pc-b4").toUpperCase()
+                ]
+            };
+            if (showNow) {
+                updated.visible = true;
+                gameState.bigScoreboardVisible = false;
+                if (gameState.defense) gameState.defense.visible = false;
+            }
+            gameState.playerCard = updated;
+
+            // Also persist stats & bio back onto the linked roster player
+            if (updated.rosterRef && updated.rosterRef.includes(":")) {
+                const [team, idxStr] = updated.rosterRef.split(":");
+                const p = (gameState.rosters?.[team] || [])[Number(idxStr)];
+                if (p) {
+                    p.profile = {
+                        name: updated.name,
+                        photo: updated.photo,
+                        dropline: updated.dropline,
+                        stats: updated.stats,
+                        bullets: updated.bullets
+                    };
+                }
+            }
+            saveState();
+            showToast(showNow ? "Profile card live!" : "Profile saved");
+        };
+
+        // Starting Field Lineup
         window.toggleDefenseVisible = () => {
             gameState.defense.visible = !gameState.defense.visible;
             if (gameState.defense.visible) {
                 gameState.bigScoreboardVisible = false;
                 if (gameState.playerCard) gameState.playerCard.visible = false;
             }
-            pushStateToCloud();
+            saveState();
         };
 
         window.updateDefenseHeader = () => {
-            gameState.defense.title = document.getElementById("input-defense-title")?.value.trim() || "";
-            gameState.defense.subtitle = document.getElementById("input-defense-subtitle")?.value.trim().toUpperCase() || "STARTING LINEUP";
-            pushStateToCloud();
+            gameState.defense.title = document.getElementById("input-defense-title")?.value?.trim() || "";
+            gameState.defense.subtitle = document.getElementById("input-defense-subtitle")?.value?.trim() || "";
+            saveState();
         };
 
-        window.setDefenseTheme = (theme) => {
+        window.setDefenseTheme = theme => {
             gameState.defense.theme = theme;
-            pushStateToCloud();
+            saveState();
         };
 
-        window.setDefenseTeam = (team) => {
+        window.setDefenseTeam = team => {
             gameState.defense.team = team;
-            pushStateToCloud();
+            saveState();
         };
 
         window.autoFillDefenseFromRoster = () => {
             const team = gameState.defense.team || "home";
-            const roster = gameState.rosters[team] || [];
-            // Prioritize active (non-skipped) players first
-            const sorted = [...roster.filter(p => !p.skipped), ...roster.filter(p => p.skipped)];
-            const fallbackKeys = ["P", "C", "1B", "2B", "SS", "3B", "LF", "CF", "RF"];
-            const usedCoords = new Set();
+            const roster = gameState.rosters?.[team] || [];
+            const prioritized = [...roster.filter(p => !p.skipped), ...roster.filter(p => p.skipped)];
+            const fallbackKeys = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
+            const usedPos = new Set();
             const placed = [];
 
-            sorted.slice(0, 9).forEach((p, idx) => {
-                const posUpper = String(p.pos || "").toUpperCase().split(/[\/\s]/)[0];
-                let slotKey = DEFENSE_POS_COORDS[posUpper] && !usedCoords.has(posUpper)
-                    ? posUpper
-                    : fallbackKeys.find(k => !usedCoords.has(k)) || fallbackKeys[idx % 9];
-                usedCoords.add(slotKey);
-                const coords = DEFENSE_POS_COORDS[slotKey] || { x: 50, y: 50 };
+            prioritized.slice(0, 9).forEach((p, idx) => {
+                let posKey = (p.pos || "").toUpperCase().split(/[\/\s]+/)[0];
+                if (!DEFENSE_POS_COORDS[posKey] || usedPos.has(posKey)) {
+                    posKey = fallbackKeys.find(k => !usedPos.has(k)) || fallbackKeys[idx % 9];
+                }
+                usedPos.add(posKey);
+                const coords = DEFENSE_POS_COORDS[posKey] || { x: 50, y: 50 };
                 placed.push({
-                    id: p.id,
+                    id: `def_${Date.now()}_${idx}`,
                     num: p.num || "",
                     name: p.name || "PLAYER",
-                    pos: p.pos || slotKey,
+                    pos: posKey,
                     x: coords.x,
                     y: coords.y
                 });
             });
-
             gameState.defense.players = placed;
-            pushStateToCloud();
+            saveState();
             showToast(`Placed ${placed.length} players on field`);
         };
 
         window.clearDefenseField = () => {
             gameState.defense.players = [];
-            pushStateToCloud();
+            saveState();
         };
 
-        window.removeDefensePlayer = (id) => {
-            gameState.defense.players = (gameState.defense.players || []).filter(p => p.id !== id);
-            pushStateToCloud();
-        };
-
-        window.toggleBenchPlayerOnField = (idx) => {
-            const team = gameState.defense.team || "home";
-            const p = gameState.rosters[team]?.[idx];
+        window.addPlayerToDefense = (team, idx) => {
+            const p = (gameState.rosters?.[team] || [])[idx];
             if (!p) return;
-            const exists = (gameState.defense.players || []).findIndex(fp => fp.id === p.id);
-            if (exists >= 0) {
-                gameState.defense.players.splice(exists, 1);
-            } else {
-                const posUpper = String(p.pos || "").toUpperCase().split(/[\/\s]/)[0];
-                const coords = DEFENSE_POS_COORDS[posUpper] || { x: 50, y: 50 };
-                gameState.defense.players.push({
-                    id: p.id,
-                    num: p.num || "",
-                    name: p.name || "PLAYER",
-                    pos: p.pos || "",
-                    x: coords.x,
-                    y: coords.y
-                });
-            }
-            pushStateToCloud();
+            const posKey = (p.pos || "").toUpperCase().split(/[\/\s]+/)[0];
+            const coords = DEFENSE_POS_COORDS[posKey] || { x: 50, y: 50 };
+            gameState.defense.players.push({
+                id: `def_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                num: p.num || "",
+                name: p.name || "PLAYER",
+                pos: p.pos || "",
+                x: coords.x,
+                y: coords.y
+            });
+            saveState();
         };
 
-        // ==================== SETUP TAB ACTIONS ====================
+        window.removePlayerFromDefense = pid => {
+            gameState.defense.players = (gameState.defense.players || []).filter(p => p.id !== pid);
+            saveState();
+        };
+
+        // Teams, Logos & Pinpoint Layout
         window.setTeamColor = (team, hex) => {
             gameState[team].color = hex;
-            pushStateToCloud();
+            saveState();
         };
 
         window.saveTeamNames = () => {
-            const away = document.getElementById("input-away-name")?.value.trim().toUpperCase() || "VISITORS";
-            const home = document.getElementById("input-home-name")?.value.trim().toUpperCase() || "LADY BOMBERS";
-            gameState.away.name = away;
-            gameState.home.name = home;
-            pushStateToCloud();
-            showToast("Team names saved!");
+            const awayName = document.getElementById("input-away-name")?.value?.trim();
+            const homeName = document.getElementById("input-home-name")?.value?.trim();
+            if (awayName) gameState.away.name = awayName.toUpperCase();
+            if (homeName) gameState.home.name = homeName.toUpperCase();
+            saveState();
+            showToast("Team names saved");
         };
 
-        window.handleLogoUpload = async (ev, target) => {
+        window.handleLogoUpload = async (ev, slot) => {
             const file = ev.target.files?.[0];
+            ev.target.value = "";
             if (!file) return;
             try {
                 const dataUrl = await compressImageFile(file, 260, 0.9, true);
-                if (target === "corner") {
+                if (slot === "corner") {
                     gameState.cornerLogo = dataUrl;
                 } else {
-                    gameState[target].logo = dataUrl;
+                    gameState[slot].logo = dataUrl;
                 }
-                pushStateToCloud();
-                showToast("Logo uploaded!");
+                saveState();
+                showToast("Logo uploaded");
             } catch (e) {
                 showToast("Could not load logo");
             }
-            ev.target.value = "";
         };
 
-        window.clearLogo = (target) => {
-            if (target === "corner") {
+        window.clearLogo = slot => {
+            if (slot === "corner") {
                 gameState.cornerLogo = "";
             } else {
-                gameState[target].logo = "";
+                gameState[slot].logo = "";
             }
-            pushStateToCloud();
+            saveState();
         };
 
-        // Pinpoint Layout Controls
-        window.selectLayoutGraphic = (key) => {
+        window.selectLayoutGraphic = key => {
             selectedLayoutKey = key;
-            renderLayoutControlsUI();
+            renderLayoutUI();
         };
 
-        window.updateLayoutSlider = (prop, val) => {
+        window.updateLayoutSlider = (prop, value) => {
             if (!gameState.layout[selectedLayoutKey]) {
-                gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
+                gameState.layout[selectedLayoutKey] = { x: 50, y: 50, scale: 1 };
             }
-            gameState.layout[selectedLayoutKey][prop] = Number(val);
-            pushStateToCloud();
+            gameState.layout[selectedLayoutKey][prop] = Number(value);
+            saveState();
         };
 
         window.nudgeLayout = (prop, delta) => {
-            if (!gameState.layout[selectedLayoutKey]) {
-                gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
-            }
-            const cur = Number(gameState.layout[selectedLayoutKey][prop]) || 0;
+            const obj = gameState.layout[selectedLayoutKey] || { x: 50, y: 50, scale: 1 };
             if (prop === "scale") {
-                gameState.layout[selectedLayoutKey].scale = Math.max(0.25, Math.min(1.8, Math.round((cur + delta) * 100) / 100));
+                obj.scale = Math.round(Math.max(0.25, Math.min(1.8, (obj.scale || 1) + delta)) * 100) / 100;
             } else {
-                gameState.layout[selectedLayoutKey][prop] = Math.max(0, Math.min(100, Math.round(cur + delta)));
+                obj[prop] = Math.max(0, Math.min(100, Math.round((obj[prop] || 0) + delta)));
             }
-            pushStateToCloud();
+            gameState.layout[selectedLayoutKey] = obj;
+            saveState();
         };
 
         window.snapLayout = (x, y) => {
-            if (!gameState.layout[selectedLayoutKey]) {
-                gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
-            }
-            gameState.layout[selectedLayoutKey].x = x;
-            gameState.layout[selectedLayoutKey].y = y;
-            pushStateToCloud();
+            const obj = gameState.layout[selectedLayoutKey] || { x: 50, y: 50, scale: 1 };
+            obj.x = x;
+            obj.y = y;
+            gameState.layout[selectedLayoutKey] = obj;
+            saveState();
         };
 
         window.resetSelectedLayout = () => {
-            gameState.layout[selectedLayoutKey] = { ...defaultLayout()[selectedLayoutKey] };
-            pushStateToCloud();
+            gameState.layout[selectedLayoutKey] = defaultLayout()[selectedLayoutKey];
+            saveState();
             showToast("Position & size reset");
         };
 
@@ -3422,35 +3422,40 @@
             else if (selectedLayoutKey === "playerCard") window.togglePlayerCard();
             else if (selectedLayoutKey === "impact") {
                 if (gameState.activeGraphic) window.hideActiveGraphic();
-                else window.triggerGraphic("homerun", "HOME RUN!", "OUT OF THE PARK");
-            } else {
-                showToast("Bombers Logo is always visible on screen");
+                else window.triggerGraphic("homerun", "HOME RUN!", "PREVIEW POSITION");
             }
         };
 
-        // ==================== INITIALIZATION & EVENT WIRING ====================
-        document.getElementById("btn-launch-controller")?.addEventListener("click", () => {
-            enterMode("controller");
-        });
-
-        document.getElementById("btn-launch-overlay")?.addEventListener("click", () => {
-            enterMode("overlay");
-        });
+        // ==================== INITIALIZATION & EVENT LISTENERS ====================
+        document.getElementById("btn-launch-controller")?.addEventListener("click", () => launchMode("controller"));
+        document.getElementById("btn-launch-overlay")?.addEventListener("click", () => launchMode("overlay"));
 
         document.querySelectorAll(".ctrl-tab").forEach(btn => {
-            btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
         });
 
-        // Auto-launch if URL has ?mode=overlay&room=... or ?mode=controller&room=...
-        const urlParams = new URLSearchParams(window.location.search);
-        const paramRoom = urlParams.get("room");
-        const paramMode = urlParams.get("mode");
-        if (paramRoom) {
-            const roomInput = document.getElementById("input-room-code");
-            if (roomInput) roomInput.value = sanitizeRoomCode(paramRoom);
+        // 1-Second Live Stopwatch Ticker (Zero-Flash In-Place DOM Update)
+        setInterval(() => {
+            if (!gameState.clock?.running) return;
+            const formatted = formatElapsedClock(gameState.clock);
+            const ctrlClock = document.getElementById("ctrl-clock-display");
+            if (ctrlClock) ctrlClock.textContent = formatted;
+            document.querySelectorAll("[data-sb-clock]").forEach(node => {
+                node.textContent = formatted;
+            });
+        }, 500);
+
+        // Auto-Launch via URL Query Parameters (?mode=overlay&room=BOMBERS or ?mode=controller&room=BOMBERS)
+        const params = new URLSearchParams(window.location.search);
+        const urlRoom = params.get("room");
+        const urlMode = params.get("mode");
+        if (urlRoom) {
+            const roomInp = document.getElementById("input-room-code");
+            if (roomInp) roomInp.value = sanitizeRoomCode(urlRoom);
+            currentRoom = sanitizeRoomCode(urlRoom);
         }
-        if (paramMode === "overlay" || paramMode === "controller") {
-            enterMode(paramMode, paramRoom || "BOMBERS");
+        if (urlMode === "overlay" || urlMode === "controller") {
+            launchMode(urlMode, currentRoom);
         }
 
         // Start Cloud Sync immediately in the background
