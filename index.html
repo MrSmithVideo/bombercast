@@ -469,17 +469,17 @@
                         class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         🔥 STRIKEOUT
                     </button>
-                    <button type="button" onclick="triggerGraphic('grandslam', 'GRAND SLAM!', 'BASES CLEARED')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
-                        💥 GRAND SLAM
+                    <button type="button" onclick="triggerGraphic('walk', 'BASE ON BALLS', 'TAKE YOUR BASE')"
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
+                        BASE ON BALLS
                     </button>
                     <button type="button" onclick="triggerGraphic('doubleplay', 'DOUBLE PLAY!', 'TWO FOR ONE')"
                         class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         ⚡ DBL PLAY
                     </button>
-                    <button type="button" onclick="triggerGraphic('rbi', 'RBI HIT!', 'RUN SCORES')"
+                    <button type="button" onclick="triggerGraphic('rbi', 'RBI', 'RUN SCORES')"
                         class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
-                        🥎 RBI HIT
+                        🥎 RBI
                     </button>
                     <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
                         class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-none whitespace-nowrap">
@@ -1788,7 +1788,7 @@
             const palettes = {
                 homerun: "from-red-600 via-orange-600 to-red-700 border-amber-300",
                 strikeout: "from-[#0038A8] via-indigo-700 to-slate-900 border-blue-300",
-                grandslam: "from-amber-500 via-red-600 to-red-800 border-yellow-300",
+                walk: "from-amber-500 via-amber-600 to-orange-600 border-yellow-300",
                 doubleplay: "from-emerald-600 via-teal-700 to-slate-900 border-emerald-300",
                 rbi: "from-blue-600 via-cyan-600 to-blue-800 border-cyan-200",
                 pitching: "from-slate-800 via-slate-900 to-black border-slate-400",
@@ -1805,15 +1805,20 @@
                 logoEl = `<img src="${state.away.logo}" class="w-20 h-20 object-contain drop-shadow-lg shrink-0" />`;
             }
 
+            const titleStr = String(g.title || "BIG PLAY!");
+            const titleSizeClass = titleStr.length > 13 ? "text-5xl" : "text-6xl";
+            const subStr = String(g.subtitle || "");
+            const subTrackingClass = subStr.length > 20 ? "text-lg tracking-[0.16em]" : "text-xl tracking-[0.24em]";
+
             return `
-                <div class="anim-impact relative overflow-hidden sheen-overlay px-8 py-4 rounded-2xl bg-gradient-to-r ${grad} border-4 shadow-2xl flex items-center gap-5">
+                <div class="anim-impact relative overflow-hidden sheen-overlay w-[520px] h-[124px] px-7 rounded-2xl bg-gradient-to-r ${grad} border-4 shadow-2xl flex items-center justify-center gap-5">
                     ${logoEl}
-                    <div class="text-center">
-                        <div class="font-broadcast text-6xl font-extrabold italic uppercase tracking-wider text-white drop-shadow leading-none">
-                            ${escapeHTML(g.title || "BIG PLAY!")}
+                    <div class="text-center min-w-0">
+                        <div class="font-broadcast ${titleSizeClass} font-extrabold italic uppercase tracking-wider text-white drop-shadow leading-none whitespace-nowrap">
+                            ${escapeHTML(titleStr)}
                         </div>
-                        <div class="font-broadcast text-xl font-bold uppercase tracking-[0.26em] text-white/90 mt-1">
-                            ${escapeHTML(g.subtitle || "")}
+                        <div class="font-broadcast ${subTrackingClass} font-bold uppercase text-white/90 mt-1 whitespace-nowrap">
+                            ${escapeHTML(subStr)}
                         </div>
                     </div>
                 </div>
