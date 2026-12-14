@@ -1550,31 +1550,62 @@
             return buildFastpitchFieldSVG();
         }
 
+        function getRosterPlayerPhoto(p) {
+            if (!p) return "";
+            return p.photo || p.profile?.photo || "";
+        }
+
         function resolveDefensePlayerPhoto(state, defPlayer) {
             if (!defPlayer) return "";
             if (defPlayer.photo) return defPlayer.photo;
-            const defTeam = state.defense?.team || "home";
-            const rostersToCheck = [
-                state.rosters?.[defTeam] || [],
-                state.rosters?.[defTeam === "home" ? "away" : "home"] || []
-            ];
-            const targetName = (defPlayer.name || "").trim().toUpperCase();
-            const targetNum = (defPlayer.num || "").trim();
+
+            const defTeam = defPlayer.rosterTeam || state.defense?.team || "home";
+            const primaryRoster = state.rosters?.[defTeam] || [];
+            const secondaryRoster = state.rosters?.[defTeam === "home" ? "away" : "home"] || [];
+
+            // 1. Direct index lookup if linked when placed on field
+            if (typeof defPlayer.rosterIdx === "number" && primaryRoster[defPlayer.rosterIdx]) {
+                const directPhoto = getRosterPlayerPhoto(primaryRoster[defPlayer.rosterIdx]);
+                if (directPhoto) return directPhoto;
+            }
+
+            const rostersToCheck = [primaryRoster, secondaryRoster];
+            const targetName = String(defPlayer.name || "").trim().toUpperCase();
+            const targetNum = String(defPlayer.num || "").replace(/^#/, "").trim();
 
             for (const list of rostersToCheck) {
                 if (defPlayer.rosterId) {
-                    const byId = list.find(r => r.id === defPlayer.rosterId && r.photo);
-                    if (byId) return byId.photo;
+                    const byId = list.find(r => r.id && r.id === defPlayer.rosterId && getRosterPlayerPhoto(r));
+                    if (byId) return getRosterPlayerPhoto(byId);
                 }
-                const byExact = list.find(r =>
-                    r.photo &&
-                    (r.name || "").trim().toUpperCase() === targetName &&
-                    (!targetNum || (r.num || "").trim() === targetNum)
-                );
-                if (byExact) return byExact.photo;
+                const byExact = list.find(r => {
+                    const rPhoto = getRosterPlayerPhoto(r);
+                    if (!rPhoto) return false;
+                    const rName = String(r.name || "").trim().toUpperCase();
+                    const rNum = String(r.num || "").replace(/^#/, "").trim();
+                    return rName === targetName && (!targetNum || rNum === targetNum);
+                });
+                if (byExact) return getRosterPlayerPhoto(byExact);
 
-                const byName = list.find(r => r.photo && (r.name || "").trim().toUpperCase() === targetName);
-                if (byName) return byName.photo;
+                const byName = list.find(r =>
+                    getRosterPlayerPhoto(r) &&
+                    String(r.name || "").trim().toUpperCase() === targetName
+                );
+                if (byName) return getRosterPlayerPhoto(byName);
+            }
+
+            // 2. Fallback: match by jersey number on the active team
+            if (targetNum) {
+                const byNum = primaryRoster.find(r =>
+                    getRosterPlayerPhoto(r) &&
+                    String(r.num || "").replace(/^#/, "").trim() === targetNum
+                );
+                if (byNum) return getRosterPlayerPhoto(byNum);
+            }
+
+            // 3. Fallback: match active Player Profile Card if same player
+            if (state.playerCard?.photo && String(state.playerCard.name || "").trim().toUpperCase() === targetName) {
+                return state.playerCard.photo;
             }
             return "";
         }
@@ -1595,8 +1626,8 @@
                 const nameText = escapeHTML(p.name || "PLAYER");
                 const photo = resolveDefensePlayerPhoto(state, p);
                 const photoHTML = photo
-                    ? `<div class="w-10 h-10 rounded-lg overflow-hidden border-2 border-white/85 bg-slate-900 shrink-0 shadow-md z-10 -mr-1.5">
-                           <img src="${photo}" alt="${nameText}" class="w-full h-full object-cover object-top" />
+                    ? `<div class="w-11 h-11 rounded-lg overflow-hidden border-2 border-white/90 bg-slate-900 shrink-0 shadow-md z-10 -mr-1.5">
+                           <img src="${photo}" alt="${nameText}" class="w-full h-full object-cover object-top block" />
                        </div>`
                     : "";
 
@@ -2138,7 +2169,8 @@
             };
             ["home", "away"].forEach(team => {
                 (gameState.rosters?.[team] || []).forEach(p => {
-                    if (p.photo) add(p.photo, p.name || `#${p.num}`);
+                    const pPhoto = getRosterPlayerPhoto(p);
+                    if (pPhoto) add(pPhoto, p.name || `#${p.num}`);
                 });
             });
             if (gameState.playerCard?.photo) add(gameState.playerCard.photo, "Current");
@@ -2278,8 +2310,9 @@
                 const isSkipped = !!p.skipped;
                 const spotLabel = isSkipped ? "SKIP" : `${++activeSpot}.`;
                 const isUpNow = !isSkipped && gameState.batter?.visible && gameState.batter?.team === rosterTabTeam && currentIdx === i;
-                const avatar = p.photo
-                    ? `<img src="${p.photo}" class="w-8 h-8 rounded-lg object-cover object-top border border-slate-700 shrink-0" />`
+                const pPhoto = getRosterPlayerPhoto(p);
+                const avatar = pPhoto
+                    ? `<img src="${pPhoto}" class="w-8 h-8 rounded-lg object-cover object-top border border-slate-700 shrink-0" />`
                     : `<div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-sm font-extrabold text-slate-300 shrink-0">${p.num ? `#${escapeHTML(p.num)}` : "🥎"}</div>`;
 
                 if (rosterEditMode) {
@@ -2451,8 +2484,9 @@
                 } else {
                     bench.innerHTML = roster.map((p, idx) => {
                         const onField = placedNames.has(`${p.num}|${p.name}`);
-                        const miniAvatar = p.photo
-                            ? `<img src="${p.photo}" alt="${escapeHTML(p.name)}" class="w-5 h-5 rounded object-cover object-top border border-white/30 shrink-0" />`
+                        const pPhoto = getRosterPlayerPhoto(p);
+                        const miniAvatar = pPhoto
+                            ? `<img src="${pPhoto}" alt="${escapeHTML(p.name)}" class="w-5 h-5 rounded object-cover object-top border border-white/30 shrink-0" />`
                             : "";
                         return `
                             <button type="button" onclick="addPlayerToDefense('${teamKey}', ${idx})"
@@ -3075,7 +3109,7 @@
                 num: p.num || "",
                 name: p.name || "",
                 pos: p.pos || "",
-                photo: p.photo || ""
+                photo: getRosterPlayerPhoto(p)
             };
             gameState.bigScoreboardVisible = false;
             if (gameState.defense) gameState.defense.visible = false;
@@ -3333,6 +3367,7 @@
                 const [team, idxStr] = updated.rosterRef.split(":");
                 const p = (gameState.rosters?.[team] || [])[Number(idxStr)];
                 if (p) {
+                    if (updated.photo) p.photo = updated.photo;
                     p.profile = {
                         name: updated.name,
                         photo: updated.photo,
@@ -3390,12 +3425,13 @@
         window.autoFillDefenseFromRoster = () => {
             const team = gameState.defense.team || "home";
             const roster = gameState.rosters?.[team] || [];
-            const prioritized = [...roster.filter(p => !p.skipped), ...roster.filter(p => p.skipped)];
+            const indexed = roster.map((p, origIdx) => ({ p, origIdx }));
+            const prioritized = [...indexed.filter(item => !item.p.skipped), ...indexed.filter(item => item.p.skipped)];
             const fallbackKeys = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
             const usedPos = new Set();
             const placed = [];
 
-            prioritized.slice(0, 9).forEach((p, idx) => {
+            prioritized.slice(0, 9).forEach(({ p, origIdx }, idx) => {
                 let posKey = (p.pos || "").toUpperCase().split(/[\/\s]+/)[0];
                 if (!DEFENSE_POS_COORDS[posKey] || usedPos.has(posKey)) {
                     posKey = fallbackKeys.find(k => !usedPos.has(k)) || fallbackKeys[idx % 9];
@@ -3405,6 +3441,8 @@
                 placed.push({
                     id: `def_${Date.now()}_${idx}`,
                     rosterId: p.id || "",
+                    rosterTeam: team,
+                    rosterIdx: origIdx,
                     num: p.num || "",
                     name: p.name || "PLAYER",
                     pos: posKey,
@@ -3430,6 +3468,8 @@
             gameState.defense.players.push({
                 id: `def_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                 rosterId: p.id || "",
+                rosterTeam: team,
+                rosterIdx: idx,
                 num: p.num || "",
                 name: p.name || "PLAYER",
                 pos: p.pos || "",
