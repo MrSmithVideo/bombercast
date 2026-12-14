@@ -273,71 +273,37 @@
                     Exit
                 </button>
             </div>
-        </header>
-
-        <!-- Compact 16:9 Mini Preview -->
-        <div id="mini-preview-container" class="px-2.5 pt-2">
-            <div class="relative w-full max-w-[360px] mx-auto aspect-video rounded-xl overflow-hidden border border-slate-800 shadow-lg preview-backdrop">
-                <div class="absolute top-1 left-1.5 z-40 px-1.5 py-0.5 rounded bg-red-600/90 text-[8px] font-extrabold uppercase tracking-widest text-white flex items-center gap-1 pointer-events-none">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                    LIVE
-                </div>
-                <div id="mini-preview-stage" class="relative w-full h-full overflow-hidden"></div>
-            </div>
-        </div>
-
-        <!-- Compact Navigation Tabs -->
-        <nav class="px-2.5 pt-2">
-            <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-                <button type="button" data-tab="game" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold bg-[#0038A8] text-white transition">
-                    Score
-                </button>
-                <button type="button" data-tab="graphics" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
-                    Graphics
-                </button>
-                <button type="button" data-tab="roster" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
-                    Roster
-                </button>
-                <button type="button" data-tab="field" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
-                    Field
-                </button>
-                <button type="button" data-tab="setup" class="ctrl-tab py-2 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
-                    Setup
-                </button>
-            </div>
-        </nav>
-
-        <!-- ==================== TAB 1: SCORE & OUTS (ONE-SCREEN PHONE LAYOUT) ==================== -->
+        <!-- ==================== TAB 1: SCORE & LIVE CONTROL (SINGLE-SCREEN PHONE LAYOUT) ==================== -->
         <main id="tab-game" class="p-2.5 space-y-2">
             <!-- Scoreboard Controls -->
             <div class="grid grid-cols-2 gap-2">
                 <!-- Away Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1">
                     <div class="flex items-center gap-1.5">
                         <span id="ctrl-away-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-red-600"></span>
                         <span id="ctrl-away-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">VISITORS</span>
                     </div>
-                    <div class="flex items-center justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1">
                         <button type="button" onclick="adjustScore('away', -1)"
-                            class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                            class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
                         <span id="ctrl-away-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('away', 1)"
-                            class="w-11 h-11 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xl font-bold shadow-md shadow-red-900/40">+</button>
+                            class="w-10 h-10 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xl font-bold shadow-md shadow-red-900/40">+</button>
                     </div>
                 </div>
 
                 <!-- Home Team Card -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1">
                     <div class="flex items-center gap-1.5">
                         <span id="ctrl-home-swatch" class="w-2.5 h-2.5 rounded-full shrink-0 border border-white/40 bg-[#0038A8]"></span>
                         <span id="ctrl-home-name" class="font-broadcast text-base font-extrabold uppercase truncate text-white leading-none">LADY BOMBERS</span>
                     </div>
-                    <div class="flex items-center justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-1">
                         <button type="button" onclick="adjustScore('home', -1)"
-                            class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
+                            class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-xl font-bold border border-slate-700">−</button>
                         <span id="ctrl-home-score" class="font-broadcast text-4xl font-extrabold tabular-nums text-white leading-none">0</span>
                         <button type="button" onclick="adjustScore('home', 1)"
-                            class="w-11 h-11 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-xl font-bold shadow-md shadow-blue-900/40">+</button>
+                            class="w-10 h-10 rounded-xl bg-[#0038A8] hover:bg-blue-600 active:scale-95 text-white text-xl font-bold shadow-md shadow-blue-900/40">+</button>
                     </div>
                 </div>
             </div>
@@ -345,7 +311,7 @@
             <!-- Compact Side-by-Side Inning/Outs + Base Runners -->
             <div class="grid grid-cols-2 gap-2">
                 <!-- Inning & Outs -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between gap-2">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col justify-between gap-1.5">
                     <div class="space-y-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Inning</span>
                         <div class="flex items-center justify-between gap-1">
@@ -359,35 +325,35 @@
                     <div class="space-y-1">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Outs</span>
                         <div class="grid grid-cols-3 gap-1">
-                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">0</button>
-                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">1</button>
-                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-2 rounded-lg font-bold text-xs border transition active:scale-95">2</button>
+                            <button type="button" id="btn-outs-0" onclick="setOuts(0)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">0</button>
+                            <button type="button" id="btn-outs-1" onclick="setOuts(1)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">1</button>
+                            <button type="button" id="btn-outs-2" onclick="setOuts(2)" class="py-1.5 rounded-lg font-bold text-xs border transition active:scale-95">2</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Interactive Base Runners -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bases</span>
                         <button type="button" onclick="clearBases()" class="text-[10px] font-bold text-red-400 hover:text-red-300 px-1.5 py-0.5 rounded bg-red-950/40 border border-red-900/50">
                             Clear
                         </button>
                     </div>
-                    <div class="relative h-24 flex items-center justify-center">
+                    <div class="relative h-[86px] flex items-center justify-center">
                         <!-- 2nd Base -->
                         <button type="button" id="btn-base-second" onclick="toggleBase('second')"
-                            class="absolute top-1 left-1/2 -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            class="absolute top-1 left-1/2 -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
                             <span class="-rotate-45 text-[11px] font-extrabold">2B</span>
                         </button>
                         <!-- 3rd Base -->
                         <button type="button" id="btn-base-third" onclick="toggleBase('third')"
-                            class="absolute bottom-1 left-[22%] -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            class="absolute bottom-1 left-[22%] -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
                             <span class="-rotate-45 text-[11px] font-extrabold">3B</span>
                         </button>
                         <!-- 1st Base -->
                         <button type="button" id="btn-base-first" onclick="toggleBase('first')"
-                            class="absolute bottom-1 left-[78%] -translate-x-1/2 w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
+                            class="absolute bottom-1 left-[78%] -translate-x-1/2 w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 bg-slate-950 border-slate-700 text-slate-400">
                             <span class="-rotate-45 text-[11px] font-extrabold">1B</span>
                         </button>
                     </div>
@@ -395,14 +361,14 @@
             </div>
 
             <!-- Compact Single-Row Game Stopwatch -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Clock</span>
                     <span id="ctrl-clock-display" class="font-broadcast text-2xl font-extrabold tabular-nums text-white leading-none">00:00</span>
                 </div>
                 <div class="flex items-center gap-1">
                     <button type="button" id="btn-clock-start" onclick="toggleClockRunning()"
-                        class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition">
+                        class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition">
                         ▶ Start
                     </button>
                     <button type="button" onclick="resetClock()" title="Reset Clock"
@@ -416,92 +382,126 @@
                 </div>
             </div>
 
-            <!-- Quick Scorebug Visibility & Reset -->
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="btn-toggle-scorebug" onclick="toggleScorebug()"
-                    class="py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border transition active:scale-95">
-                    Scorebug: ON
+            <!-- Quick Next Batter On Air Bar -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 flex items-center gap-1.5">
+                <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
+                    <button type="button" id="btn-score-roster-home" onclick="setRosterTabTeam('home')" title="Home Batting Order"
+                        class="px-2 py-1 rounded text-[10px] font-extrabold transition">H</button>
+                    <button type="button" id="btn-score-roster-away" onclick="setRosterTabTeam('away')" title="Away Batting Order"
+                        class="px-2 py-1 rounded text-[10px] font-extrabold transition">A</button>
+                </div>
+                <button type="button" onclick="advanceNextBatter()"
+                    class="flex-1 min-w-0 py-1.5 px-2.5 rounded-lg bg-gradient-to-r from-[#0038A8] to-blue-700 hover:brightness-110 active:scale-[0.98] text-white shadow flex items-center justify-center gap-1.5">
+                    <span class="font-broadcast text-base font-extrabold tracking-wide uppercase leading-none shrink-0">▶ Next Batter</span>
+                    <span id="score-next-batter-sub" class="text-[10px] font-bold text-blue-100/90 truncate hidden sm:inline"></span>
                 </button>
-                <button type="button" onclick="openModal('modal-reset-confirm')"
-                    class="py-2.5 rounded-xl bg-slate-900 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-xs uppercase tracking-wider transition active:scale-95">
-                    Reset Game
+                <button type="button" id="btn-score-toggle-batter" onclick="toggleBatterCard()"
+                    class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold uppercase border transition shrink-0">
+                    Batter
                 </button>
             </div>
-        </main>
 
-        <!-- ==================== TAB 2: BROADCAST GRAPHICS ==================== -->
-        <main id="tab-graphics" class="hidden p-2.5 space-y-2.5">
-            <!-- Instant Impact Graphics (6s Auto-Run & Fade Out) -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-white">Impact Graphics</span>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">6s Auto</span>
+            <!-- Compact Impact Graphics (6s Auto-Fade) -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Impact</span>
+                        <span class="text-[9px] font-bold px-1 py-0.5 rounded bg-slate-800 text-slate-400">6s</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <div class="flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-                            <button type="button" id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">Home</button>
-                            <button type="button" id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">Away</button>
-                            <button type="button" id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-1.5 py-0.5 rounded text-[10px] font-bold transition">None</button>
+                            <button type="button" id="btn-impact-logo-home" onclick="setImpactLogoTeam('home')" class="px-1.5 py-0.5 rounded text-[9px] font-bold transition">Home</button>
+                            <button type="button" id="btn-impact-logo-away" onclick="setImpactLogoTeam('away')" class="px-1.5 py-0.5 rounded text-[9px] font-bold transition">Away</button>
+                            <button type="button" id="btn-impact-logo-none" onclick="setImpactLogoTeam('none')" class="px-1.5 py-0.5 rounded text-[9px] font-bold transition">None</button>
                         </div>
                         <button type="button" onclick="hideActiveGraphic()"
-                            class="px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">
+                            class="px-2 py-0.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">
                             Hide
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-1.5">
+                <div class="grid grid-cols-3 gap-1">
                     <button type="button" onclick="triggerGraphic('homerun', 'HOME RUN!', 'OUT OF THE PARK')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
-                        💣 HOME RUN!
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-red-600 to-orange-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        💣 HOME RUN
                     </button>
                     <button type="button" onclick="triggerGraphic('strikeout', 'STRIKEOUT!', 'SIT HER DOWN')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
-                        🔥 STRIKEOUT!
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-[#0038A8] to-indigo-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        🔥 STRIKEOUT
                     </button>
                     <button type="button" onclick="triggerGraphic('grandslam', 'GRAND SLAM!', 'BASES CLEARED')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
-                        💥 GRAND SLAM!
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        💥 GRAND SLAM
                     </button>
                     <button type="button" onclick="triggerGraphic('doubleplay', 'DOUBLE PLAY!', 'TWO FOR ONE')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
-                        ⚡ DOUBLE PLAY!
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-700 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        ⚡ DBL PLAY
                     </button>
                     <button type="button" onclick="triggerGraphic('rbi', 'RBI HIT!', 'RUN SCORES')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white shadow">
-                        🥎 RBI HIT!
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-tight">
+                        🥎 RBI HIT
                     </button>
                     <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
-                        class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-base font-extrabold tracking-wide text-white border border-slate-600 shadow">
-                        🔄 PITCHING CHG
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-tight">
+                        🔄 PITCH CHG
                     </button>
                 </div>
 
-                <!-- Full-Width Bombers Win! Victory Banner (6s Auto-Run & Fade Out) -->
                 <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY')"
-                    class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-xl font-extrabold tracking-wider text-white border border-white/40 shadow-md">
+                    class="w-full py-1.5 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow">
                     🏆 BOMBERS WIN!
                 </button>
             </div>
 
-            <!-- Full-Screen Break / Final Score Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-white">Break / Final Score Card</span>
+            <!-- Compact Break Card & On-Air Overlay Toggles -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-2 space-y-1.5">
+                <!-- Break / Final Score Card Row -->
+                <div class="flex items-center gap-1">
+                    <div class="grid grid-cols-4 gap-1 flex-1">
+                        <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Inning</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-1.5 px-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 active:scale-95 border border-red-500/50 text-[10px] font-bold text-red-200">Final</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Pre-Game</button>
+                        <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 active:scale-95 border border-slate-700 text-[10px] font-bold text-slate-200">Delay</button>
+                    </div>
                     <button type="button" id="btn-toggle-bigboard" onclick="toggleBigScoreboard()"
-                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition">
-                        OFF AIR
+                        class="px-2 py-1.5 rounded-lg text-[10px] font-bold border transition shrink-0">
+                        Break
                     </button>
                 </div>
-                <div class="grid grid-cols-4 gap-1.5">
-                    <button type="button" onclick="showBigScoreboardWithTitle('END OF INNING')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Inning</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('FINAL SCORE')" class="py-1.5 px-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-[10px] font-bold text-red-200">Final</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('PRE-GAME')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Pre-Game</button>
-                    <button type="button" onclick="showBigScoreboardWithTitle('WEATHER DELAY')" class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">Delay</button>
+
+                <!-- Quick On-Air Graphic Toggles + Reset -->
+                <div class="grid grid-cols-3 gap-1">
+                    <button type="button" id="btn-toggle-scorebug" onclick="toggleScorebug()"
+                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        Scorebug
+                    </button>
+                    <button type="button" id="btn-score-toggle-ticker" onclick="toggleTicker()"
+                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        Top Pill
+                    </button>
+                    <button type="button" id="btn-score-toggle-socials" onclick="toggleSocials()"
+                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        Socials
+                    </button>
+                    <button type="button" id="btn-score-toggle-playercard" onclick="togglePlayerCard()"
+                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        🪪 Profile
+                    </button>
+                    <button type="button" id="btn-score-toggle-defense" onclick="toggleDefenseVisible()"
+                        class="py-1.5 px-1 rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95">
+                        ⚾ Field
+                    </button>
+                    <button type="button" onclick="openModal('modal-reset-confirm')"
+                        class="py-1.5 px-1 rounded-lg bg-slate-950 hover:bg-red-950/60 border border-slate-800 hover:border-red-800 text-red-400 font-bold text-[10px] uppercase tracking-wide transition active:scale-95">
+                        ↺ Reset
+                    </button>
                 </div>
             </div>
+        </main>
 
+        <!-- ==================== TAB 2: GRAPHICS INPUTS & EDITORS ==================== -->
+        <main id="tab-graphics" class="hidden p-2.5 space-y-2.5">
             <!-- Player Profile Card (Editable Stats, Bio & Reusable Photos) -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -1993,18 +1993,13 @@
                 : "px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-slate-800 border-slate-700 text-slate-400 hover:text-white transition active:scale-95";
         }
 
-        function renderColorSwatches() {
-            ["away", "home"].forEach(team => {
-                const container = document.getElementById(`swatches-${team}`);
-                if (!container) return;
-                const current = (gameState[team]?.color || "").toLowerCase();
-                container.innerHTML = TEAM_COLOR_SWATCHES.map(sw => {
-                    const active = sw.hex.toLowerCase() === current;
-                    return `<button type="button" title="${sw.name}" onclick="setTeamColor('${team}', '${sw.hex}')"
-                        class="w-6 h-6 rounded-full border-2 transition ${active ? "border-white scale-110 ring-2 ring-blue-400" : "border-slate-700 hover:scale-105"}"
-                        style="background:${sw.hex};"></button>`;
-                }).join("");
-            });
+        function setQuickToggleStyle(id, isOn, label, extraClass = "") {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.textContent = isOn ? `● ${label}` : label;
+            btn.className = `${extraClass} rounded-lg font-bold text-[10px] uppercase tracking-wide border transition active:scale-95 ` + (isOn
+                ? "bg-emerald-600/25 border-emerald-400 text-emerald-300"
+                : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white");
         }
 
         function renderLogoPreviews() {
@@ -2396,7 +2391,7 @@
                 const posClass = base === "second"
                     ? "top-1 left-1/2 -translate-x-1/2"
                     : (base === "third" ? "bottom-1 left-[22%] -translate-x-1/2" : "bottom-1 left-[78%] -translate-x-1/2");
-                b.className = `absolute ${posClass} w-10 h-10 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (on
+                b.className = `absolute ${posClass} w-9 h-9 rotate-45 rounded-lg border-2 flex items-center justify-center transition active:scale-90 ` + (on
                     ? "bg-amber-400 border-amber-200 text-slate-950 shadow-lg shadow-amber-500/30"
                     : "bg-slate-950 border-slate-700 text-slate-400");
             });
@@ -2406,8 +2401,8 @@
             if (btnClockStart) {
                 btnClockStart.textContent = gameState.clock.running ? "⏸ Pause" : "▶ Start";
                 btnClockStart.className = gameState.clock.running
-                    ? "px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-extrabold uppercase transition"
-                    : "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition";
+                    ? "px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 text-[11px] font-extrabold uppercase transition"
+                    : "px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-[11px] font-extrabold uppercase transition";
             }
             const btnClockVis = el("btn-clock-visible");
             if (btnClockVis) {
@@ -2417,26 +2412,46 @@
                     : "px-2 py-1.5 rounded-lg text-[10px] font-bold border bg-slate-800 border-slate-700 text-slate-400 transition";
             }
 
-            const btnScorebug = el("btn-toggle-scorebug");
-            if (btnScorebug) {
-                btnScorebug.textContent = gameState.scorebugVisible ? "SCOREBUG: ON" : "SCOREBUG: OFF";
-                btnScorebug.className = gameState.scorebugVisible
-                    ? "py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border transition active:scale-95 bg-emerald-950/50 border-emerald-500/50 text-emerald-300"
-                    : "py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border transition active:scale-95 bg-slate-900 border-slate-700 text-slate-400";
+            // Score Tab: Next Batter H/A Switcher & Current Batter Preview
+            const isRosterHome = rosterTabTeam === "home";
+            const btnScoreHome = el("btn-score-roster-home");
+            const btnScoreAway = el("btn-score-roster-away");
+            if (btnScoreHome && btnScoreAway) {
+                btnScoreHome.className = isRosterHome
+                    ? "px-2 py-1 rounded text-[10px] font-extrabold bg-[#0038A8] text-white transition"
+                    : "px-2 py-1 rounded text-[10px] font-extrabold text-slate-400 hover:text-white transition";
+                btnScoreAway.className = !isRosterHome
+                    ? "px-2 py-1 rounded text-[10px] font-extrabold bg-red-600 text-white transition"
+                    : "px-2 py-1 rounded text-[10px] font-extrabold text-slate-400 hover:text-white transition";
+            }
+            const nextBatterSub = el("score-next-batter-sub");
+            if (nextBatterSub) {
+                nextBatterSub.textContent = gameState.batter?.visible && gameState.batter?.name
+                    ? `(${gameState.batter.num ? "#" + gameState.batter.num + " " : ""}${gameState.batter.name})`
+                    : "";
             }
 
-            // Tab 2: Graphics
+            // Score Tab: Compact Quick Graphics Toggles
+            setQuickToggleStyle("btn-score-toggle-batter", !!gameState.batter?.visible, "Batter", "px-2.5 py-1.5 shrink-0");
+            setQuickToggleStyle("btn-toggle-bigboard", !!gameState.bigScoreboardVisible, "Break", "px-2 py-1.5 shrink-0");
+            setQuickToggleStyle("btn-toggle-scorebug", !!gameState.scorebugVisible, "Scorebug", "py-1.5 px-1");
+            setQuickToggleStyle("btn-score-toggle-ticker", !!gameState.tickerVisible, "Top Pill", "py-1.5 px-1");
+            setQuickToggleStyle("btn-score-toggle-socials", !!(gameState.socials && gameState.socials.visible), "Socials", "py-1.5 px-1");
+            setQuickToggleStyle("btn-score-toggle-playercard", !!(gameState.playerCard && gameState.playerCard.visible), "🪪 Profile", "py-1.5 px-1");
+            setQuickToggleStyle("btn-score-toggle-defense", !!(gameState.defense && gameState.defense.visible), "⚾ Field", "py-1.5 px-1");
+
+            // Impact Logo Switcher (now on Score tab)
             ["home", "away", "none"].forEach(choice => {
                 const b = el(`btn-impact-logo-${choice}`);
                 if (!b) return;
                 const active = (gameState.impactLogoTeam || "home") === choice;
                 b.className = active
-                    ? "px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0038A8] text-white transition"
-                    : "px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-400 hover:text-white transition";
+                    ? "px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#0038A8] text-white transition"
+                    : "px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-400 hover:text-white transition";
             });
 
+            // Tab 2: Graphics Inputs & Editors Status Badges
             setToggleBtnStyle("btn-toggle-batter", !!gameState.batter?.visible, "● ON AIR", "OFF AIR");
-            setToggleBtnStyle("btn-toggle-bigboard", !!gameState.bigScoreboardVisible, "● ON AIR", "OFF AIR");
             setToggleBtnStyle("btn-toggle-ticker", !!gameState.tickerVisible, "● ON AIR", "OFF AIR");
             setToggleBtnStyle("btn-toggle-socials", !!(gameState.socials && gameState.socials.visible), "● ON AIR", "OFF AIR");
             setToggleBtnStyle("btn-toggle-playercard", !!(gameState.playerCard && gameState.playerCard.visible), "● ON AIR", "OFF AIR");
@@ -3054,7 +3069,7 @@
         // ==================== ROSTER TAB ACTIONS ====================
         window.setRosterTabTeam = (team) => {
             rosterTabTeam = team;
-            renderRosterUI();
+            renderAll();
         };
 
         window.toggleRosterEditMode = () => {
