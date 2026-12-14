@@ -139,6 +139,11 @@
                 impactFadeOut 0.55s ease-in 5.45s forwards;
         }
 
+        /* Enters smoothly and stays on air until manually toggled off */
+        .anim-impact-hold {
+            animation: impactBurst 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         /* Subtle fade-out transition when hiding any broadcast graphic */
         .stage-slot {
             opacity: 1;
@@ -440,7 +445,7 @@
                 </button>
             </div>
 
-            <!-- Compact Impact Graphics (6s Auto-Fade) -->
+            <!-- Compact Impact Graphics (6s Auto-Fade, Pitching Change & Bombers Win stay until tapped again) -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 space-y-1">
                 <div class="flex items-center justify-between gap-1.5">
                     <div class="flex items-center gap-1">
@@ -481,14 +486,14 @@
                         class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white shadow leading-none whitespace-nowrap">
                         🥎 RBI
                     </button>
-                    <button type="button" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
-                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-none whitespace-nowrap">
+                    <button type="button" id="btn-impact-pitching" onclick="triggerGraphic('pitching', 'PITCHING CHANGE', 'NEW ARM IN THE CIRCLE')"
+                        class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-none whitespace-nowrap transition">
                         🔄 PITCH CHG
                     </button>
                 </div>
 
-                <button type="button" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY')"
-                    class="w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow">
+                <button type="button" id="btn-impact-bomberswin" onclick="triggerGraphic('bomberswin', 'BOMBERS WIN!', 'LADY BOMBERS 14U VICTORY')"
+                    class="w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow transition">
                     🏆 BOMBERS WIN!
                 </button>
             </div>
@@ -1809,9 +1814,11 @@
             const titleSizeClass = titleStr.length > 13 ? "text-5xl" : "text-6xl";
             const subStr = String(g.subtitle || "");
             const subTrackingClass = subStr.length > 20 ? "text-lg tracking-[0.16em]" : "text-xl tracking-[0.24em]";
+            const isPersistent = !!g.persistent || g.type === "pitching" || g.type === "bomberswin";
+            const animClass = isPersistent ? "anim-impact-hold" : "anim-impact";
 
             return `
-                <div class="anim-impact relative overflow-hidden sheen-overlay w-[520px] h-[124px] px-7 rounded-2xl bg-gradient-to-r ${grad} border-4 shadow-2xl flex items-center justify-center gap-5">
+                <div class="${animClass} relative overflow-hidden sheen-overlay w-[520px] h-[124px] px-7 rounded-2xl bg-gradient-to-r ${grad} border-4 shadow-2xl flex items-center justify-center gap-5">
                     ${logoEl}
                     <div class="text-center min-w-0">
                         <div class="font-broadcast ${titleSizeClass} font-extrabold italic uppercase tracking-wider text-white drop-shadow leading-none whitespace-nowrap">
@@ -2068,7 +2075,7 @@
             const socialsKey = `${soc.youtube || ""}|${soc.instagram || ""}|${!!soc.showYoutube}|${!!soc.showInstagram}`;
             setSlot("socials", showSocials, socialsKey, () => buildSocialsPillHTML(state), "z-20", "anim-slide-up");
 
-            // 6. Impact Graphic (6s Auto-Fade)
+            // 6. Impact Graphic
             const impactKey = state.activeGraphic ? `${state.activeGraphic.id}|${state.impactLogoTeam}|${state.home.logo}|${state.away.logo}` : "";
             setSlot("impact", !!state.activeGraphic, impactKey, () => buildImpactGraphicHTML(state), "z-30", "");
 
@@ -2610,6 +2617,25 @@
                     : "px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-400 hover:text-white transition";
             });
 
+            // Score Tab: Persistent Impact Button States (Pitching Change & Bombers Win)
+            const pitchOn = gameState.activeGraphic?.type === "pitching";
+            const pitchBtn = el("btn-impact-pitching");
+            if (pitchBtn) {
+                pitchBtn.textContent = pitchOn ? "● PITCH CHG" : "🔄 PITCH CHG";
+                pitchBtn.className = pitchOn
+                    ? "py-1.5 px-1 rounded-lg bg-gradient-to-r from-emerald-600 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border-2 border-emerald-300 ring-2 ring-emerald-400/40 shadow leading-none whitespace-nowrap transition"
+                    : "py-1.5 px-1 rounded-lg bg-gradient-to-r from-slate-700 to-slate-800 hover:brightness-110 active:scale-95 font-broadcast text-sm font-extrabold tracking-wide text-white border border-slate-600 shadow leading-none whitespace-nowrap transition";
+            }
+
+            const winOn = gameState.activeGraphic?.type === "bomberswin";
+            const winBtn = el("btn-impact-bomberswin");
+            if (winBtn) {
+                winBtn.textContent = winOn ? "● BOMBERS WIN! (TAP TO HIDE)" : "🏆 BOMBERS WIN!";
+                winBtn.className = winOn
+                    ? "w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border-2 border-emerald-300 ring-2 ring-emerald-400/40 shadow transition"
+                    : "w-full py-1 px-2 rounded-lg bg-gradient-to-r from-[#0038A8] via-blue-700 to-red-600 hover:brightness-110 active:scale-[0.98] font-broadcast text-base font-extrabold tracking-wider text-white border border-white/35 shadow transition";
+            }
+
             // Score Tab: Compact Quick Graphics Toggles
             setQuickToggleStyle("btn-score-toggle-batter", !!gameState.batter?.visible, "Batter", "px-2 py-1.5 shrink-0");
             setQuickToggleStyle("btn-toggle-bigboard", !!gameState.bigScoreboardVisible, "Break", "px-2 py-1 shrink-0");
@@ -2974,16 +3000,28 @@
         };
 
         window.triggerGraphic = (type, title, subtitle) => {
-            const id = Date.now();
-            gameState.activeGraphic = { id, type, title, subtitle };
-            saveState();
+            const persistent = type === "pitching" || type === "bomberswin";
             clearTimeout(impactClearTimer);
-            impactClearTimer = setTimeout(() => {
-                if (gameState.activeGraphic && gameState.activeGraphic.id === id) {
-                    gameState.activeGraphic = null;
-                    saveState();
-                }
-            }, 6000);
+
+            // Persistent graphics toggle OFF when tapped again
+            if (persistent && gameState.activeGraphic && gameState.activeGraphic.type === type) {
+                gameState.activeGraphic = null;
+                saveState();
+                return;
+            }
+
+            const id = Date.now();
+            gameState.activeGraphic = { id, type, title, subtitle, persistent };
+            saveState();
+
+            if (!persistent) {
+                impactClearTimer = setTimeout(() => {
+                    if (gameState.activeGraphic && gameState.activeGraphic.id === id) {
+                        gameState.activeGraphic = null;
+                        saveState();
+                    }
+                }, 6000);
+            }
         };
 
         window.hideActiveGraphic = () => {
@@ -2992,8 +3030,9 @@
             saveState();
         };
 
+        // Break / Final Score Card
         window.showBigScoreboardWithTitle = title => {
-            gameState.bigScoreboardTitle = title;
+            gameState.bigScoreboardTitle = title || "END OF INNING";
             gameState.bigScoreboardVisible = true;
             if (gameState.defense) gameState.defense.visible = false;
             if (gameState.playerCard) gameState.playerCard.visible = false;
@@ -3009,6 +3048,7 @@
             saveState();
         };
 
+        // Top Tournament / Sponsor Pill
         window.toggleTicker = () => {
             gameState.tickerVisible = !gameState.tickerVisible;
             saveState();
@@ -3017,7 +3057,7 @@
         window.updateTickerText = () => {
             const val = document.getElementById("input-ticker-text")?.value?.trim() || "";
             gameState.tickerText = val;
-            gameState.tickerVisible = !!val;
+            if (val) gameState.tickerVisible = true;
             saveState();
             showToast("Top pill updated");
         };
@@ -3026,18 +3066,16 @@
         window.toggleSocials = () => {
             if (!gameState.socials) gameState.socials = defaultState().socials;
             gameState.socials.visible = !gameState.socials.visible;
-            if (gameState.socials.visible) {
-                gameState.bigScoreboardVisible = false;
-                if (gameState.defense) gameState.defense.visible = false;
-                if (gameState.playerCard) gameState.playerCard.visible = false;
-            }
             saveState();
         };
 
         window.toggleSocialsPlatform = platform => {
             if (!gameState.socials) gameState.socials = defaultState().socials;
-            if (platform === "youtube") gameState.socials.showYoutube = !gameState.socials.showYoutube;
-            if (platform === "instagram") gameState.socials.showInstagram = !gameState.socials.showInstagram;
+            if (platform === "youtube") {
+                gameState.socials.showYoutube = !gameState.socials.showYoutube;
+            } else if (platform === "instagram") {
+                gameState.socials.showInstagram = !gameState.socials.showInstagram;
+            }
             saveState();
         };
 
@@ -3045,28 +3083,24 @@
             if (!gameState.socials) gameState.socials = defaultState().socials;
             gameState.socials.youtube = document.getElementById("input-socials-yt")?.value?.trim() || "";
             gameState.socials.instagram = document.getElementById("input-socials-ig")?.value?.trim() || "";
-            if (showNow) {
-                gameState.socials.visible = true;
-                gameState.bigScoreboardVisible = false;
-                if (gameState.defense) gameState.defense.visible = false;
-                if (gameState.playerCard) gameState.playerCard.visible = false;
-            }
+            if (showNow) gameState.socials.visible = true;
             saveState();
-            showToast(showNow ? "Socials pill live!" : "Social handles saved");
+            showToast(showNow ? "Socials pill live!" : "Socials handles saved");
         };
 
-        // Now Batting & Roster
+        // Now Batting Lower-Third & Roster Controls
         window.toggleBatterCard = () => {
-            gameState.batter.visible = !gameState.batter.visible;
-            if (gameState.batter.visible) {
-                gameState.bigScoreboardVisible = false;
-                if (gameState.defense) gameState.defense.visible = false;
-                if (gameState.playerCard) gameState.playerCard.visible = false;
+            if (!gameState.batter) gameState.batter = defaultState().batter;
+            if (!gameState.batter.visible && !gameState.batter.name) {
+                window.advanceNextBatter();
+                return;
             }
+            gameState.batter.visible = !gameState.batter.visible;
             saveState();
         };
 
         window.hideBatterCard = () => {
+            if (!gameState.batter) return;
             gameState.batter.visible = false;
             saveState();
         };
@@ -3076,7 +3110,7 @@
             const name = document.getElementById("input-batter-name")?.value?.trim() || "";
             const pos = document.getElementById("input-batter-pos")?.value?.trim() || "";
             if (!name) {
-                showToast("Enter a batter name first");
+                showToast("Enter a batter name");
                 return;
             }
             gameState.batter = {
@@ -3087,14 +3121,11 @@
                 pos: pos.toUpperCase(),
                 photo: ""
             };
-            gameState.bigScoreboardVisible = false;
-            if (gameState.defense) gameState.defense.visible = false;
-            if (gameState.playerCard) gameState.playerCard.visible = false;
             saveState();
         };
 
         window.setRosterTabTeam = team => {
-            rosterTabTeam = team;
+            rosterTabTeam = team === "away" ? "away" : "home";
             renderAll();
         };
 
@@ -3107,18 +3138,16 @@
             const list = gameState.rosters?.[rosterTabTeam] || [];
             const p = list[idx];
             if (!p) return;
+            if (!gameState.batterIndex) gameState.batterIndex = { home: -1, away: -1 };
             gameState.batterIndex[rosterTabTeam] = idx;
             gameState.batter = {
                 visible: true,
                 team: rosterTabTeam,
                 num: p.num || "",
-                name: p.name || "",
+                name: p.name || "BATTER",
                 pos: p.pos || "",
                 photo: getRosterPlayerPhoto(p)
             };
-            gameState.bigScoreboardVisible = false;
-            if (gameState.defense) gameState.defense.visible = false;
-            if (gameState.playerCard) gameState.playerCard.visible = false;
             saveState();
         };
 
@@ -3145,7 +3174,8 @@
         window.updateRosterPlayerField = (idx, field, val) => {
             const list = gameState.rosters?.[rosterTabTeam] || [];
             if (!list[idx]) return;
-            list[idx][field] = field === "num" ? val.trim() : val.trim().toUpperCase();
+            const clean = String(val || "").trim();
+            list[idx][field] = (field === "name" || field === "pos") ? clean.toUpperCase() : clean;
             saveState();
         };
 
@@ -3153,12 +3183,15 @@
             const list = gameState.rosters?.[rosterTabTeam] || [];
             const target = idx + dir;
             if (target < 0 || target >= list.length) return;
-            [list[idx], list[target]] = [list[target], list[idx]];
+            const tmp = list[idx];
+            list[idx] = list[target];
+            list[target] = tmp;
             saveState();
         };
 
         window.deleteRosterPlayer = idx => {
             const list = gameState.rosters?.[rosterTabTeam] || [];
+            if (idx < 0 || idx >= list.length) return;
             list.splice(idx, 1);
             saveState();
         };
@@ -3171,6 +3204,7 @@
                 const lbl = document.getElementById("new-player-photo-label");
                 if (lbl) lbl.textContent = "✓ Photo Ready";
             } catch (e) {
+                pendingNewPlayerPhoto = "";
                 showToast("Could not load photo");
             }
         };
