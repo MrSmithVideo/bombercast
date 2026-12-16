@@ -540,6 +540,37 @@
         </div>
     </div>
 
+    <!-- TAG One Radar Connect Modal -->
+    <div id="modal-radar-connect" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-slate-900 border border-yellow-400/40 p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="text-base font-extrabold text-yellow-300 uppercase tracking-wider">📡 Connect TAG One Radar</div>
+                <button type="button" onclick="window.closeModal('modal-radar-connect')" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                Make sure your <strong class="text-white">TAG One</strong> is powered on and the <strong class="text-white">TAG Sports</strong> app is swiped closed.
+            </p>
+            <div class="space-y-1.5">
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Radar Bluetooth Address (MAC)</label>
+                <input id="inp-radar-mac" type="text" value="C3:03:0C:BF:FC:63"
+                    class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-yellow-300 font-mono text-sm font-bold text-center uppercase" />
+            </div>
+            <div id="radar-modal-status" class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2.5 text-xs font-bold text-slate-300 text-center">
+                Ready to connect
+            </div>
+            <div class="space-y-2">
+                <button type="button" onclick="window.directConnectRadar()"
+                    class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg transition">
+                    ⚡ Direct Connect SMITHRADAR
+                </button>
+                <button type="button" onclick="window.pickerConnectRadar()"
+                    class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold uppercase tracking-wider transition">
+                    🔍 Use System Bluetooth Picker
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-slate-600 text-white text-xs font-extrabold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
 
@@ -965,6 +996,7 @@
         const RADAR_NOTIFY_UUID    = "6e40ff03-b5a3-f393-e0a9-5461674f6e65";
         const BATTERY_SERVICE_UUID = "0000180f-0000-1000-8000-00805f9b34fb";
         const BATTERY_LEVEL_UUID   = "00002a19-0000-1000-8000-00805f9b34fb";
+        const DEFAULT_RADAR_MAC    = "C3:03:0C:BF:FC:63";
 
         const CMD_RADAR_INIT   = [0x80, 0x01, 0x65];
         const CMD_RADAR_START  = [0x80, 0x03, 0x70, 0x01, 0x01];
@@ -976,6 +1008,8 @@
         let radarTransport = null; // 'capacitor' | 'web'
         let radarCapDeviceId = null;
         let radarCapListeners = [];
+        let radarScanListener = null;
+        let radarDiscoveredMap = new Map();
         let radarWebDevice = null;
         let radarWebWriteChar = null;
         let radarWebNotifyChar = null;
@@ -1074,7 +1108,6 @@
                 for (const h of radarCapListeners) { try { await h.remove(); } catch (e) {} }
                 radarCapListeners = [];
                 try { await ble?.stopNotifications({ deviceId: radarCapDeviceId, service: RADAR_SERVICE_UUID, characteristic: RADAR_NOTIFY_UUID }); } catch (e) {}
-                try { await ble?.stopNotifications({ deviceId: radarCapDeviceId, service: BATTERY_SERVICE_UUID, characteristic: BATTERY_LEVEL_UUID }); } catch (e) {}
                 try { await ble?.disconnect({ deviceId: radarCapDeviceId }); } catch (e) {}
             } else if (radarTransport === "web" && radarWebDevice?.gatt?.connected) {
                 try { radarWebDevice.gatt.disconnect(); } catch (e) {}
@@ -1092,18 +1125,25 @@
             showToast("Radar disconnected");
         }
 
-        async function connectRadarCapacitor(ble) {
-            await ble.initialize({ androidNeverForLocation: true });
-            const device = await ble.requestDevice({
-                optionalServices: [RADAR_SERVICE_UUID, BATTERY_SERVICE_UUID]
-            });
-            if (!device || !device.deviceId) throw new Error("No radar selected");
+        function setRadarModalStatus(msg, tone = "info") {
+            const el = document.getElementById("radar-modal-status");
+            if (!el) return;
+            el.textContent = msg;
+            el.className = `rounded-xl border px-3 py-2.5 text-xs font-bold text-center ${
+                tone === "ok"
+                    ? "bg-emerald-950/70 border-emerald-600/60 text-emerald-300"
+                    : tone === "err"
+                    ? "bg-red-950/70 border-red-600/60 text-red-300"
+                    : "bg-slate-950 border-slate-800 text-yellow-300"
+            }`;
+        }
 
-            radarCapDeviceId = device.deviceId;
+        async function connectRadarCapacitorById(ble, deviceId, label = "SMITHRADAR") {
+            radarCapDeviceId = deviceId;
             radarTransport = "capacitor";
             radarCapListeners = [];
-            showToast(`Connecting to ${device.name || "SMITHRADAR"}...`);
 
+            setRadarModalStatus(`Step 2/4: Connecting to ${label}...`);
             const discHandle = await ble.addListener(`disconnected|${radarCapDeviceId}`, () => {
                 radarStatus = "disconnected";
                 radarBattery = null;
@@ -1115,9 +1155,10 @@
             });
             radarCapListeners.push(discHandle);
 
-            await ble.connect({ deviceId: radarCapDeviceId });
-            await waitMs(350);
+            await ble.connect({ deviceId: radarCapDeviceId, timeout: 12000 });
+            await waitMs(650);
 
+            setRadarModalStatus("Step 3/4: Subscribing to live speed...");
             const speedHandle = await ble.addListener(
                 `notification|${radarCapDeviceId}|${RADAR_SERVICE_UUID}|${RADAR_NOTIFY_UUID}`,
                 (ev) => handleRadarPacket(ev?.value ?? ev)
@@ -1129,29 +1170,32 @@
                 service: RADAR_SERVICE_UUID,
                 characteristic: RADAR_NOTIFY_UUID
             });
+            await waitMs(250);
 
-            try {
-                const battHandle = await ble.addListener(
-                    `notification|${radarCapDeviceId}|${BATTERY_SERVICE_UUID}|${BATTERY_LEVEL_UUID}`,
-                    (ev) => handleBatteryPacket(ev?.value ?? ev)
-                );
-                radarCapListeners.push(battHandle);
-                await ble.startNotifications({
-                    deviceId: radarCapDeviceId,
-                    service: BATTERY_SERVICE_UUID,
-                    characteristic: BATTERY_LEVEL_UUID
-                });
-            } catch (e) {}
-
+            setRadarModalStatus("Step 4/4: Starting radar sensor...");
             await writeRadarCommand(CMD_RADAR_INIT);
-            await waitMs(120);
+            await waitMs(200);
             await writeRadarCommand(CMD_RADAR_START);
-            await waitMs(120);
+            await waitMs(200);
             await writeRadarCommand(CMD_RADAR_CONFIG);
 
             radarStatus = "connected";
             renderRadarBar();
+            setRadarModalStatus("📡 Connected & Live!", "ok");
+            setTimeout(() => window.closeModal("modal-radar-connect"), 500);
             showToast("📡 Radar Live! Ready for pitches");
+        }
+
+        async function connectRadarCapacitor(ble) {
+            setRadarModalStatus("Step 1/4: Initializing Bluetooth...");
+            await ble.initialize({ androidNeverForLocation: true });
+            await waitMs(250);
+            setRadarModalStatus("Opening Bluetooth picker...");
+            const device = await ble.requestDevice({
+                optionalServices: [RADAR_SERVICE_UUID, BATTERY_SERVICE_UUID]
+            });
+            if (!device || !device.deviceId) throw new Error("No radar selected");
+            await connectRadarCapacitorById(ble, device.deviceId, device.name || "SMITHRADAR");
         }
 
         async function connectRadarWeb() {
@@ -1464,21 +1508,68 @@
                 await disconnectRadar();
                 return;
             }
+            const capBle = window.Capacitor?.Plugins?.BluetoothLe;
+            if (capBle) {
+                setRadarModalStatus("Ready to connect");
+                document.getElementById("modal-radar-connect").classList.remove("hidden");
+                return;
+            }
             radarStatus = "connecting";
             renderRadarBar();
             try {
-                const capBle = window.Capacitor?.Plugins?.BluetoothLe;
-                if (capBle) {
-                    await connectRadarCapacitor(capBle);
-                } else {
-                    await connectRadarWeb();
-                }
+                await connectRadarWeb();
             } catch (err) {
                 radarStatus = "disconnected";
                 renderRadarBar();
                 const msg = err?.message || String(err || "Connection failed");
                 if (!msg.toLowerCase().includes("cancel")) {
                     showToast(`Radar: ${msg}`);
+                }
+            }
+        };
+
+        window.directConnectRadar = async () => {
+            const capBle = window.Capacitor?.Plugins?.BluetoothLe;
+            if (!capBle) {
+                window.closeModal("modal-radar-connect");
+                return window.handleRadarConnectClick();
+            }
+            const mac = (document.getElementById("inp-radar-mac")?.value || "C3:03:0C:BF:FC:63").trim().toUpperCase();
+            radarStatus = "connecting";
+            renderRadarBar();
+            try {
+                setRadarModalStatus("Step 1/4: Initializing Bluetooth...");
+                await capBle.initialize({ androidNeverForLocation: true });
+                await waitMs(300);
+                await connectRadarCapacitorById(capBle, mac, "SMITHRADAR");
+            } catch (err) {
+                radarStatus = "disconnected";
+                renderRadarBar();
+                const msg = err?.message || String(err || "Connection failed");
+                setRadarModalStatus(`Error: ${msg}`, "err");
+                showToast(`Radar: ${msg}`);
+            }
+        };
+
+        window.pickerConnectRadar = async () => {
+            const capBle = window.Capacitor?.Plugins?.BluetoothLe;
+            if (!capBle) {
+                window.closeModal("modal-radar-connect");
+                return window.handleRadarConnectClick();
+            }
+            radarStatus = "connecting";
+            renderRadarBar();
+            try {
+                await connectRadarCapacitor(capBle);
+            } catch (err) {
+                radarStatus = "disconnected";
+                renderRadarBar();
+                const msg = err?.message || String(err || "Connection failed");
+                if (!msg.toLowerCase().includes("cancel")) {
+                    setRadarModalStatus(`Error: ${msg}`, "err");
+                    showToast(`Radar: ${msg}`);
+                } else {
+                    setRadarModalStatus("Cancelled");
                 }
             }
         };
