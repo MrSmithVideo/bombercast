@@ -223,27 +223,31 @@
 
     <!-- ==================== PHONE CONTROLLER VIEW ==================== -->
     <div id="view-controller" class="hidden min-h-screen bg-slate-950 pb-10">
-        <div class="max-w-xl mx-auto px-3 pt-3">
+        <div class="max-w-xl mx-auto px-3 pt-4">
 
-            <!-- Top Header Bar -->
-            <div class="flex items-center justify-between gap-1.5 mb-2.5">
-                <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="font-broadcast text-2xl font-black tracking-wide leading-none">
+            <!-- Top Header Bar (Row 1: Brand + Room + Share/Exit) -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-broadcast text-2xl font-black tracking-wide leading-none shrink-0">
                         <span class="text-white">BOMBER</span><span class="text-red-500">CAST</span>
                     </span>
-                    <span id="hdr-room-badge" class="px-1.5 py-0.5 rounded-md bg-blue-950 border border-blue-700/70 text-blue-300 text-[10px] font-extrabold uppercase tracking-wider">BOMBERS</span>
+                    <span id="hdr-room-badge" class="px-2 py-0.5 rounded-md bg-blue-950 border border-blue-700/70 text-blue-300 text-[10px] font-extrabold uppercase tracking-wider truncate">BOMBERS</span>
                     <span id="hdr-sync-dot" title="Sync Status" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
                 </div>
-                <div class="flex items-center gap-1 shrink-0">
-                    <button id="btn-drag-mode" type="button" onclick="window.toggleDragMode()"
-                        class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-yellow-300 text-xs font-extrabold transition">✋ Move Gfx</button>
-                    <button id="btn-toggle-preview" type="button" onclick="window.togglePreview()"
-                        class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">Hide</button>
+                <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="window.copyOverlayUrl()"
-                        class="px-2 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold transition">iPad URL</button>
+                        class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold transition">iPad URL</button>
                     <button type="button" onclick="window.exitToLaunch()"
-                        class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition">Exit</button>
+                        class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-bold transition">Exit</button>
                 </div>
+            </div>
+
+            <!-- Preview Action Toolbar (Row 2: Move Gfx + Toggle Preview) -->
+            <div class="flex items-center gap-2 mb-2">
+                <button id="btn-drag-mode" type="button" onclick="window.toggleDragMode()"
+                    class="flex-1 py-1.5 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-yellow-300 text-xs font-extrabold transition">✋ Move &amp; Resize Gfx</button>
+                <button id="btn-toggle-preview" type="button" onclick="window.togglePreview()"
+                    class="py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold shrink-0 transition">Hide View</button>
             </div>
 
             <!-- Live 16:9 Broadcast Preview -->
@@ -719,6 +723,8 @@
             { key: "fieldGraphic", short: "Field",       label: "Field Diamond",        defaultPos: { x: 50, y: 50, scale: 1 }, origin: "center" }
         ];
 
+        const FIELD_POS_ORDER = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
+
         function defaultLayoutMap() {
             const map = {};
             GRAPHIC_ITEMS.forEach(item => { map[item.key] = { ...item.defaultPos }; });
@@ -1122,27 +1128,31 @@
                 const name = p ? p.name : (raw.name || "");
                 const photo = safeImageSrc((p && p.photo) || raw.photo || "");
                 const label = raw.customLabel || (num ? `#${num} ${name}` : name) || pos;
-                return { num, name, photo, label };
+                return { num, name, photo, label, playerIndex: byIdx ? raw.playerIndex : "" };
             }
             const str = String(raw || "").trim();
             const numMatch = str.match(/^#?(\d+)\s+(.*)$/);
             if (numMatch) {
                 const num = numMatch[1];
                 const rest = numMatch[2].trim();
-                const matched = homeRoster.find(p => String(p.num) === num);
+                const idx = homeRoster.findIndex(p => String(p.num) === num);
+                const matched = idx >= 0 ? homeRoster[idx] : null;
                 return {
                     num,
                     name: matched?.name || rest,
                     photo: safeImageSrc(matched?.photo || ""),
-                    label: str.startsWith("#") ? str : `#${str}`
+                    label: str.startsWith("#") ? str : `#${str}`,
+                    playerIndex: idx >= 0 ? idx : ""
                 };
             }
-            const matchedByName = homeRoster.find(p => p.name && str.toUpperCase().includes(p.name.toUpperCase()));
+            const idxByName = homeRoster.findIndex(p => p.name && str.toUpperCase().includes(p.name.toUpperCase()));
+            const matchedByName = idxByName >= 0 ? homeRoster[idxByName] : null;
             return {
                 num: matchedByName?.num || "",
                 name: str,
                 photo: safeImageSrc(matchedByName?.photo || ""),
-                label: str || pos
+                label: str || pos,
+                playerIndex: idxByName >= 0 ? idxByName : ""
             };
         }
 
@@ -1221,8 +1231,6 @@
             const impColor = imp.team === "home" ? state.home.color : imp.team === "away" ? state.away.color : (imp.color || "#ea580c");
 
             const logoUrl = safeImageSrc(state.home.logo);
-            const showLogo = showSlot("logoBug", state.logoBugVisible && logoUrl);
-
             const bannerTitle = state.customBanner.title || "NEXT GAME AT 2:30 PM";
             const bannerSub = state.customBanner.sub || (isGhost("customBanner") ? "Field 4 • Lady Bombers 14U" : "");
 
@@ -1323,7 +1331,7 @@
         window.addEventListener("resize", scaleStages);
 
         // ==================== DIRECT TOUCH / DRAG ON PREVIEW STAGE ====================
-        let activeDrag = null; // { key, startClientX, startClientY, startX, startY, rectW, rectH }
+        let activeDrag = null;
 
         function initStageDragHandlers() {
             const pStage = document.getElementById("preview-stage");
@@ -1353,7 +1361,6 @@
                 try { pStage.setPointerCapture(ev.pointerId); } catch (e) {}
                 ev.preventDefault();
                 renderLayoutControls();
-                // Highlight selected outline without rebuilding DOM mid-drag
                 pStage.querySelectorAll(".gfx-slot").forEach(el => {
                     el.classList.toggle("gfx-selected-outline", el.dataset.gfxKey === key);
                 });
@@ -1784,7 +1791,6 @@
             setTxt("lbl-lay-s", `${scalePct}%`);
             setTxt("lbl-quick-scale", `${scalePct}%`);
 
-            // Drag mode & Ghost preview buttons
             const pStage = document.getElementById("preview-stage");
             if (pStage) pStage.classList.toggle("drag-active", dragModeEnabled);
 
@@ -1793,17 +1799,17 @@
 
             const topDragBtn = document.getElementById("btn-drag-mode");
             if (topDragBtn) {
-                topDragBtn.textContent = dragModeEnabled ? "✓ Done Moving" : "✋ Move Gfx";
-                topDragBtn.className = `px-2 py-1.5 rounded-lg border text-xs font-extrabold transition ${
+                topDragBtn.textContent = dragModeEnabled ? "✓ Done Moving" : "✋ Move & Resize Gfx";
+                topDragBtn.className = `flex-1 py-1.5 px-2.5 rounded-lg border text-xs font-extrabold transition ${
                     dragModeEnabled
                         ? "bg-yellow-400 border-yellow-300 text-slate-950"
-                        : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-yellow-300"
+                        : "bg-slate-900 hover:bg-slate-800 border-slate-700 text-yellow-300"
                 }`;
             }
 
             const setupDragBtn = document.getElementById("btn-setup-drag");
             if (setupDragBtn) {
-                setupDragBtn.textContent = dragModeEnabled ? "✓ Drag Active" : "✋ Drag on Screen";
+                setupDragBtn.textContent = dragModeEnabled ? "✓ Dragging ON" : "✋ Drag on Screen";
                 setupDragBtn.className = `px-2.5 py-1 rounded-lg border text-[11px] font-extrabold transition ${
                     dragModeEnabled
                         ? "bg-yellow-400 border-yellow-300 text-slate-950"
@@ -1811,29 +1817,35 @@
                 }`;
             }
 
-            const styleGhostBtn = (id, labelOn, labelOff) => {
-                const btn = document.getElementById(id);
-                if (!btn) return;
-                btn.textContent = ghostPreviewEnabled ? labelOn : labelOff;
-                btn.className = btn.className.replace(/bg-\S+|border-\S+|text-\S+/g, "").trim() +
-                    (ghostPreviewEnabled
-                        ? " bg-amber-500 border border-amber-300 text-slate-950"
-                        : " bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200");
-            };
-            styleGhostBtn("btn-setup-ghost", "👁 Ghost: ON", "👁 Preview Gfx");
-            styleGhostBtn("btn-quick-ghost", "👁 Ghost: ON", "👁 Preview Hidden");
+            const ghostClass = `py-2 px-2 rounded-lg border text-[11px] font-extrabold transition ${
+                ghostPreviewEnabled
+                    ? "bg-amber-500 border-amber-300 text-slate-950"
+                    : "bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200"
+            }`;
+            const setupGhostBtn = document.getElementById("btn-setup-ghost");
+            if (setupGhostBtn) {
+                setupGhostBtn.textContent = ghostPreviewEnabled ? "👁 Preview: ON" : "👁 Preview Gfx";
+                setupGhostBtn.className = `col-span-5 ${ghostClass}`;
+            }
+            const quickGhostBtn = document.getElementById("btn-quick-ghost");
+            if (quickGhostBtn) {
+                quickGhostBtn.textContent = ghostPreviewEnabled ? "👁 Hidden: ON" : "👁 Preview Hidden";
+                quickGhostBtn.className = `px-2 py-1 rounded border text-[10px] font-extrabold ${
+                    ghostPreviewEnabled
+                        ? "bg-amber-500 border-amber-300 text-slate-950"
+                        : "bg-slate-800 border-slate-700 text-slate-200"
+                }`;
+            }
 
-            // Quick pill buttons in Setup
             const pillsBox = document.getElementById("layout-gfx-pills");
             if (pillsBox) {
                 pillsBox.innerHTML = GRAPHIC_ITEMS.map(g => {
                     const active = g.key === selectedLayoutKey;
-                    return `<button type="button" onclick="window.selectLayoutGraphic('${g.key}')"
-                        class="px-2 py-1 rounded-md text-[10px] font-extrabold border transition ${
-                            active
-                                ? "bg-yellow-400 border-yellow-300 text-slate-950"
-                                : "bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-300"
-                        }">${escapeHTML(g.short)}</button>`;
+                    return `<button type="button" onclick="window.selectLayoutGraphic('${g.key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${
+                        active
+                            ? "bg-yellow-400 border-yellow-300 text-slate-950"
+                            : "bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-300"
+                    }">${escapeHTML(g.short)}</button>`;
                 }).join("");
             }
         }
@@ -1842,7 +1854,7 @@
         function renderAll() {
             const pStage = document.getElementById("preview-stage");
             const oStage = document.getElementById("overlay-stage");
-            if (pStage && !activeDrag) pStage.innerHTML = buildStageHTML(gameState, true);
+            if (pStage) pStage.innerHTML = buildStageHTML(gameState, true);
             if (oStage) oStage.innerHTML = buildStageHTML(gameState, false);
             scaleStages();
 
@@ -1876,6 +1888,7 @@
             clkShow.className = `px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition border ${gameState.clock.visible ? "bg-emerald-950/90 border-emerald-600/60 text-emerald-300" : "bg-slate-800 border-slate-700 text-slate-400"}`;
 
             renderRadarBar();
+            renderLayoutControls();
 
             const isHomeBat = gameState.batter.team !== "away";
             document.getElementById("btn-bat-team-home").className = `px-2.5 py-2 text-xs font-extrabold ${isHomeBat ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-400"}`;
@@ -1925,7 +1938,6 @@
             syncVal("inp-home-name", gameState.home.name);
             syncVal("inp-home-color", gameState.home.color);
 
-            renderLayoutControls();
             renderRosterList();
             renderFieldInputs();
         }
@@ -1940,24 +1952,26 @@
             listEl.innerHTML = list.map((p, idx) => {
                 const photoUrl = safeImageSrc(p.photo);
                 const thumb = photoUrl
-                    ? `<img src="${photoUrl}" class="w-9 h-9 rounded-lg object-cover object-top border border-yellow-400/70 shrink-0" />`
-                    : `<span class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center font-broadcast text-lg font-extrabold text-yellow-400 shrink-0">#${escapeHTML(p.num || "?")}</span>`;
+                    ? `<img src="${photoUrl}" class="w-9 h-9 rounded-full object-cover object-top border border-yellow-400/70 shrink-0" />`
+                    : `<div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-base font-extrabold text-yellow-400 shrink-0">#${escapeHTML(p.num || "?")}</div>`;
                 return `
-                <div class="rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2">
-                    <button type="button" onclick="window.selectRosterBatter('${rosterEditTeam}', ${idx})" class="flex-1 flex items-center gap-2.5 text-left min-w-0">
-                        ${thumb}
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-white truncate">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</div>
-                            <div class="text-[10px] font-extrabold text-slate-400 uppercase">${escapeHTML(p.pos || "PLAYER")}${photoUrl ? " • Photo Ready" : ""}</div>
+                    <div class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                        <button type="button" onclick="window.selectRosterBatter('${rosterEditTeam}', ${idx})" class="flex-1 flex items-center gap-2.5 text-left min-w-0">
+                            ${thumb}
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-white truncate">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</div>
+                                <div class="text-[11px] font-bold text-slate-400">${escapeHTML(p.pos || "PLAYER")}</div>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <label title="Upload/Change Player Photo" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-700 border border-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+                                📷
+                                <input type="file" accept="image/*" onchange="window.updatePlayerPhoto('${rosterEditTeam}', ${idx}, event)" class="hidden" />
+                            </label>
+                            <button type="button" onclick="window.deleteRosterPlayer('${rosterEditTeam}', ${idx})" class="px-2 py-1 rounded bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white text-xs font-bold">✕</button>
                         </div>
-                    </button>
-                    <label title="Upload Player Headshot" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-900/70 border border-slate-700 text-slate-200 text-xs font-bold cursor-pointer shrink-0">
-                        📷
-                        <input type="file" accept="image/*" onchange="window.updateRosterPlayerPhoto('${rosterEditTeam}', ${idx}, event)" class="hidden" />
-                    </label>
-                    <button type="button" onclick="window.deleteRosterPlayer('${rosterEditTeam}', ${idx})" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-red-900 text-slate-400 hover:text-white text-xs font-bold shrink-0">✕</button>
-                </div>
-            `;
+                    </div>
+                `;
             }).join("");
         }
 
@@ -1965,37 +1979,33 @@
             const box = document.getElementById("field-inputs");
             if (!box) return;
             const homeRoster = gameState.rosters?.home || [];
-            const positions = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
 
-            box.innerHTML = positions.map(pos => {
-                const raw = gameState.fieldPositions?.[pos];
+            box.innerHTML = FIELD_POS_ORDER.map((pos) => {
                 const info = resolveFieldPlayer(gameState, pos);
-                const selectedIdx = (raw && typeof raw === "object" && typeof raw.playerIndex === "number")
-                    ? String(raw.playerIndex)
-                    : String(homeRoster.findIndex(p => p.num && String(p.num) === String(info.num)));
-
-                const optionsHTML = [
-                    `<option value="-1" ${selectedIdx === "-1" ? "selected" : ""}>-- Custom / Unassigned --</option>`,
-                    ...homeRoster.map((p, i) => `<option value="${i}" ${String(i) === selectedIdx ? "selected" : ""}>#${escapeHTML(p.num)} ${escapeHTML(p.name)}${p.photo ? " 📷" : ""}</option>`)
-                ].join("");
-
+                const opts = homeRoster.map((p, idx) => {
+                    const sel = info.playerIndex === idx ? "selected" : "";
+                    return `<option value="${idx}" ${sel}>#${escapeHTML(p.num)} ${escapeHTML(p.name)}${p.photo ? " 📷" : ""}</option>`;
+                }).join("");
                 const thumb = info.photo
-                    ? `<img src="${info.photo}" class="w-8 h-8 rounded-full object-cover object-top border border-yellow-400 shrink-0" />`
-                    : `<div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[11px] font-black text-yellow-400 shrink-0">${escapeHTML(pos)}</div>`;
+                    ? `<img src="${info.photo}" class="w-7 h-7 rounded-full object-cover object-top border border-yellow-400 shrink-0" />`
+                    : `<div class="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-extrabold text-yellow-400 shrink-0">${escapeHTML(pos)}</div>`;
 
                 return `
-                    <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-2.5 flex items-center gap-2">
-                        ${thumb}
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-[11px] font-black text-yellow-400 tracking-wider">${escapeHTML(pos)}</span>
-                                <span class="text-[10px] font-semibold text-slate-400 truncate">${escapeHTML(info.label)}</span>
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-2 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                ${thumb}
+                                <span class="text-xs font-black text-yellow-400">${escapeHTML(pos)}</span>
                             </div>
-                            <select onchange="window.assignFieldRosterPlayer('${pos}', this.value)"
-                                class="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white">
-                                ${optionsHTML}
+                            <select onchange="window.selectFieldRosterPlayer('${pos}', this.value)"
+                                class="max-w-[155px] px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200">
+                                <option value="">-- Roster --</option>
+                                ${opts}
                             </select>
                         </div>
+                        <input type="text" value="${escapeHTML(info.label)}" oninput="window.updateFieldCustomText('${pos}', this.value)"
+                            placeholder="#12 PLAYER"
+                            class="w-full px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white" />
                     </div>
                 `;
             }).join("");
@@ -2030,8 +2040,95 @@
         window.togglePreview = () => {
             previewVisible = !previewVisible;
             document.getElementById("preview-container").classList.toggle("hidden", !previewVisible);
-            document.getElementById("btn-toggle-preview").textContent = previewVisible ? "Hide" : "Show";
+            document.getElementById("btn-toggle-preview").textContent = previewVisible ? "Hide View" : "Show View";
             if (previewVisible) setTimeout(scaleStages, 20);
+        };
+
+        // ==================== RESIZE & POSITION ACTIONS ====================
+        window.toggleDragMode = () => {
+            dragModeEnabled = !dragModeEnabled;
+            if (dragModeEnabled && !previewVisible) {
+                previewVisible = true;
+                document.getElementById("preview-container").classList.remove("hidden");
+                document.getElementById("btn-toggle-preview").textContent = "Hide View";
+                setTimeout(scaleStages, 20);
+            }
+            if (!dragModeEnabled) {
+                ghostPreviewEnabled = false;
+            }
+            renderAll();
+            if (dragModeEnabled) showToast("✋ Drag any graphic on preview or use Size slider");
+        };
+
+        window.toggleGhostPreview = () => {
+            ghostPreviewEnabled = !ghostPreviewEnabled;
+            if (ghostPreviewEnabled && !previewVisible) {
+                previewVisible = true;
+                document.getElementById("preview-container").classList.remove("hidden");
+                document.getElementById("btn-toggle-preview").textContent = "Hide View";
+                setTimeout(scaleStages, 20);
+            }
+            renderAll();
+        };
+
+        window.selectLayoutGraphic = (key) => {
+            selectedLayoutKey = key;
+            renderAll();
+        };
+
+        window.updateSelectedLayout = (prop, val) => {
+            const cur = getGraphicLayout(gameState, selectedLayoutKey);
+            gameState.layout[selectedLayoutKey] = {
+                x: cur.x,
+                y: cur.y,
+                scale: cur.scale,
+                [prop]: val
+            };
+            saveState();
+        };
+
+        window.nudgeSelectedLayout = (dx, dy) => {
+            const cur = getGraphicLayout(gameState, selectedLayoutKey);
+            gameState.layout[selectedLayoutKey] = {
+                x: Math.max(0, Math.min(100, Math.round(cur.x + dx))),
+                y: Math.max(0, Math.min(100, Math.round(cur.y + dy))),
+                scale: cur.scale
+            };
+            saveState();
+        };
+
+        window.snapSelectedLayout = (preset) => {
+            const cur = getGraphicLayout(gameState, selectedLayoutKey);
+            const isTopLeft = cur.origin === "top-left";
+            const coords = {
+                "top-left":   isTopLeft ? { x: 3,  y: 4  } : { x: 14, y: 8  },
+                "top-center": isTopLeft ? { x: 36, y: 4  } : { x: 50, y: 6  },
+                "top-right":  isTopLeft ? { x: 64, y: 4  } : { x: 88, y: 8  },
+                "bot-left":   isTopLeft ? { x: 3,  y: 84 } : { x: 16, y: 88 },
+                "center":     isTopLeft ? { x: 36, y: 44 } : { x: 50, y: 50 },
+                "bot-right":  isTopLeft ? { x: 64, y: 84 } : { x: 84, y: 84 }
+            }[preset] || { x: 50, y: 50 };
+
+            gameState.layout[selectedLayoutKey] = {
+                x: coords.x,
+                y: coords.y,
+                scale: cur.scale
+            };
+            saveState();
+        };
+
+        window.resetSelectedLayout = () => {
+            const item = GRAPHIC_ITEMS.find(g => g.key === selectedLayoutKey);
+            if (!item) return;
+            gameState.layout[selectedLayoutKey] = { ...item.defaultPos };
+            saveState();
+            showToast(`Reset ${item.short} position & size`);
+        };
+
+        window.resetAllLayouts = () => {
+            gameState.layout = defaultLayoutMap();
+            saveState();
+            showToast("All graphic positions & sizes reset");
         };
 
         window.copyOverlayUrl = () => {
@@ -2061,94 +2158,6 @@
             });
         };
 
-        // ==================== RESIZE & POSITION ACTIONS ====================
-        window.toggleDragMode = () => {
-            dragModeEnabled = !dragModeEnabled;
-            if (dragModeEnabled && !previewVisible) {
-                previewVisible = true;
-                document.getElementById("preview-container").classList.remove("hidden");
-                document.getElementById("btn-toggle-preview").textContent = "Hide";
-                setTimeout(scaleStages, 20);
-            }
-            if (!dragModeEnabled) {
-                ghostPreviewEnabled = false;
-            }
-            renderAll();
-            if (dragModeEnabled) showToast("✋ Drag any graphic on preview or use Size slider");
-        };
-
-        window.toggleGhostPreview = () => {
-            ghostPreviewEnabled = !ghostPreviewEnabled;
-            if (ghostPreviewEnabled && !previewVisible) {
-                previewVisible = true;
-                document.getElementById("preview-container").classList.remove("hidden");
-                document.getElementById("btn-toggle-preview").textContent = "Hide";
-                setTimeout(scaleStages, 20);
-            }
-            renderAll();
-        };
-
-        window.selectLayoutGraphic = (key) => {
-            selectedLayoutKey = key;
-            renderAll();
-        };
-
-        window.updateSelectedLayout = (prop, val) => {
-            const cur = getGraphicLayout(gameState, selectedLayoutKey);
-            gameState.layout[selectedLayoutKey] = { ...cur, [prop]: val };
-            saveState();
-        };
-
-        window.nudgeSelectedLayout = (dx, dy) => {
-            const cur = getGraphicLayout(gameState, selectedLayoutKey);
-            gameState.layout[selectedLayoutKey] = {
-                ...cur,
-                x: Math.max(0, Math.min(100, Math.round(cur.x + dx))),
-                y: Math.max(0, Math.min(100, Math.round(cur.y + dy)))
-            };
-            saveState();
-        };
-
-        window.snapSelectedLayout = (preset) => {
-            const cur = getGraphicLayout(gameState, selectedLayoutKey);
-            const isTopLeft = cur.origin === "top-left";
-            const presets = isTopLeft
-                ? {
-                    "top-left":   { x: 3,  y: 4 },
-                    "top-center": { x: 35, y: 4 },
-                    "top-right":  { x: 64, y: 4 },
-                    "center":     { x: 35, y: 45 },
-                    "bot-left":   { x: 3,  y: 84 },
-                    "bot-right":  { x: 64, y: 84 }
-                }
-                : {
-                    "top-left":   { x: 16, y: 8 },
-                    "top-center": { x: 50, y: 6 },
-                    "top-right":  { x: 86, y: 8 },
-                    "center":     { x: 50, y: 50 },
-                    "bot-left":   { x: 18, y: 86 },
-                    "bot-right":  { x: 84, y: 86 }
-                };
-            const target = presets[preset] || { x: 50, y: 50 };
-            gameState.layout[selectedLayoutKey] = { ...cur, x: target.x, y: target.y };
-            saveState();
-        };
-
-        window.resetSelectedLayout = () => {
-            const item = GRAPHIC_ITEMS.find(g => g.key === selectedLayoutKey);
-            if (!item) return;
-            gameState.layout[selectedLayoutKey] = { ...item.defaultPos };
-            saveState();
-            showToast(`Reset ${item.short} position & size`);
-        };
-
-        window.resetAllLayouts = () => {
-            gameState.layout = defaultLayoutMap();
-            saveState();
-            showToast("All graphic positions & sizes reset!");
-        };
-
-        // ==================== SCORE / INNING / BASES / CLOCK ====================
         window.adjustScore = (team, delta) => {
             gameState[team].score = Math.max(0, (gameState[team].score || 0) + delta);
             saveState();
@@ -2233,7 +2242,7 @@
             const typed = document.getElementById("inp-radar-mac")?.value || DEFAULT_RADAR_MAC;
             const mac = normalizeMac(typed);
             if (!mac) {
-                setRadarModalStatus("Invalid MAC address (e.g. C3:03:0C:BF:FC:63)", "err");
+                setRadarModalStatus("Enter a 12-character address like C3:03:0C:BF:FC:63", "err");
                 return;
             }
             const macInput = document.getElementById("inp-radar-mac");
@@ -2245,14 +2254,14 @@
             try {
                 await prepareBluetooth(capBle);
                 await waitMs(300);
-                setRadarModalStatus("Step 2/4: Looking for radar (up to 10s)...");
+                setRadarModalStatus("Step 2/4: Looking for the radar (up to 10 sec)...");
                 const found = await scanForRadar(capBle, mac, 10);
                 if (!found) {
                     const others = [...radarDiscoveredMap.values()].filter(d => /smith|tag/i.test(d.name));
                     if (others.length) {
                         throw new Error(`Found ${others[0].name} at ${others[0].deviceId}, not ${mac}.`);
                     }
-                    throw new Error("Radar not found. Power it on & close TAG Sports app.");
+                    throw new Error("Radar not found. Make sure it's on and TAG Sports app is closed.");
                 }
                 await connectRadarCapacitorById(capBle, found.deviceId, found.name || "SMITHRADAR");
             } catch (err) {
@@ -2378,20 +2387,22 @@
             saveState();
         };
 
-        // Roster Management
+        // Roster Management & Headshots
         window.setRosterEditTeam = (team) => { rosterEditTeam = team; renderRosterList(); };
+
         window.previewNewPlayerPhoto = async (ev) => {
             const file = ev.target.files?.[0];
             if (!file) return;
             try {
                 pendingNewPlayerPhoto = await compressImageFile(file, 180, 0.8);
                 const lbl = document.getElementById("lbl-pl-photo");
-                if (lbl) lbl.textContent = "✅ Photo";
+                if (lbl) lbl.textContent = "✅ Ready";
                 showToast("Player photo ready!");
             } catch (e) {
                 showToast("Could not load photo");
             }
         };
+
         window.addRosterPlayer = () => {
             const num = document.getElementById("inp-pl-num").value.trim();
             const name = document.getElementById("inp-pl-name").value.trim().toUpperCase();
@@ -2403,29 +2414,31 @@
             document.getElementById("inp-pl-pos").value = "";
             const photoInp = document.getElementById("inp-pl-photo");
             if (photoInp) photoInp.value = "";
+            pendingNewPlayerPhoto = "";
             const lbl = document.getElementById("lbl-pl-photo");
             if (lbl) lbl.textContent = "📷 Photo";
-            pendingNewPlayerPhoto = "";
             saveState();
-            showToast(`Added #${num || "?"} ${name}`);
+            showToast(`Added ${name} to lineup`);
         };
-        window.updateRosterPlayerPhoto = async (team, idx, ev) => {
+
+        window.updatePlayerPhoto = async (team, idx, ev) => {
             const file = ev.target.files?.[0];
             if (!file) return;
-            const player = gameState.rosters[team]?.[idx];
-            if (!player) return;
             try {
                 const compressed = await compressImageFile(file, 180, 0.8);
-                player.photo = compressed;
-                if (gameState.batter.team === team && (gameState.batter.index === idx || gameState.batter.name === player.name)) {
-                    gameState.batter.photo = compressed;
+                if (gameState.rosters[team]?.[idx]) {
+                    gameState.rosters[team][idx].photo = compressed;
+                    if (gameState.batter.team === team && gameState.batter.index === idx) {
+                        gameState.batter.photo = compressed;
+                    }
+                    saveState();
+                    showToast(`Updated photo for ${gameState.rosters[team][idx].name}`);
                 }
-                saveState();
-                showToast(`Updated photo for ${player.name}!`);
             } catch (e) {
                 showToast("Photo upload failed");
             }
         };
+
         window.selectRosterBatter = (team, idx) => {
             const p = gameState.rosters[team]?.[idx];
             if (!p) return;
@@ -2433,49 +2446,68 @@
             saveState();
             showToast(`Now Batting: #${p.num} ${p.name}`);
         };
+
         window.deleteRosterPlayer = (team, idx) => {
             gameState.rosters[team].splice(idx, 1);
             saveState();
         };
 
-        // Field & Setup
-        window.assignFieldRosterPlayer = (pos, idxStr) => {
-            const idx = Number(idxStr);
-            const homeRoster = gameState.rosters?.home || [];
-            if (idx >= 0 && homeRoster[idx]) {
-                const p = homeRoster[idx];
-                gameState.fieldPositions[pos] = { playerIndex: idx, num: p.num, name: p.name };
-            } else {
+        // Field Defense Controls
+        window.selectFieldRosterPlayer = (pos, idxStr) => {
+            if (idxStr === "") {
                 gameState.fieldPositions[pos] = "";
+                saveState();
+                return;
+            }
+            const idx = Number(idxStr);
+            const p = gameState.rosters?.home?.[idx];
+            if (!p) return;
+            gameState.fieldPositions[pos] = {
+                playerIndex: idx,
+                num: p.num,
+                name: p.name,
+                photo: p.photo || "",
+                customLabel: p.num ? `#${p.num} ${p.name}` : p.name
+            };
+            saveState();
+        };
+
+        window.updateFieldCustomText = (pos, val) => {
+            const cur = gameState.fieldPositions[pos];
+            if (cur && typeof cur === "object") {
+                gameState.fieldPositions[pos] = { ...cur, customLabel: val };
+            } else {
+                gameState.fieldPositions[pos] = val;
             }
             saveState();
         };
+
         window.autoFillFieldFromRoster = () => {
             const homeRoster = gameState.rosters?.home || [];
-            const positions = ["P", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
-            let matchedCount = 0;
-            positions.forEach(pos => {
-                const idx = homeRoster.findIndex(p => String(p.pos || "").toUpperCase().split(/[/,\s]+/).includes(pos));
-                if (idx >= 0) {
+            if (!homeRoster.length) return showToast("Add players to Home Roster first");
+            const used = new Set();
+            FIELD_POS_ORDER.forEach(pos => {
+                let idx = homeRoster.findIndex((p, i) => !used.has(i) && (p.pos || "").toUpperCase() === pos);
+                if (idx === -1) idx = homeRoster.findIndex((_, i) => !used.has(i));
+                if (idx !== -1) {
+                    used.add(idx);
                     const p = homeRoster[idx];
-                    gameState.fieldPositions[pos] = { playerIndex: idx, num: p.num, name: p.name };
-                    matchedCount++;
+                    gameState.fieldPositions[pos] = {
+                        playerIndex: idx,
+                        num: p.num,
+                        name: p.name,
+                        photo: p.photo || "",
+                        customLabel: p.num ? `#${p.num} ${p.name}` : p.name
+                    };
                 }
             });
             saveState();
-            showToast(matchedCount > 0 ? `Auto-filled ${matchedCount} positions from roster!` : "Set player positions (P, C, SS...) in Roster first");
+            showToast("⚡ Auto-filled defense from Home Roster!");
         };
-        window.updateFieldPos = (pos, val) => {
-            gameState.fieldPositions[pos] = val;
-            saveState();
-        };
+
+        // Team & Setup Controls
         window.updateTeamField = (team, field, val) => {
             gameState[team][field] = val;
-            saveState();
-        };
-        window.updateLayout = (key, prop, val) => {
-            const cur = getGraphicLayout(gameState, key);
-            gameState.layout[key] = { ...cur, [prop]: val };
             saveState();
         };
         window.handleLogoUpload = async (ev) => {
