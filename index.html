@@ -452,8 +452,38 @@
 
             <!-- ==================== TAB 2: GRAPHICS ==================== -->
             <div id="tab-graphics" class="tab-panel hidden space-y-3">
+                <!-- Upper Corner Bug Graphic Card (Transparent Background + Upload) -->
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-3">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Broadcast Text & Bugs</div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">Upper Corner Bug Graphic</span>
+                        <button id="btn-tog-logobug" type="button" onclick="window.toggleFlag('logoBugVisible')"
+                            class="px-3 py-1 rounded-lg bg-emerald-600 border border-emerald-400 text-xs font-extrabold text-white">ON</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-20 h-16 rounded-xl checker-bg border border-slate-700 flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+                            <img id="img-upper-bug-preview" alt="Upper Bug Preview" class="max-w-full max-h-full object-contain bg-transparent" />
+                        </div>
+                        <div class="flex-1 space-y-1.5">
+                            <label class="w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                <span>📁 Upload Upper Bug</span>
+                                <input type="file" accept="image/*" onchange="window.handleLogoUpload(event)" class="hidden" />
+                            </label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="window.stripLogoWhiteBg()"
+                                    class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-extrabold text-yellow-300">🪄 Strip White BG</button>
+                                <button type="button" onclick="window.restoreDefaultLogo()"
+                                    class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-extrabold text-slate-200">↺ Default Emblem</button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="flex items-center gap-2 text-[11px] font-semibold text-slate-400 cursor-pointer select-none">
+                        <input id="chk-auto-transparent" type="checkbox" checked class="rounded accent-blue-500" />
+                        <span>Auto-remove white square background when uploading</span>
+                    </label>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Broadcast Text &amp; Bugs</div>
                     <div>
                         <label class="block text-[11px] font-bold text-slate-400 mb-1">Top Pill Event / Tournament Title</label>
                         <input id="inp-top-pill" type="text" oninput="window.updateTextField('topPillText', this.value)"
@@ -463,11 +493,6 @@
                         <label class="block text-[11px] font-bold text-slate-400 mb-1">Socials / Sponsor Tag</label>
                         <input id="inp-socials" type="text" oninput="window.updateTextField('socialsText', this.value)"
                             class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-semibold" />
-                    </div>
-                    <div class="flex items-center justify-between pt-1">
-                        <span class="text-xs font-bold text-slate-300">Show Upper Corner Logo Bug</span>
-                        <button id="btn-tog-logobug" type="button" onclick="window.toggleFlag('logoBugVisible')"
-                            class="px-3 py-1.5 rounded-lg bg-emerald-600 border border-emerald-400 text-xs font-extrabold text-white">ON</button>
                     </div>
                 </div>
 
@@ -537,7 +562,7 @@
                 <!-- PINPOINT RESIZE & POSITION ALL GRAPHICS -->
                 <div class="rounded-xl bg-slate-900/90 border border-yellow-400/40 p-3.5 space-y-3 shadow-lg">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">📐 Resize & Position Graphics</div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-yellow-400">📐 Resize &amp; Position Graphics</div>
                         <button id="btn-setup-drag" type="button" onclick="window.toggleDragMode()"
                             class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-yellow-300 text-[11px] font-extrabold transition">✋ Drag on Screen</button>
                     </div>
@@ -613,36 +638,85 @@
                     </div>
                 </div>
 
-                <!-- Teams & Branding -->
+                <!-- Teams, Colors & Logos -->
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 space-y-3">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Teams & Branding</div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Teams, Colors &amp; Logos</div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div class="space-y-1.5">
-                            <label class="text-[10px] font-extrabold uppercase text-slate-400">Away Team Name</label>
+                        <!-- Away Team Name, Color & Logo -->
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 space-y-2">
+                            <label class="block text-[10px] font-extrabold uppercase text-slate-400">Away Team</label>
                             <input id="inp-away-name" type="text" oninput="window.updateTeamField('away', 'name', this.value)"
-                                class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-bold text-white uppercase" />
-                            <div class="flex items-center gap-2">
-                                <input id="inp-away-color" type="color" oninput="window.updateTeamField('away', 'color', this.value)" class="w-9 h-8 rounded bg-transparent border-0 cursor-pointer" />
-                                <span class="text-[11px] text-slate-400 font-semibold">Team Color</span>
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-sm font-bold text-white uppercase" />
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <input id="inp-away-color" type="color" oninput="window.updateTeamField('away', 'color', this.value)" class="w-8 h-7 rounded bg-transparent border-0 cursor-pointer" />
+                                    <span class="text-[11px] text-slate-400 font-semibold">Color</span>
+                                </div>
+                                <div id="box-away-logo-preview" class="w-12 h-9 rounded-lg border border-white/25 flex items-center justify-center p-1 overflow-hidden shadow-inner" style="background:#dc2626;">
+                                    <img id="img-away-logo-preview" alt="" class="hidden max-w-full max-h-full object-contain bg-transparent drop-shadow" />
+                                    <span id="txt-away-logo-empty" class="text-[9px] font-extrabold text-white/75 uppercase">No Logo</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <label class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-[11px] font-extrabold text-center cursor-pointer truncate transition">
+                                    📁 Away Logo
+                                    <input type="file" accept="image/*" onchange="window.handleTeamLogoUpload('away', event)" class="hidden" />
+                                </label>
+                                <button type="button" onclick="window.stripTeamLogoWhiteBg('away')" title="Strip white square background"
+                                    class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-yellow-300 text-[11px] font-extrabold">🪄</button>
+                                <button type="button" onclick="window.clearTeamLogo('away')" title="Remove Away Logo"
+                                    class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-red-900 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-extrabold">✕</button>
                             </div>
                         </div>
-                        <div class="space-y-1.5">
-                            <label class="text-[10px] font-extrabold uppercase text-slate-400">Home Team Name</label>
+
+                        <!-- Home Team Name, Color & Logo -->
+                        <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 space-y-2">
+                            <label class="block text-[10px] font-extrabold uppercase text-slate-400">Home Team</label>
                             <input id="inp-home-name" type="text" oninput="window.updateTeamField('home', 'name', this.value)"
-                                class="w-full px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm font-bold text-white uppercase" />
-                            <div class="flex items-center gap-2">
-                                <input id="inp-home-color" type="color" oninput="window.updateTeamField('home', 'color', this.value)" class="w-9 h-8 rounded bg-transparent border-0 cursor-pointer" />
-                                <span class="text-[11px] text-slate-400 font-semibold">Team Color</span>
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-sm font-bold text-white uppercase" />
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <input id="inp-home-color" type="color" oninput="window.updateTeamField('home', 'color', this.value)" class="w-8 h-7 rounded bg-transparent border-0 cursor-pointer" />
+                                    <span class="text-[11px] text-slate-400 font-semibold">Color</span>
+                                </div>
+                                <div id="box-home-logo-preview" class="w-12 h-9 rounded-lg border border-white/25 flex items-center justify-center p-1 overflow-hidden shadow-inner" style="background:#0038A8;">
+                                    <img id="img-home-logo-preview" alt="" class="hidden max-w-full max-h-full object-contain bg-transparent drop-shadow" />
+                                    <span id="txt-home-logo-empty" class="text-[9px] font-extrabold text-white/75 uppercase">No Logo</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <label class="flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-[11px] font-extrabold text-center cursor-pointer truncate transition">
+                                    📁 Home Logo
+                                    <input type="file" accept="image/*" onchange="window.handleTeamLogoUpload('home', event)" class="hidden" />
+                                </label>
+                                <button type="button" onclick="window.stripTeamLogoWhiteBg('home')" title="Strip white square background"
+                                    class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-yellow-300 text-[11px] font-extrabold">🪄</button>
+                                <button type="button" onclick="window.clearTeamLogo('home')" title="Remove Home Logo"
+                                    class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-red-900 border border-slate-700 text-slate-300 hover:text-white text-[11px] font-extrabold">✕</button>
                             </div>
                         </div>
                     </div>
-                    <div class="pt-1 space-y-2">
+
+                    <!-- Upper Corner Bug Graphic -->
+                    <div class="pt-2 border-t border-slate-800 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <label class="text-[10px] font-extrabold uppercase text-slate-400">Upper Corner Logo Bug</label>
-                            <button type="button" onclick="window.restoreDefaultLogo()"
-                                class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 border border-blue-700/70 text-blue-300 text-[10px] font-extrabold uppercase">Restore Bombers Emblem</button>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="window.stripLogoWhiteBg()"
+                                    class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-yellow-300 text-[10px] font-extrabold uppercase">🪄 Strip White BG</button>
+                                <button type="button" onclick="window.restoreDefaultLogo()"
+                                    class="px-2 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 border border-blue-700/70 text-blue-300 text-[10px] font-extrabold uppercase">↺ Default</button>
+                            </div>
                         </div>
-                        <input type="file" accept="image/*" onchange="window.handleLogoUpload(event)" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-white file:font-bold" />
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-16 h-12 rounded-lg checker-bg border border-slate-700 flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                                <img id="img-setup-bug-preview" alt="Upper Bug" class="max-w-full max-h-full object-contain bg-transparent" />
+                            </div>
+                            <label class="flex-1 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold text-center cursor-pointer transition">
+                                📁 Choose Upper Bug Graphic
+                                <input type="file" accept="image/*" onchange="window.handleLogoUpload(event)" class="hidden" />
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -650,7 +724,7 @@
                 <div class="rounded-xl bg-red-950/30 border border-red-900/60 p-3.5 flex items-center justify-between">
                     <div>
                         <div class="text-xs font-extrabold text-red-300 uppercase">New Game Reset</div>
-                        <div class="text-[11px] text-slate-400">Resets scores, inning, outs, bases & clock</div>
+                        <div class="text-[11px] text-slate-400">Resets scores, inning, outs, bases &amp; clock</div>
                     </div>
                     <button type="button" onclick="window.openResetModal()" class="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold uppercase">Reset Game</button>
                 </div>
@@ -720,7 +794,7 @@
             appId: "1:847840839155:web:6d6f721c2ce21eb326fe86"
         };
 
-        // ==================== CLEARWATER LADY BOMBERS DEFAULT EMBLEM (SVG DATA URI) ====================
+        // ==================== CLEARWATER LADY BOMBERS DEFAULT EMBLEM (TRANSPARENT SVG) ====================
         const CLEARWATER_BOMBERS_SVG = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310">
   <defs>
@@ -730,42 +804,28 @@
       <circle cx="230" cy="155" r="76" />
     </clipPath>
   </defs>
-
-  <!-- Outer Dark Navy & White Rings -->
   <circle cx="230" cy="155" r="144" fill="#05113d" stroke="#ffffff" stroke-width="3" />
   <circle cx="230" cy="155" r="134" fill="#05113d" stroke="#ffffff" stroke-width="3.5" />
-
-  <!-- Royal Blue Ring -->
   <circle cx="230" cy="155" r="127" fill="#0047bb" stroke="#ffffff" stroke-width="3" />
-
-  <!-- Arched CLEARWATER & FASTPITCH Text -->
   <text fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="3.5">
     <textPath href="#cw-top-arc" startOffset="50%" text-anchor="middle">CLEARWATER</textPath>
   </text>
   <text fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="4">
     <textPath href="#cw-bot-arc" startOffset="50%" text-anchor="middle">FASTPITCH</textPath>
   </text>
-
-  <!-- Stars in Royal Blue Ring -->
   <polygon points="127,92 130,101 139,101 132,106 135,115 127,110 119,115 122,106 115,101 124,101" fill="#ffffff" />
   <polygon points="113,118 116,127 125,127 118,132 121,141 113,136 105,141 108,132 101,127 110,127" fill="#e61923" />
   <polygon points="333,92 336,101 345,101 338,106 341,115 333,110 325,115 328,106 321,101 330,101" fill="#e61923" />
   <polygon points="347,172 350,181 359,181 352,186 355,195 347,190 339,195 342,186 335,181 344,181" fill="#ffffff" />
   <polygon points="332,198 335,207 344,207 337,212 340,221 332,216 324,221 327,212 320,207 329,207" fill="#e61923" />
-
-  <!-- Inner Navy Ring & Yellow Softball -->
   <circle cx="230" cy="155" r="85" fill="#05113d" stroke="#ffffff" stroke-width="3" />
   <circle cx="230" cy="155" r="76" fill="#f7eb14" />
-
-  <!-- Softball Red Seams & Stitches -->
   <g clip-path="url(#cw-ball-clip)" fill="none" stroke="#e11d2a" stroke-linecap="round">
     <path d="M 185,78 Q 222,125 170,175" stroke-width="3.5" />
     <path d="M 290,135 Q 238,185 275,232" stroke-width="3.5" />
     <path d="M 188,89 L 198,84 M 194,101 L 205,97 M 197,114 L 208,112 M 196,127 L 207,127 M 191,140 L 201,143 M 183,152 L 193,157" stroke-width="3" />
     <path d="M 277,145 L 287,150 M 267,156 L 276,162 M 260,169 L 269,176 M 257,183 L 267,189 M 258,197 L 269,201 M 263,210 L 274,212" stroke-width="3" />
   </g>
-
-  <!-- Angled Center Ribbon Banner (Red, Royal Blue & Dark Navy) -->
   <g transform="rotate(-7.5 230 155)">
     <polygon points="8,116 452,116 432,155 452,194 8,194 28,155" fill="#ffffff" />
     <polygon points="14,120 446,120 427,155 446,190 14,190 33,155" fill="#e61923" />
@@ -804,6 +864,7 @@
             return {
                 away: { name: "VISITORS", color: "#dc2626", score: 0, logo: "" },
                 home: { name: "LADY BOMBERS", color: "#0038A8", score: 0, logo: DEFAULT_BOMBERS_LOGO },
+                cornerBugLogo: DEFAULT_BOMBERS_LOGO,
                 inning: 1,
                 half: "top",
                 outs: 0,
@@ -897,12 +958,89 @@
                         canvas.width = w;
                         canvas.height = h;
                         const ctx = canvas.getContext("2d");
+                        ctx.clearRect(0, 0, w, h);
                         ctx.drawImage(img, 0, 0, w, h);
                         resolve(asPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", quality));
                     };
                     img.src = reader.result;
                 };
                 reader.readAsDataURL(file);
+            });
+        }
+
+        // Flood-fills outer white pixels connected to image borders into alpha = 0
+        function stripOuterWhiteToTransparent(dataUrl, forceAggressive = false) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    const w = img.width || 240;
+                    const h = img.height || 240;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const d = imgData.data;
+
+                    let transparentCount = 0;
+                    const totalPixels = w * h;
+                    for (let i = 3; i < d.length; i += 4) {
+                        if (d[i] < 245) transparentCount++;
+                    }
+                    if (!forceAggressive && transparentCount / totalPixels > 0.08) {
+                        resolve(dataUrl);
+                        return;
+                    }
+
+                    const threshold = forceAggressive ? 225 : 238;
+                    const isNearWhite = (idx) => {
+                        const r = d[idx], g = d[idx + 1], b = d[idx + 2], a = d[idx + 3];
+                        if (a === 0) return true;
+                        return r >= threshold && g >= threshold && b >= threshold && Math.max(r, g, b) - Math.min(r, g, b) <= 22;
+                    };
+
+                    const visited = new Uint8Array(totalPixels);
+                    const stack = new Int32Array(totalPixels);
+                    let top = 0;
+
+                    const pushIfWhite = (x, y) => {
+                        if (x < 0 || y < 0 || x >= w || y >= h) return;
+                        const p = y * w + x;
+                        if (visited[p]) return;
+                        visited[p] = 1;
+                        if (isNearWhite(p * 4)) {
+                            stack[top++] = p;
+                        }
+                    };
+
+                    for (let x = 0; x < w; x++) {
+                        pushIfWhite(x, 0);
+                        pushIfWhite(x, h - 1);
+                    }
+                    for (let y = 0; y < h; y++) {
+                        pushIfWhite(0, y);
+                        pushIfWhite(w - 1, y);
+                    }
+
+                    while (top > 0) {
+                        const p = stack[--top];
+                        const idx = p * 4;
+                        d[idx + 3] = 0;
+                        const x = p % w;
+                        const y = (p - x) / w;
+                        pushIfWhite(x + 1, y);
+                        pushIfWhite(x - 1, y);
+                        pushIfWhite(x, y + 1);
+                        pushIfWhite(x, y - 1);
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    resolve(canvas.toDataURL("image/png"));
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
             });
         }
 
@@ -937,15 +1075,25 @@
                     ...(incoming?.layout?.[item.key] || {})
                 };
             });
-            const mergedHome = { ...def.home, ...(incoming?.home || {}) };
-            if (!safeImageSrc(mergedHome.logo)) {
-                mergedHome.logo = DEFAULT_BOMBERS_LOGO;
-            }
+            const mergedAway = {
+                ...def.away,
+                ...(incoming?.away || {}),
+                logo: typeof incoming?.away?.logo === "string" ? incoming.away.logo : def.away.logo
+            };
+            const mergedHome = {
+                ...def.home,
+                ...(incoming?.home || {}),
+                logo: typeof incoming?.home?.logo === "string" ? incoming.home.logo : def.home.logo
+            };
+            const cornerBugLogo = typeof incoming?.cornerBugLogo === "string"
+                ? incoming.cornerBugLogo
+                : (safeImageSrc(mergedHome.logo) || DEFAULT_BOMBERS_LOGO);
             return {
                 ...def,
                 ...incoming,
-                away: { ...def.away, ...(incoming?.away || {}) },
+                away: mergedAway,
                 home: mergedHome,
+                cornerBugLogo,
                 bases: { ...def.bases, ...(incoming?.bases || {}) },
                 clock: { ...def.clock, ...(incoming?.clock || {}) },
                 pitchSpeed: { ...def.pitchSpeed, ...(incoming?.pitchSpeed || {}) },
@@ -1114,6 +1262,8 @@
             const ps = state.pitchSpeed || { visible: false, mph: 0 };
             const showPitch = Boolean(ps.visible && ps.mph > 0);
             const clockStr = formatClock(state.clock);
+            const awayLogo = safeImageSrc(away.logo);
+            const homeLogo = safeImageSrc(home.logo);
 
             const outsHTML = [0, 1, 2].map(i => `
                 <span style="width:9px;height:9px;border-radius:99px;display:inline-block;background:${i < state.outs ? "#ef4444" : "rgba(255,255,255,0.22)"};box-shadow:${i < state.outs ? "0 0 8px rgba(239,68,68,0.85)" : "none"};"></span>
@@ -1122,17 +1272,19 @@
             return `
                 <div style="display:inline-flex; align-items:center;">
                     <div style="display:inline-flex; align-items:stretch; border-radius:10px; overflow:hidden; background:rgba(2,6,23,0.94); border:1px solid rgba(255,255,255,0.2); box-shadow:0 12px 30px rgba(0,0,0,0.6);">
-                        <!-- Teams & Scores -->
-                        <div style="display:flex; flex-direction:column; min-width:210px;">
-                            <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 10px 4px 0; border-bottom:1px solid rgba(255,255,255,0.12); background:linear-gradient(90deg, ${away.color}dd 0%, ${away.color}88 85%, rgba(15,23,42,0.9) 100%);">
-                                <div style="display:flex; align-items:center; gap:8px; padding-left:10px;">
-                                    <span class="font-broadcast" style="font-size:20px; font-weight:900; letter-spacing:0.04em; color:#fff; text-transform:uppercase; white-space:nowrap;">${escapeHTML(away.name)}</span>
+                        <!-- Teams & Scores (Logos layered overtop each team's chosen color) -->
+                        <div style="display:flex; flex-direction:column; min-width:225px;">
+                            <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 10px 4px 0; border-bottom:1px solid rgba(255,255,255,0.12); background:linear-gradient(90deg, ${away.color}ee 0%, ${away.color}99 82%, rgba(15,23,42,0.92) 100%);">
+                                <div style="display:flex; align-items:center; gap:8px; padding-left:9px;">
+                                    ${awayLogo ? `<img src="${awayLogo}" style="width:28px; height:24px; object-fit:contain; background:transparent; filter:drop-shadow(0 1px 4px rgba(0,0,0,0.75)); flex-shrink:0;" />` : ""}
+                                    <span class="font-broadcast" style="font-size:20px; font-weight:900; letter-spacing:0.04em; color:#fff; text-transform:uppercase; white-space:nowrap; text-shadow:0 1px 4px rgba(0,0,0,0.55);">${escapeHTML(away.name)}</span>
                                 </div>
                                 <span class="font-broadcast" style="font-size:24px; font-weight:900; color:#fff; min-width:26px; text-align:right; line-height:1;">${away.score}</span>
                             </div>
-                            <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 10px 4px 0; background:linear-gradient(90deg, ${home.color}dd 0%, ${home.color}88 85%, rgba(15,23,42,0.9) 100%);">
-                                <div style="display:flex; align-items:center; gap:8px; padding-left:10px;">
-                                    <span class="font-broadcast" style="font-size:20px; font-weight:900; letter-spacing:0.04em; color:#fff; text-transform:uppercase; white-space:nowrap;">${escapeHTML(home.name)}</span>
+                            <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 10px 4px 0; background:linear-gradient(90deg, ${home.color}ee 0%, ${home.color}99 82%, rgba(15,23,42,0.92) 100%);">
+                                <div style="display:flex; align-items:center; gap:8px; padding-left:9px;">
+                                    ${homeLogo ? `<img src="${homeLogo}" style="width:28px; height:24px; object-fit:contain; background:transparent; filter:drop-shadow(0 1px 4px rgba(0,0,0,0.75)); flex-shrink:0;" />` : ""}
+                                    <span class="font-broadcast" style="font-size:20px; font-weight:900; letter-spacing:0.04em; color:#fff; text-transform:uppercase; white-space:nowrap; text-shadow:0 1px 4px rgba(0,0,0,0.55);">${escapeHTML(home.name)}</span>
                                 </div>
                                 <span class="font-broadcast" style="font-size:24px; font-weight:900; color:#fff; min-width:26px; text-align:right; line-height:1;">${home.score}</span>
                             </div>
@@ -1253,7 +1405,7 @@
 
         function buildFieldGraphicHTML(state) {
             const accent = state.home.color || "#0038A8";
-            const logoUrl = safeImageSrc(state.home.logo) || DEFAULT_BOMBERS_LOGO;
+            const logoUrl = safeImageSrc(state.home.logo) || safeImageSrc(state.cornerBugLogo) || DEFAULT_BOMBERS_LOGO;
             const coords = {
                 LF: { left: "17%", top: "22%" },
                 CF: { left: "50%", top: "13%" },
@@ -1325,7 +1477,9 @@
             const impIcon = imp.visible ? imp.icon : "💣";
             const impColor = imp.team === "home" ? state.home.color : imp.team === "away" ? state.away.color : (imp.color || "#ea580c");
 
-            const logoUrl = safeImageSrc(state.home.logo) || DEFAULT_BOMBERS_LOGO;
+            const cornerBugUrl = safeImageSrc(state.cornerBugLogo) || DEFAULT_BOMBERS_LOGO;
+            const awayLogoUrl = safeImageSrc(state.away.logo);
+            const homeLogoUrl = safeImageSrc(state.home.logo);
             const bannerTitle = state.customBanner.title || "NEXT GAME AT 2:30 PM";
             const bannerSub = state.customBanner.sub || (isGhost("customBanner") ? "Field 4 • Lady Bombers 14U" : "");
 
@@ -1337,9 +1491,9 @@
                     </div>
                 </div>
 
-                <!-- 2. Upper Corner Logo Bug (Defaults to Clearwater Lady Bombers Emblem) -->
-                <div data-gfx-key="logoBug" class="${slotClass("logoBug", state.logoBugVisible && logoUrl)}" style="${getGraphicBoxStyle(state, "logoBug")}">
-                    <img src="${logoUrl}" style="width:118px; height:82px; object-fit:contain; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.75));" />
+                <!-- 2. Upper Corner Logo Bug (Transparent Background) -->
+                <div data-gfx-key="logoBug" class="${slotClass("logoBug", state.logoBugVisible && cornerBugUrl)}" style="${getGraphicBoxStyle(state, "logoBug")} background:transparent !important;">
+                    <img src="${cornerBugUrl}" style="width:126px; height:88px; object-fit:contain; background:transparent !important; border:none !important; box-shadow:none !important; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.75));" />
                 </div>
 
                 <!-- 3. Socials Bug -->
@@ -1384,17 +1538,19 @@
                         <div style="padding:13px 24px; background:linear-gradient(90deg, #b91c1c 0%, #7f1d1d 35%, #1e3a8a 68%, #0038A8 100%); text-align:center; border-bottom:1.5px solid rgba(255,255,255,0.3);">
                             <span class="font-broadcast" style="font-size:30px; font-weight:900; letter-spacing:0.15em; color:#fde047; text-transform:uppercase; text-shadow:0 2px 10px rgba(0,0,0,0.65);">${escapeHTML(state.breakTitle)}</span>
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:28px 30px; gap:20px; background:linear-gradient(125deg, rgba(220,38,38,0.42) 0%, rgba(2,6,23,0.48) 50%, rgba(0,56,168,0.5) 100%);">
-                            <div style="text-align:center;">
+                        <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:26px 30px; gap:20px; background:linear-gradient(125deg, rgba(220,38,38,0.42) 0%, rgba(2,6,23,0.48) 50%, rgba(0,56,168,0.5) 100%);">
+                            <div style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+                                ${awayLogoUrl ? `<img src="${awayLogoUrl}" style="width:68px; height:54px; object-fit:contain; margin-bottom:6px; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.65));" />` : ""}
                                 <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.55);">${escapeHTML(state.away.name)}</div>
-                                <div class="font-broadcast" style="font-size:86px; font-weight:900; color:#fff; line-height:1; margin-top:6px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.away.score}</div>
+                                <div class="font-broadcast" style="font-size:84px; font-weight:900; color:#fff; line-height:1; margin-top:4px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.away.score}</div>
                             </div>
                             <div style="padding:8px 16px; border-radius:12px; background:rgba(2,6,23,0.55); border:1px solid rgba(255,255,255,0.25); text-align:center;">
                                 <div class="font-broadcast" style="font-size:26px; font-weight:900; color:#fde047; letter-spacing:0.08em;">${state.half === "top" ? "▲ TOP" : "▼ BOT"} ${state.inning}</div>
                             </div>
-                            <div style="text-align:center;">
+                            <div style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+                                ${homeLogoUrl ? `<img src="${homeLogoUrl}" style="width:68px; height:54px; object-fit:contain; margin-bottom:6px; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.65));" />` : ""}
                                 <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.55);">${escapeHTML(state.home.name)}</div>
-                                <div class="font-broadcast" style="font-size:86px; font-weight:900; color:#fff; line-height:1; margin-top:6px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.home.score}</div>
+                                <div class="font-broadcast" style="font-size:84px; font-weight:900; color:#fff; line-height:1; margin-top:4px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.home.score}</div>
                             </div>
                         </div>
                     </div>
@@ -2026,8 +2182,33 @@
             const logoBtn = document.getElementById("btn-tog-logobug");
             if (logoBtn) {
                 logoBtn.textContent = gameState.logoBugVisible ? "ON" : "OFF";
-                logoBtn.className = `px-3 py-1.5 rounded-lg text-xs font-extrabold border ${gameState.logoBugVisible ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"}`;
+                logoBtn.className = `px-3 py-1 rounded-lg text-xs font-extrabold border ${gameState.logoBugVisible ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300"}`;
             }
+
+            const activeBugSrc = safeImageSrc(gameState.cornerBugLogo) || DEFAULT_BOMBERS_LOGO;
+            const gfxBugPrev = document.getElementById("img-upper-bug-preview");
+            if (gfxBugPrev && gfxBugPrev.src !== activeBugSrc) gfxBugPrev.src = activeBugSrc;
+            const setupBugPrev = document.getElementById("img-setup-bug-preview");
+            if (setupBugPrev && setupBugPrev.src !== activeBugSrc) setupBugPrev.src = activeBugSrc;
+
+            // Update Away & Home Team logo previews overtop of their chosen colors
+            ["away", "home"].forEach(team => {
+                const box = document.getElementById(`box-${team}-logo-preview`);
+                const img = document.getElementById(`img-${team}-logo-preview`);
+                const emptyTxt = document.getElementById(`txt-${team}-logo-empty`);
+                if (box) box.style.background = gameState[team].color;
+                const logoSrc = safeImageSrc(gameState[team].logo);
+                if (img && emptyTxt) {
+                    if (logoSrc) {
+                        if (img.src !== logoSrc) img.src = logoSrc;
+                        img.classList.remove("hidden");
+                        emptyTxt.classList.add("hidden");
+                    } else {
+                        img.classList.add("hidden");
+                        emptyTxt.classList.remove("hidden");
+                    }
+                }
+            });
 
             const fldBtn = document.getElementById("btn-tog-field");
             if (fldBtn) {
@@ -2680,28 +2861,78 @@
             showToast("⚡ Auto-filled defense from Home Roster!");
         };
 
-        // Team & Setup Controls
+        // Team & Setup Controls (Team Logos + Upper Corner Bug)
         window.updateTeamField = (team, field, val) => {
             gameState[team][field] = val;
             saveState();
+        };
+        window.handleTeamLogoUpload = async (team, ev) => {
+            const file = ev.target.files?.[0];
+            if (!file) return;
+            try {
+                let processed = await compressImageFile(file, 260, 0.92, true);
+                processed = await stripOuterWhiteToTransparent(processed, false);
+                gameState[team].logo = processed;
+                saveState();
+                showToast(`${team === "away" ? "Away" : "Home"} team logo updated!`);
+            } catch (e) {
+                showToast("Team logo upload failed");
+            } finally {
+                ev.target.value = "";
+            }
+        };
+        window.stripTeamLogoWhiteBg = async (team) => {
+            const cur = safeImageSrc(gameState[team]?.logo);
+            if (!cur) return showToast(`No ${team} team logo uploaded`);
+            if (cur.startsWith("data:image/svg+xml")) {
+                return showToast("Emblem is already transparent!");
+            }
+            const stripped = await stripOuterWhiteToTransparent(cur, true);
+            gameState[team].logo = stripped;
+            saveState();
+            showToast(`🪄 Stripped white background from ${team} logo!`);
+        };
+        window.clearTeamLogo = (team) => {
+            gameState[team].logo = "";
+            saveState();
+            showToast(`Removed ${team} team logo`);
         };
         window.handleLogoUpload = async (ev) => {
             const file = ev.target.files?.[0];
             if (!file) return;
             try {
-                gameState.home.logo = await compressImageFile(file, 260, 0.85, true);
+                let processed = await compressImageFile(file, 320, 0.92, true);
+                const autoStrip = document.getElementById("chk-auto-transparent")?.checked !== false;
+                if (autoStrip) {
+                    processed = await stripOuterWhiteToTransparent(processed, false);
+                }
+                gameState.cornerBugLogo = processed;
                 gameState.logoBugVisible = true;
                 saveState();
-                showToast("Upper corner logo updated!");
+                showToast("Upper corner bug updated!");
             } catch (e) {
                 showToast("Logo upload failed");
+            } finally {
+                ev.target.value = "";
             }
         };
-        window.restoreDefaultLogo = () => {
-            gameState.home.logo = DEFAULT_BOMBERS_LOGO;
+        window.stripLogoWhiteBg = async () => {
+            const cur = safeImageSrc(gameState.cornerBugLogo);
+            if (!cur) return showToast("No upper bug image loaded");
+            if (cur.startsWith("data:image/svg+xml")) {
+                return showToast("Default emblem is already transparent!");
+            }
+            const stripped = await stripOuterWhiteToTransparent(cur, true);
+            gameState.cornerBugLogo = stripped;
             gameState.logoBugVisible = true;
             saveState();
-            showToast("Restored Clearwater Lady Bombers emblem!");
+            showToast("🪄 Stripped white background!");
+        };
+        window.restoreDefaultLogo = () => {
+            gameState.cornerBugLogo = DEFAULT_BOMBERS_LOGO;
+            gameState.logoBugVisible = true;
+            saveState();
+            showToast("Restored transparent Bombers emblem!");
         };
         window.openResetModal = () => document.getElementById("modal-reset-confirm").classList.remove("hidden");
         window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
