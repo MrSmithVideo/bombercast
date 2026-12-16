@@ -389,18 +389,20 @@
                     </div>
                 </div>
 
-                <!-- NEXT BATTER ROW -->
+                <!-- NEXT BATTER ROW (WITH SKIP BUTTON) -->
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2 flex items-center gap-1.5">
                     <div class="flex rounded-lg overflow-hidden border border-slate-700 shrink-0">
-                        <button id="btn-bat-team-home" type="button" onclick="window.setBatterTeam('home')" class="px-2.5 py-2 text-xs font-extrabold bg-blue-600 text-white">H</button>
-                        <button id="btn-bat-team-away" type="button" onclick="window.setBatterTeam('away')" class="px-2.5 py-2 text-xs font-extrabold bg-slate-800 text-slate-400">A</button>
+                        <button id="btn-bat-team-home" type="button" onclick="window.setBatterTeam('home')" class="px-2 py-2 text-xs font-extrabold bg-blue-600 text-white">H</button>
+                        <button id="btn-bat-team-away" type="button" onclick="window.setBatterTeam('away')" class="px-2 py-2 text-xs font-extrabold bg-slate-800 text-slate-400">A</button>
                     </div>
                     <button id="btn-next-batter" type="button" onclick="window.nextBatter()"
-                        class="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-broadcast text-lg font-extrabold uppercase tracking-wide truncate transition">
-                        ▶ NEXT BATTER (#7 CHLOE DAVIS)
+                        class="flex-1 py-2 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-[0.98] text-white font-broadcast text-base sm:text-lg font-extrabold uppercase tracking-wide truncate transition">
+                        ▶ BATTER (#7 CHLOE DAVIS)
                     </button>
+                    <button id="btn-skip-batter" type="button" onclick="window.skipBatter()" title="Skip Over Batter"
+                        class="px-2.5 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 active:scale-95 text-amber-300 text-xs font-extrabold uppercase shrink-0 transition">⏭ Skip</button>
                     <button id="btn-toggle-batter" type="button" onclick="window.toggleBatterVisible()"
-                        class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold uppercase shrink-0 transition">BATTER</button>
+                        class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-extrabold uppercase shrink-0 transition">BATTER</button>
                 </div>
 
                 <!-- IMPACT GRAPHICS -->
@@ -426,18 +428,18 @@
                         <button type="button" onclick="window.triggerImpact('RBI!', '🥎', '#0284c7')" class="py-2 px-2 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:brightness-110 active:scale-95 text-white font-broadcast text-base font-extrabold uppercase tracking-wide">🥎 RBI</button>
                         <button type="button" onclick="window.triggerImpact('PITCHING CHANGE', '🔄', '#475569')" class="py-2 px-2 rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-95 text-white font-broadcast text-base font-extrabold uppercase tracking-wide">🔄 Pitch Chg</button>
                     </div>
-                    <button type="button" onclick="window.triggerWinBanner()" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-red-600 hover:brightness-110 active:scale-[0.98] text-white font-broadcast text-xl font-black uppercase tracking-widest shadow-lg">
+                    <button type="button" onclick="window.triggerWinBanner()" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-red-600 via-indigo-700 to-blue-600 hover:brightness-110 active:scale-[0.98] text-white font-broadcast text-xl font-black uppercase tracking-widest shadow-lg">
                         🏆 BOMBERS WIN!
                     </button>
                 </div>
 
-                <!-- QUICK BREAK & OVERLAY TOGGLES -->
+                <!-- QUICK BREAK & OVERLAY TOGGLES (RED TO ROYAL BLUE THEME) -->
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
                     <div class="grid grid-cols-5 gap-1.5">
-                        <button type="button" onclick="window.setBreakSlate('INNING BREAK')" class="break-btn py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Inning</button>
-                        <button type="button" onclick="window.setBreakSlate('FINAL SCORE')" class="break-btn py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-800/70 text-red-200 text-xs font-bold">Final</button>
-                        <button type="button" onclick="window.setBreakSlate('PRE-GAME')" class="break-btn py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Pre-Game</button>
-                        <button type="button" onclick="window.setBreakSlate('WEATHER DELAY')" class="break-btn py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">Delay</button>
+                        <button type="button" onclick="window.setBreakSlate('INNING BREAK')" class="break-btn py-1.5 rounded-lg bg-gradient-to-r from-red-700/80 to-blue-700/80 hover:brightness-110 border border-white/20 text-white text-xs font-extrabold">Inning</button>
+                        <button type="button" onclick="window.setBreakSlate('FINAL SCORE')" class="break-btn py-1.5 rounded-lg bg-gradient-to-r from-red-700/80 to-blue-700/80 hover:brightness-110 border border-white/20 text-white text-xs font-extrabold">Final</button>
+                        <button type="button" onclick="window.setBreakSlate('PRE-GAME')" class="break-btn py-1.5 rounded-lg bg-gradient-to-r from-red-700/80 to-blue-700/80 hover:brightness-110 border border-white/20 text-white text-xs font-extrabold">Pre-Game</button>
+                        <button type="button" onclick="window.setBreakSlate('WEATHER DELAY')" class="break-btn py-1.5 rounded-lg bg-gradient-to-r from-red-700/80 to-blue-700/80 hover:brightness-110 border border-white/20 text-white text-xs font-extrabold">Delay</button>
                         <button id="btn-toggle-break" type="button" onclick="window.toggleBreakVisible()" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold uppercase">BREAK</button>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5">
@@ -463,9 +465,9 @@
                             class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-semibold" />
                     </div>
                     <div class="flex items-center justify-between pt-1">
-                        <span class="text-xs font-bold text-slate-300">Show Team Logo Bug (Top Right)</span>
+                        <span class="text-xs font-bold text-slate-300">Show Upper Corner Logo Bug</span>
                         <button id="btn-tog-logobug" type="button" onclick="window.toggleFlag('logoBugVisible')"
-                            class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-300">OFF</button>
+                            class="px-3 py-1.5 rounded-lg bg-emerald-600 border border-emerald-400 text-xs font-extrabold text-white">ON</button>
                     </div>
                 </div>
 
@@ -489,7 +491,10 @@
                         <button id="roster-tab-home" type="button" onclick="window.setRosterEditTeam('home')" class="px-3.5 py-1.5 text-xs font-extrabold bg-blue-600 text-white">Home Roster</button>
                         <button id="roster-tab-away" type="button" onclick="window.setRosterEditTeam('away')" class="px-3.5 py-1.5 text-xs font-extrabold bg-slate-800 text-slate-400">Away Roster</button>
                     </div>
-                    <button type="button" onclick="window.toggleBatterVisible()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">Toggle Card</button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="window.skipBatter()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 text-xs font-extrabold">⏭ Skip</button>
+                        <button type="button" onclick="window.toggleBatterVisible()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-slate-200">Toggle Card</button>
+                    </div>
                 </div>
 
                 <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3 space-y-2">
@@ -505,6 +510,7 @@
                     <button type="button" onclick="window.addRosterPlayer()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider">+ Add Player to Lineup</button>
                 </div>
 
+                <p class="text-[11px] text-slate-400 px-1">Tap a player to put them <strong class="text-white">Now Batting</strong>, or tap <strong class="text-amber-300">Skip</strong> to bypass them in the batting order.</p>
                 <div id="roster-list" class="space-y-1.5"></div>
             </div>
 
@@ -630,8 +636,12 @@
                             </div>
                         </div>
                     </div>
-                    <div class="pt-1">
-                        <label class="block text-[10px] font-extrabold uppercase text-slate-400 mb-1">Home Team Logo (PNG/JPG)</label>
+                    <div class="pt-1 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-[10px] font-extrabold uppercase text-slate-400">Upper Corner Logo Bug</label>
+                            <button type="button" onclick="window.restoreDefaultLogo()"
+                                class="px-2.5 py-1 rounded-lg bg-blue-950 hover:bg-blue-900 border border-blue-700/70 text-blue-300 text-[10px] font-extrabold uppercase">Restore Bombers Emblem</button>
+                        </div>
                         <input type="file" accept="image/*" onchange="window.handleLogoUpload(event)" class="text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-white file:font-bold" />
                     </div>
                 </div>
@@ -710,6 +720,64 @@
             appId: "1:847840839155:web:6d6f721c2ce21eb326fe86"
         };
 
+        // ==================== CLEARWATER LADY BOMBERS DEFAULT EMBLEM (SVG DATA URI) ====================
+        const CLEARWATER_BOMBERS_SVG = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310">
+  <defs>
+    <path id="cw-top-arc" d="M 112,155 A 108,108 0 1,1 348,155" />
+    <path id="cw-bot-arc" d="M 110,164 A 110,110 0 0,0 350,164" />
+    <clipPath id="cw-ball-clip">
+      <circle cx="230" cy="155" r="76" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Dark Navy & White Rings -->
+  <circle cx="230" cy="155" r="144" fill="#05113d" stroke="#ffffff" stroke-width="3" />
+  <circle cx="230" cy="155" r="134" fill="#05113d" stroke="#ffffff" stroke-width="3.5" />
+
+  <!-- Royal Blue Ring -->
+  <circle cx="230" cy="155" r="127" fill="#0047bb" stroke="#ffffff" stroke-width="3" />
+
+  <!-- Arched CLEARWATER & FASTPITCH Text -->
+  <text fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="3.5">
+    <textPath href="#cw-top-arc" startOffset="50%" text-anchor="middle">CLEARWATER</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="4">
+    <textPath href="#cw-bot-arc" startOffset="50%" text-anchor="middle">FASTPITCH</textPath>
+  </text>
+
+  <!-- Stars in Royal Blue Ring -->
+  <polygon points="127,92 130,101 139,101 132,106 135,115 127,110 119,115 122,106 115,101 124,101" fill="#ffffff" />
+  <polygon points="113,118 116,127 125,127 118,132 121,141 113,136 105,141 108,132 101,127 110,127" fill="#e61923" />
+  <polygon points="333,92 336,101 345,101 338,106 341,115 333,110 325,115 328,106 321,101 330,101" fill="#e61923" />
+  <polygon points="347,172 350,181 359,181 352,186 355,195 347,190 339,195 342,186 335,181 344,181" fill="#ffffff" />
+  <polygon points="332,198 335,207 344,207 337,212 340,221 332,216 324,221 327,212 320,207 329,207" fill="#e61923" />
+
+  <!-- Inner Navy Ring & Yellow Softball -->
+  <circle cx="230" cy="155" r="85" fill="#05113d" stroke="#ffffff" stroke-width="3" />
+  <circle cx="230" cy="155" r="76" fill="#f7eb14" />
+
+  <!-- Softball Red Seams & Stitches -->
+  <g clip-path="url(#cw-ball-clip)" fill="none" stroke="#e11d2a" stroke-linecap="round">
+    <path d="M 185,78 Q 222,125 170,175" stroke-width="3.5" />
+    <path d="M 290,135 Q 238,185 275,232" stroke-width="3.5" />
+    <path d="M 188,89 L 198,84 M 194,101 L 205,97 M 197,114 L 208,112 M 196,127 L 207,127 M 191,140 L 201,143 M 183,152 L 193,157" stroke-width="3" />
+    <path d="M 277,145 L 287,150 M 267,156 L 276,162 M 260,169 L 269,176 M 257,183 L 267,189 M 258,197 L 269,201 M 263,210 L 274,212" stroke-width="3" />
+  </g>
+
+  <!-- Angled Center Ribbon Banner (Red, Royal Blue & Dark Navy) -->
+  <g transform="rotate(-7.5 230 155)">
+    <polygon points="8,116 452,116 432,155 452,194 8,194 28,155" fill="#ffffff" />
+    <polygon points="14,120 446,120 427,155 446,190 14,190 33,155" fill="#e61923" />
+    <polygon points="27,120 433,120 414,155 433,190 27,190 46,155" fill="#0055d4" />
+    <polygon points="39,120 421,120 402,155 421,190 39,190 58,155" fill="#ffffff" />
+    <polygon points="43,122 417,122 399,155 417,188 43,188 61,155" fill="#05113d" />
+    <text x="230" y="169" fill="#ffffff" font-family="Impact, 'Arial Black', sans-serif" font-weight="900" font-size="43" letter-spacing="2" text-anchor="middle">LADY BOMBERS</text>
+  </g>
+</svg>`.trim();
+
+        const DEFAULT_BOMBERS_LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(CLEARWATER_BOMBERS_SVG)}`;
+
         // ==================== ALL GRAPHICS LAYOUT METADATA ====================
         const GRAPHIC_ITEMS = [
             { key: "scorebug",     short: "Scorebug",    label: "Scorebug + Radar MPH", defaultPos: { x: 3,  y: 84, scale: 1 }, origin: "top-left" },
@@ -717,7 +785,7 @@
             { key: "batter",       short: "Batter",      label: "Now Batting Card",     defaultPos: { x: 84, y: 81, scale: 1 }, origin: "center" },
             { key: "impact",       short: "Impact",      label: "Impact Graphics",      defaultPos: { x: 50, y: 46, scale: 1 }, origin: "center" },
             { key: "customBanner", short: "Banner",      label: "Custom Banner",        defaultPos: { x: 50, y: 78, scale: 1 }, origin: "center" },
-            { key: "logoBug",      short: "Logo Bug",    label: "Team Logo Bug",        defaultPos: { x: 94, y: 8,  scale: 1 }, origin: "center" },
+            { key: "logoBug",      short: "Logo Bug",    label: "Upper Corner Bug",     defaultPos: { x: 93, y: 9,  scale: 1 }, origin: "center" },
             { key: "socials",      short: "Socials",     label: "Socials / Sponsor",    defaultPos: { x: 90, y: 94, scale: 1 }, origin: "center" },
             { key: "breakSlate",   short: "Break Slate", label: "Break / Final Slate",  defaultPos: { x: 50, y: 50, scale: 1 }, origin: "center" },
             { key: "fieldGraphic", short: "Field",       label: "Field Diamond",        defaultPos: { x: 50, y: 50, scale: 1 }, origin: "center" }
@@ -735,7 +803,7 @@
         function defaultState() {
             return {
                 away: { name: "VISITORS", color: "#dc2626", score: 0, logo: "" },
-                home: { name: "LADY BOMBERS", color: "#0038A8", score: 0, logo: "" },
+                home: { name: "LADY BOMBERS", color: "#0038A8", score: 0, logo: DEFAULT_BOMBERS_LOGO },
                 inning: 1,
                 half: "top",
                 outs: 0,
@@ -747,7 +815,7 @@
                 topPillText: "14U FASTPITCH • LIVE",
                 socialsVisible: false,
                 socialsText: "@LADYBOMBERS14U",
-                logoBugVisible: false,
+                logoBugVisible: true,
                 fieldGraphicVisible: false,
                 breakVisible: false,
                 breakTitle: "INNING BREAK",
@@ -756,15 +824,15 @@
                 batter: { visible: false, team: "home", index: 0, num: "7", name: "CHLOE DAVIS", pos: "SS", photo: "" },
                 rosters: {
                     home: [
-                        { num: "7", name: "CHLOE DAVIS", pos: "SS", photo: "" },
-                        { num: "12", name: "MAYA RODRIGUEZ", pos: "P", photo: "" },
-                        { num: "4", name: "EMMA BROOKS", pos: "C", photo: "" },
-                        { num: "22", name: "AVERY SMITH", pos: "1B", photo: "" },
-                        { num: "9", name: "SOFIA CHEN", pos: "CF", photo: "" }
+                        { num: "7", name: "CHLOE DAVIS", pos: "SS", photo: "", skipped: false },
+                        { num: "12", name: "MAYA RODRIGUEZ", pos: "P", photo: "", skipped: false },
+                        { num: "4", name: "EMMA BROOKS", pos: "C", photo: "", skipped: false },
+                        { num: "22", name: "AVERY SMITH", pos: "1B", photo: "", skipped: false },
+                        { num: "9", name: "SOFIA CHEN", pos: "CF", photo: "", skipped: false }
                     ],
                     away: [
-                        { num: "1", name: "LEADOFF BATTER", pos: "CF", photo: "" },
-                        { num: "8", name: "CLEANUP HITTER", pos: "3B", photo: "" }
+                        { num: "1", name: "LEADOFF BATTER", pos: "CF", photo: "", skipped: false },
+                        { num: "8", name: "CLEANUP HITTER", pos: "3B", photo: "", skipped: false }
                     ]
                 },
                 fieldPositions: {
@@ -869,11 +937,15 @@
                     ...(incoming?.layout?.[item.key] || {})
                 };
             });
+            const mergedHome = { ...def.home, ...(incoming?.home || {}) };
+            if (!safeImageSrc(mergedHome.logo)) {
+                mergedHome.logo = DEFAULT_BOMBERS_LOGO;
+            }
             return {
                 ...def,
                 ...incoming,
                 away: { ...def.away, ...(incoming?.away || {}) },
-                home: { ...def.home, ...(incoming?.home || {}) },
+                home: mergedHome,
                 bases: { ...def.bases, ...(incoming?.bases || {}) },
                 clock: { ...def.clock, ...(incoming?.clock || {}) },
                 pitchSpeed: { ...def.pitchSpeed, ...(incoming?.pitchSpeed || {}) },
@@ -887,6 +959,29 @@
                 fieldPositions: { ...def.fieldPositions, ...(incoming?.fieldPositions || {}) },
                 layout: mergedLayout
             };
+        }
+
+        // ==================== BATTER LINEUP NAVIGATION HELPERS ====================
+        function findNextActiveBatterIndex(list, startIdx, step = 1) {
+            if (!Array.isArray(list) || list.length === 0) return -1;
+            const len = list.length;
+            const base = Number.isInteger(startIdx) && startIdx >= 0 ? startIdx : -1;
+            for (let offset = 1; offset <= len; offset++) {
+                const candidate = (base + offset * step + len * 10) % len;
+                if (!list[candidate]?.skipped) return candidate;
+            }
+            return (base + step + len * 10) % len;
+        }
+
+        function resolveCurrentOrNextBatter(team) {
+            const list = gameState.rosters?.[team] || [];
+            if (!list.length) return { idx: -1, player: null };
+            let idx = Number.isInteger(gameState.batter.index) ? gameState.batter.index : 0;
+            if (idx < 0 || idx >= list.length) idx = 0;
+            if (list[idx]?.skipped) {
+                idx = findNextActiveBatterIndex(list, idx, 1);
+            }
+            return { idx, player: list[idx] || null };
         }
 
         // ==================== FIREBASE + LOCAL SYNC ====================
@@ -1158,7 +1253,7 @@
 
         function buildFieldGraphicHTML(state) {
             const accent = state.home.color || "#0038A8";
-            const logoUrl = safeImageSrc(state.home.logo);
+            const logoUrl = safeImageSrc(state.home.logo) || DEFAULT_BOMBERS_LOGO;
             const coords = {
                 LF: { left: "17%", top: "22%" },
                 CF: { left: "50%", top: "13%" },
@@ -1193,7 +1288,7 @@
             return `
                 <div style="width:880px; border-radius:22px; overflow:hidden; background:rgba(2,6,23,0.96); border:2px solid rgba(255,255,255,0.25); box-shadow:0 26px 75px rgba(0,0,0,0.88);">
                     <div style="padding:12px 24px; background:linear-gradient(90deg, ${accent}ee, rgba(15,23,42,0.96)); border-bottom:1px solid rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center; gap:12px;">
-                        ${logoUrl ? `<img src="${logoUrl}" style="width:36px; height:36px; object-fit:contain;" />` : ""}
+                        ${logoUrl ? `<img src="${logoUrl}" style="width:48px; height:34px; object-fit:contain;" />` : ""}
                         <span class="font-broadcast" style="font-size:32px; font-weight:900; letter-spacing:0.1em; color:#fff; text-transform:uppercase;">${escapeHTML(state.home.name)} • DEFENSIVE LINEUP</span>
                     </div>
                     <div style="position:relative; width:880px; height:470px; background:radial-gradient(circle at 50% 92%, #15803d 0%, #14532d 58%, #052e16 100%); overflow:hidden;">
@@ -1230,7 +1325,7 @@
             const impIcon = imp.visible ? imp.icon : "💣";
             const impColor = imp.team === "home" ? state.home.color : imp.team === "away" ? state.away.color : (imp.color || "#ea580c");
 
-            const logoUrl = safeImageSrc(state.home.logo);
+            const logoUrl = safeImageSrc(state.home.logo) || DEFAULT_BOMBERS_LOGO;
             const bannerTitle = state.customBanner.title || "NEXT GAME AT 2:30 PM";
             const bannerSub = state.customBanner.sub || (isGhost("customBanner") ? "Field 4 • Lady Bombers 14U" : "");
 
@@ -1242,12 +1337,9 @@
                     </div>
                 </div>
 
-                <!-- 2. Team Logo Bug -->
+                <!-- 2. Upper Corner Logo Bug (Defaults to Clearwater Lady Bombers Emblem) -->
                 <div data-gfx-key="logoBug" class="${slotClass("logoBug", state.logoBugVisible && logoUrl)}" style="${getGraphicBoxStyle(state, "logoBug")}">
-                    ${logoUrl
-                        ? `<img src="${logoUrl}" style="width:74px; height:74px; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.65));" />`
-                        : (isGhost("logoBug") ? `<div style="width:74px; height:74px; border-radius:16px; background:rgba(2,6,23,0.92); border:2px dashed #facc15; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:#fde047; text-align:center; padding:4px;">TEAM LOGO</div>` : "")
-                    }
+                    <img src="${logoUrl}" style="width:118px; height:82px; object-fit:contain; filter:drop-shadow(0 6px 16px rgba(0,0,0,0.75));" />
                 </div>
 
                 <!-- 3. Socials Bug -->
@@ -1286,23 +1378,23 @@
                     ` : ""}
                 </div>
 
-                <!-- 8. Break / Big Scoreboard Slate -->
+                <!-- 8. Break / Inning / Final / Pre-Game / Delay Slate (ALWAYS RED FADE TO ROYAL BLUE) -->
                 <div data-gfx-key="breakSlate" class="${slotClass("breakSlate", state.breakVisible)}" style="${getGraphicBoxStyle(state, "breakSlate")}">
-                    <div style="width:660px; border-radius:20px; overflow:hidden; background:rgba(2,6,23,0.96); border:2px solid rgba(255,255,255,0.25); box-shadow:0 24px 70px rgba(0,0,0,0.85);">
-                        <div style="padding:12px 24px; background:rgba(30,41,59,0.9); text-align:center; border-bottom:1px solid rgba(255,255,255,0.15);">
-                            <span class="font-broadcast" style="font-size:28px; font-weight:900; letter-spacing:0.14em; color:#facc15; text-transform:uppercase;">${escapeHTML(state.breakTitle)}</span>
+                    <div style="width:660px; border-radius:20px; overflow:hidden; background:linear-gradient(135deg, rgba(220,38,38,0.95) 0%, rgba(127,29,29,0.94) 32%, rgba(15,43,122,0.95) 68%, rgba(0,56,168,0.97) 100%); border:2.5px solid rgba(255,255,255,0.45); box-shadow:0 24px 70px rgba(0,0,0,0.88);">
+                        <div style="padding:13px 24px; background:linear-gradient(90deg, #b91c1c 0%, #7f1d1d 35%, #1e3a8a 68%, #0038A8 100%); text-align:center; border-bottom:1.5px solid rgba(255,255,255,0.3);">
+                            <span class="font-broadcast" style="font-size:30px; font-weight:900; letter-spacing:0.15em; color:#fde047; text-transform:uppercase; text-shadow:0 2px 10px rgba(0,0,0,0.65);">${escapeHTML(state.breakTitle)}</span>
                         </div>
-                        <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:28px 30px; gap:20px;">
+                        <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:28px 30px; gap:20px; background:linear-gradient(125deg, rgba(220,38,38,0.42) 0%, rgba(2,6,23,0.48) 50%, rgba(0,56,168,0.5) 100%);">
                             <div style="text-align:center;">
-                                <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase;">${escapeHTML(state.away.name)}</div>
-                                <div class="font-broadcast" style="font-size:84px; font-weight:900; color:#fff; line-height:1; margin-top:6px;">${state.away.score}</div>
+                                <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.55);">${escapeHTML(state.away.name)}</div>
+                                <div class="font-broadcast" style="font-size:86px; font-weight:900; color:#fff; line-height:1; margin-top:6px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.away.score}</div>
                             </div>
-                            <div class="font-broadcast" style="font-size:24px; font-weight:800; color:#94a3b8; text-align:center;">
-                                <div>${state.half === "top" ? "TOP" : "BOT"} ${state.inning}</div>
+                            <div style="padding:8px 16px; border-radius:12px; background:rgba(2,6,23,0.55); border:1px solid rgba(255,255,255,0.25); text-align:center;">
+                                <div class="font-broadcast" style="font-size:26px; font-weight:900; color:#fde047; letter-spacing:0.08em;">${state.half === "top" ? "▲ TOP" : "▼ BOT"} ${state.inning}</div>
                             </div>
                             <div style="text-align:center;">
-                                <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase;">${escapeHTML(state.home.name)}</div>
-                                <div class="font-broadcast" style="font-size:84px; font-weight:900; color:#fff; line-height:1; margin-top:6px;">${state.home.score}</div>
+                                <div class="font-broadcast" style="font-size:32px; font-weight:900; color:#fff; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.55);">${escapeHTML(state.home.name)}</div>
+                                <div class="font-broadcast" style="font-size:86px; font-weight:900; color:#fff; line-height:1; margin-top:6px; text-shadow:0 4px 14px rgba(0,0,0,0.6);">${state.home.score}</div>
                             </div>
                         </div>
                     </div>
@@ -1426,7 +1518,6 @@
 
         const waitMs = (ms) => new Promise(r => setTimeout(r, ms));
 
-        // Solid hex string with NO spaces (required by Capacitor BluetoothLe ConversionKt.stringToBytes)
         function bytesToHex(bytes) {
             return Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
         }
@@ -1890,12 +1981,29 @@
             renderRadarBar();
             renderLayoutControls();
 
-            const isHomeBat = gameState.batter.team !== "away";
-            document.getElementById("btn-bat-team-home").className = `px-2.5 py-2 text-xs font-extrabold ${isHomeBat ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-400"}`;
-            document.getElementById("btn-bat-team-away").className = `px-2.5 py-2 text-xs font-extrabold ${!isHomeBat ? "bg-red-600 text-white" : "bg-slate-800 text-slate-400"}`;
-            document.getElementById("btn-next-batter").textContent = `▶ NEXT BATTER (#${gameState.batter.num || "?"} ${gameState.batter.name || "BATTER"})`;
+            // Batter row
+            const batTeam = gameState.batter.team || "home";
+            const isHomeBat = batTeam !== "away";
+            document.getElementById("btn-bat-team-home").className = `px-2 py-2 text-xs font-extrabold ${isHomeBat ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-400"}`;
+            document.getElementById("btn-bat-team-away").className = `px-2 py-2 text-xs font-extrabold ${!isHomeBat ? "bg-red-600 text-white" : "bg-slate-800 text-slate-400"}`;
+
+            const batList = gameState.rosters?.[batTeam] || [];
+            if (batList.length > 0) {
+                if (gameState.batter.visible) {
+                    const upNextIdx = findNextActiveBatterIndex(batList, gameState.batter.index, 1);
+                    const upNext = batList[upNextIdx] || { num: "?", name: "BATTER" };
+                    document.getElementById("btn-next-batter").textContent = `▶ NEXT (#${upNext.num || "?"} ${upNext.name || "BATTER"})`;
+                } else {
+                    const { player } = resolveCurrentOrNextBatter(batTeam);
+                    const queued = player || gameState.batter;
+                    document.getElementById("btn-next-batter").textContent = `▶ BATTER (#${queued.num || "?"} ${queued.name || "BATTER"})`;
+                }
+            } else {
+                document.getElementById("btn-next-batter").textContent = `▶ NEXT BATTER (#${gameState.batter.num || "?"} ${gameState.batter.name || "BATTER"})`;
+            }
+
             const batTog = document.getElementById("btn-toggle-batter");
-            batTog.className = `px-3 py-2 rounded-lg text-xs font-extrabold uppercase shrink-0 transition border ${gameState.batter.visible ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-200"}`;
+            batTog.className = `px-2.5 py-2 rounded-lg text-xs font-extrabold uppercase shrink-0 transition border ${gameState.batter.visible ? "bg-emerald-600 border-emerald-400 text-white" : "bg-slate-800 border-slate-700 text-slate-200"}`;
 
             document.querySelectorAll(".impact-team-btn").forEach(btn => {
                 const active = btn.dataset.impactTeam === (gameState.impact.team || "home");
@@ -1913,7 +2021,7 @@
             setTogStyle("btn-tog-socials", gameState.socialsVisible, "Socials");
 
             const brkBtn = document.getElementById("btn-toggle-break");
-            brkBtn.className = `py-1.5 rounded-lg text-xs font-extrabold uppercase border ${gameState.breakVisible ? "bg-amber-500 border-amber-300 text-slate-950" : "bg-slate-800 border-slate-600 text-white"}`;
+            brkBtn.className = `py-1.5 rounded-lg text-xs font-extrabold uppercase border ${gameState.breakVisible ? "bg-gradient-to-r from-red-600 to-blue-600 border-yellow-300 text-white" : "bg-slate-800 border-slate-600 text-white"}`;
 
             const logoBtn = document.getElementById("btn-tog-logobug");
             if (logoBtn) {
@@ -1950,20 +2058,38 @@
             document.getElementById("roster-tab-away").className = `px-3.5 py-1.5 text-xs font-extrabold ${rosterEditTeam === "away" ? "bg-red-600 text-white" : "bg-slate-800 text-slate-400"}`;
 
             listEl.innerHTML = list.map((p, idx) => {
+                const isSkipped = Boolean(p.skipped);
+                const isQueued = (gameState.batter.team || "home") === rosterEditTeam && gameState.batter.index === idx;
                 const photoUrl = safeImageSrc(p.photo);
                 const thumb = photoUrl
-                    ? `<img src="${photoUrl}" class="w-9 h-9 rounded-full object-cover object-top border border-yellow-400/70 shrink-0" />`
-                    : `<div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-base font-extrabold text-yellow-400 shrink-0">#${escapeHTML(p.num || "?")}</div>`;
+                    ? `<img src="${photoUrl}" class="w-9 h-9 rounded-full object-cover object-top border ${isSkipped ? "border-slate-600 grayscale" : "border-yellow-400/70"} shrink-0" />`
+                    : `<div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-broadcast text-base font-extrabold ${isSkipped ? "text-slate-500" : "text-yellow-400"} shrink-0">#${escapeHTML(p.num || "?")}</div>`;
                 return `
-                    <div class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
+                    <div class="rounded-xl border px-3 py-2 flex items-center justify-between gap-2 transition ${
+                        isSkipped
+                            ? "bg-slate-950/70 border-slate-800/70 opacity-65"
+                            : isQueued
+                            ? "bg-slate-900 border-blue-500/60"
+                            : "bg-slate-900 border-slate-800"
+                    }">
                         <button type="button" onclick="window.selectRosterBatter('${rosterEditTeam}', ${idx})" class="flex-1 flex items-center gap-2.5 text-left min-w-0">
                             ${thumb}
                             <div class="min-w-0">
-                                <div class="font-bold text-sm text-white truncate">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-bold text-sm truncate ${isSkipped ? "line-through text-slate-400" : "text-white"}">${p.num ? `#${escapeHTML(p.num)} ` : ""}${escapeHTML(p.name)}</span>
+                                    ${isSkipped ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-[9px] font-black text-amber-300 uppercase shrink-0">SKIPPED</span>` : ""}
+                                    ${!isSkipped && isQueued ? `<span class="px-1.5 py-0.5 rounded bg-blue-500/25 border border-blue-400/50 text-[9px] font-black text-blue-300 uppercase shrink-0">UP</span>` : ""}
+                                </div>
                                 <div class="text-[11px] font-bold text-slate-400">${escapeHTML(p.pos || "PLAYER")}</div>
                             </div>
                         </button>
                         <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="window.toggleRosterPlayerSkip('${rosterEditTeam}', ${idx})" title="Skip or Un-Skip Batter"
+                                class="px-2 py-1 rounded border text-[11px] font-extrabold transition ${
+                                    isSkipped
+                                        ? "bg-amber-500 border-amber-300 text-slate-950"
+                                        : "bg-slate-800 hover:bg-amber-500/25 border-slate-700 text-amber-300"
+                                }">${isSkipped ? "Un-Skip" : "Skip"}</button>
                             <label title="Upload/Change Player Photo" class="px-2 py-1 rounded bg-slate-800 hover:bg-blue-700 border border-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                                 📷
                                 <input type="file" accept="image/*" onchange="window.updatePlayerPhoto('${rosterEditTeam}', ${idx}, event)" class="hidden" />
@@ -2315,24 +2441,58 @@
             saveState();
         };
 
-        // Batter Controls
+        // Batter Controls (Including Skip)
         window.setBatterTeam = (team) => {
-            const list = gameState.rosters[team] || [];
-            const first = list[0] || { num: "", name: "BATTER", pos: "", photo: "" };
-            gameState.batter = { ...gameState.batter, team, index: 0, ...first };
+            const { idx, player } = resolveCurrentOrNextBatter(team);
+            const first = player || { num: "", name: "BATTER", pos: "", photo: "" };
+            gameState.batter = { ...gameState.batter, team, index: Math.max(0, idx), ...first };
             saveState();
         };
+
         window.nextBatter = () => {
             const team = gameState.batter.team || "home";
             const list = gameState.rosters[team] || [];
             if (list.length > 0) {
-                const nextIdx = ((gameState.batter.index ?? -1) + 1) % list.length;
-                gameState.batter = { ...gameState.batter, team, index: nextIdx, ...list[nextIdx], visible: true };
+                if (!gameState.batter.visible) {
+                    const { idx, player } = resolveCurrentOrNextBatter(team);
+                    if (player) {
+                        gameState.batter = { ...gameState.batter, team, index: idx, ...player, visible: true };
+                    }
+                } else {
+                    const nextIdx = findNextActiveBatterIndex(list, gameState.batter.index, 1);
+                    gameState.batter = { ...gameState.batter, team, index: nextIdx, ...list[nextIdx], visible: true };
+                }
             } else {
                 gameState.batter.visible = true;
             }
             saveState();
         };
+
+        window.skipBatter = () => {
+            const team = gameState.batter.team || "home";
+            const list = gameState.rosters[team] || [];
+            if (!list.length) return showToast("No batters in lineup");
+
+            if (!gameState.batter.visible) {
+                const { idx: curIdx, player: skippedPlayer } = resolveCurrentOrNextBatter(team);
+                const nextIdx = findNextActiveBatterIndex(list, curIdx, 1);
+                const nextPlayer = list[nextIdx];
+                if (nextPlayer) {
+                    gameState.batter = { ...gameState.batter, team, index: nextIdx, ...nextPlayer, visible: false };
+                    saveState();
+                    showToast(`⏭ Skipped #${skippedPlayer?.num || "?"} ${skippedPlayer?.name || ""} → Up: #${nextPlayer.num} ${nextPlayer.name}`);
+                }
+            } else {
+                const skippedIdx = findNextActiveBatterIndex(list, gameState.batter.index, 1);
+                const skippedPlayer = list[skippedIdx];
+                const afterIdx = findNextActiveBatterIndex(list, skippedIdx, 1);
+                const afterPlayer = list[afterIdx];
+                gameState.batter = { ...gameState.batter, index: skippedIdx };
+                saveState();
+                showToast(`⏭ Skipped #${skippedPlayer?.num || "?"} ${skippedPlayer?.name || ""} → Next: #${afterPlayer?.num || "?"} ${afterPlayer?.name || ""}`);
+            }
+        };
+
         window.toggleBatterVisible = () => {
             gameState.batter.visible = !gameState.batter.visible;
             saveState();
@@ -2408,7 +2568,7 @@
             const name = document.getElementById("inp-pl-name").value.trim().toUpperCase();
             const pos = document.getElementById("inp-pl-pos").value.trim().toUpperCase();
             if (!name) return showToast("Enter a player name");
-            gameState.rosters[rosterEditTeam].push({ num, name, pos, photo: pendingNewPlayerPhoto || "" });
+            gameState.rosters[rosterEditTeam].push({ num, name, pos, photo: pendingNewPlayerPhoto || "", skipped: false });
             document.getElementById("inp-pl-num").value = "";
             document.getElementById("inp-pl-name").value = "";
             document.getElementById("inp-pl-pos").value = "";
@@ -2439,9 +2599,24 @@
             }
         };
 
+        window.toggleRosterPlayerSkip = (team, idx) => {
+            const p = gameState.rosters[team]?.[idx];
+            if (!p) return;
+            p.skipped = !p.skipped;
+            if (p.skipped && (gameState.batter.team || "home") === team && gameState.batter.index === idx && !gameState.batter.visible) {
+                const { idx: nextIdx, player: nextPl } = resolveCurrentOrNextBatter(team);
+                if (nextPl) {
+                    gameState.batter = { ...gameState.batter, team, index: nextIdx, ...nextPl };
+                }
+            }
+            saveState();
+            showToast(p.skipped ? `⏭ Skipping #${p.num} ${p.name}` : `✓ #${p.num} ${p.name} back in lineup`);
+        };
+
         window.selectRosterBatter = (team, idx) => {
             const p = gameState.rosters[team]?.[idx];
             if (!p) return;
+            p.skipped = false;
             gameState.batter = { visible: true, team, index: idx, ...p };
             saveState();
             showToast(`Now Batting: #${p.num} ${p.name}`);
@@ -2514,13 +2689,19 @@
             const file = ev.target.files?.[0];
             if (!file) return;
             try {
-                gameState.home.logo = await compressImageFile(file, 240, 0.85, true);
+                gameState.home.logo = await compressImageFile(file, 260, 0.85, true);
                 gameState.logoBugVisible = true;
                 saveState();
-                showToast("Team logo updated!");
+                showToast("Upper corner logo updated!");
             } catch (e) {
                 showToast("Logo upload failed");
             }
+        };
+        window.restoreDefaultLogo = () => {
+            gameState.home.logo = DEFAULT_BOMBERS_LOGO;
+            gameState.logoBugVisible = true;
+            saveState();
+            showToast("Restored Clearwater Lady Bombers emblem!");
         };
         window.openResetModal = () => document.getElementById("modal-reset-confirm").classList.remove("hidden");
         window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
