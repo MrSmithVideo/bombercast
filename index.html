@@ -1076,14 +1076,14 @@
                 const ble = window.Capacitor?.Plugins?.BluetoothLe;
                 const hex = bytesToSpacedHex(bytes);
                 try {
-                    await ble.writeWithoutResponse({
+                    await ble.write({
                         deviceId: radarCapDeviceId,
                         service: RADAR_SERVICE_UUID,
                         characteristic: RADAR_WRITE_UUID,
                         value: hex
                     });
                 } catch (e) {
-                    await ble.write({
+                    await ble.writeWithoutResponse({
                         deviceId: radarCapDeviceId,
                         service: RADAR_SERVICE_UUID,
                         characteristic: RADAR_WRITE_UUID,
@@ -1170,13 +1170,13 @@
                 service: RADAR_SERVICE_UUID,
                 characteristic: RADAR_NOTIFY_UUID
             });
-            await waitMs(250);
-
-            setRadarModalStatus("Step 4/4: Starting radar sensor...");
+            setRadarModalStatus("Step 4a/4: Sending radar init...");
             await writeRadarCommand(CMD_RADAR_INIT);
-            await waitMs(200);
+            await waitMs(400);
+            setRadarModalStatus("Step 4b/4: Starting radar sensor...");
             await writeRadarCommand(CMD_RADAR_START);
-            await waitMs(200);
+            await waitMs(400);
+            setRadarModalStatus("Step 4c/4: Applying radar config...");
             await writeRadarCommand(CMD_RADAR_CONFIG);
 
             radarStatus = "connected";
